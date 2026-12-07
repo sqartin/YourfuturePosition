@@ -1,7 +1,9 @@
 package com.yourfutureposition
 
 import com.yourfutureposition.data.UniversityType
+import com.yourfutureposition.data.initialsOf
 import com.yourfutureposition.data.matchesQuery
+import com.yourfutureposition.data.shortName
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -54,5 +56,54 @@ class CatalogTest {
         assertTrue("İstanbul Teknik Üniversitesi".matchesQuery("istanbul teknik"))
         assertTrue("Orta Doğu Teknik Üniversitesi".matchesQuery("ODTÜ".let { "orta dogu" }))
         assertFalse("Ege Üniversitesi".matchesQuery("marmara"))
+    }
+
+    private fun first(q: String) = catalog.searchUniversities(q).first().id
+
+    @Test fun `kisaltmayla arama`() {
+        assertEquals("istanbul-teknik-universitesi", first("itu"))
+        assertEquals("istanbul-teknik-universitesi", first("İTÜ"))
+        assertEquals("orta-dogu-teknik-universitesi", first("odtú"))
+        assertEquals("orta-dogu-teknik-universitesi", first("ODTÜ"))
+        assertEquals("orta-dogu-teknik-universitesi", first("metu"))
+        assertEquals("bogazici-universitesi", first("boun"))
+        assertEquals("yildiz-teknik-universitesi", first("ytü"))
+        assertEquals("dokuz-eylul-universitesi", first("deu"))
+        assertEquals("izmir-yuksek-teknoloji-enstitusu", first("iyte"))
+        assertEquals("tobb-ekonomi-ve-teknoloji-universitesi", first("tobb etü"))
+        assertEquals("istanbul-universitesi-cerrahpasa", first("iüc"))
+        assertEquals("mimar-sinan-guzel-sanatlar-universitesi", first("msgsü"))
+        assertEquals("canakkale-onsekiz-mart-universitesi", first("çomü"))
+        assertEquals("ihsan-dogramaci-bilkent-universitesi", first("bilkent"))
+    }
+
+    @Test fun `ayni kisaltmada bilinen universite once gelir`() {
+        val r = catalog.searchUniversities("itu").map { it.id }
+        assertEquals("istanbul-teknik-universitesi", r.first())
+        assertFalse("iskenderun-teknik-universitesi" in r)   // kısaltması İSTE
+        assertTrue(catalog.searchUniversities("iste").first().id == "iskenderun-teknik-universitesi")
+        assertEquals("İTİCÜ", catalog.university("istanbul-ticaret-universitesi")!!.shortName)
+    }
+
+    @Test fun `bas harf kisaltmasi`() {
+        assertEquals("İTÜ", initialsOf("İstanbul Teknik Üniversitesi"))
+        assertEquals("ODTÜ", initialsOf("Orta Doğu Teknik Üniversitesi"))
+        assertEquals("İÜC", initialsOf("İstanbul Üniversitesi-Cerrahpaşa"))
+        assertEquals("GİBTÜ", initialsOf("Gaziantep İslam Bilim ve Teknoloji Üniversitesi"))
+    }
+
+    @Test fun `isim ve sehir aramasi hala calisir, devlet filtresi uygulanir`() {
+        assertTrue(catalog.searchUniversities("trabzon").any { it.id == "karadeniz-teknik-universitesi" })
+        assertTrue(catalog.searchUniversities("istanbul teknik").first().id == "istanbul-teknik-universitesi")
+        assertTrue(catalog.searchUniversities("ku", UniversityType.DEVLET).none { it.type == UniversityType.VAKIF })
+        assertEquals(catalog.universities.size, catalog.searchUniversities("  ").size)
+    }
+
+    @Test fun `bolum kisaltmasi`() {
+        val odtu = catalog.university("orta-dogu-teknik-universitesi")!!
+        val ankara = catalog.university("ankara-universitesi")!!
+        assertEquals("yonetim-bilisim-sistemleri", catalog.searchPrograms(catalog.programsFor(ankara), "ybs").first().id)
+        assertEquals("bilgisayar-muhendisligi", catalog.searchPrograms(catalog.programsFor(odtu), "ceng").first().id)
+        assertEquals("rehberlik-ve-psikolojik-danismanlik", catalog.searchPrograms(catalog.programsFor(ankara), "pdr").first().id)
     }
 }

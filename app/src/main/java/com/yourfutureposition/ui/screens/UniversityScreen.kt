@@ -24,7 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.yourfutureposition.data.UniversityType
-import com.yourfutureposition.data.matchesQuery
+import com.yourfutureposition.data.shortName
 import com.yourfutureposition.ui.AppViewModel
 
 @Composable
@@ -32,12 +32,10 @@ fun UniversityScreen(vm: AppViewModel) {
     var query by rememberSaveable { mutableStateOf("") }
     var typeFilter by rememberSaveable { mutableStateOf<UniversityType?>(null) }
     val all = vm.catalog.universities
-    val list = remember(query, typeFilter) {
-        all.filter { (typeFilter == null || it.type == typeFilter) && "${it.name} ${it.city}".matchesQuery(query) }
-    }
+    val list = remember(query, typeFilter) { vm.catalog.searchUniversities(query, typeFilter) }
     Scaffold(topBar = { AppBar("Üniversiteni seç", "${all.size} üniversite", onBack = { vm.back() }) }) { pad ->
         Column(Modifier.fillMaxSize().padding(pad).imePadding()) {
-            SearchField(query, { query = it }, "Üniversite veya şehir ara")
+            SearchField(query, { query = it }, "Üniversite, kısaltma (İTÜ) veya şehir")
             Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(typeFilter == null, { typeFilter = null }, { Text("Tümü") })
                 FilterChip(typeFilter == UniversityType.DEVLET, { typeFilter = UniversityType.DEVLET }, { Text("Devlet") })
@@ -55,7 +53,7 @@ fun UniversityScreen(vm: AppViewModel) {
                     ListItem(
                         headlineContent = { Text(u.name) },
                         supportingContent = {
-                            Text("${u.city} · ${if (u.type == UniversityType.DEVLET) "Devlet" else "Vakıf"}")
+                            Text("${u.shortName} · ${u.city} · ${if (u.type == UniversityType.DEVLET) "Devlet" else "Vakıf"}")
                         },
                         modifier = Modifier.clickable { vm.selectUniversity(u) },
                     )

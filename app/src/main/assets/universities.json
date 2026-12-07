@@ -58,6 +58,7 @@
  {
   "id": "akdeniz-universitesi",
   "name": "Akdeniz Üniversitesi",
+  "abbreviation": "AKDENİZ",
   "city": "Antalya",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -106,6 +107,7 @@
  {
   "id": "anadolu-universitesi",
   "name": "Anadolu Üniversitesi",
+  "abbreviation": "ANADOLU",
   "city": "Eskişehir",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -154,6 +156,7 @@
  {
   "id": "ankara-universitesi",
   "name": "Ankara Üniversitesi",
+  "abbreviation": "AÜ",
   "city": "Ankara",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -202,6 +205,10 @@
  {
   "id": "ataturk-universitesi",
   "name": "Atatürk Üniversitesi",
+  "abbreviation": "ATAÜNİ",
+  "aliases": [
+   "ATAUNI"
+  ],
   "city": "Erzurum",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -226,6 +233,7 @@
  {
   "id": "aydin-adnan-menderes-universitesi",
   "name": "Aydın Adnan Menderes Üniversitesi",
+  "abbreviation": "ADÜ",
   "city": "Aydın",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -234,6 +242,10 @@
  {
   "id": "bahcesehir-universitesi",
   "name": "Bahçeşehir Üniversitesi",
+  "abbreviation": "BAU",
+  "aliases": [
+   "BAÜ"
+  ],
   "city": "İstanbul",
   "type": "VAKIF",
   "kind": "GENEL",
@@ -346,6 +358,10 @@
  {
   "id": "bogazici-universitesi",
   "name": "Boğaziçi Üniversitesi",
+  "aliases": [
+   "BOUN",
+   "BÜ"
+  ],
   "city": "İstanbul",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -362,6 +378,7 @@
  {
   "id": "burdur-mehmet-akif-ersoy-universitesi",
   "name": "Burdur Mehmet Akif Ersoy Üniversitesi",
+  "abbreviation": "MAKÜ",
   "city": "Burdur",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -378,6 +395,10 @@
  {
   "id": "bursa-uludag-universitesi",
   "name": "Bursa Uludağ Üniversitesi",
+  "abbreviation": "BUÜ",
+  "aliases": [
+   "UÜ"
+  ],
   "city": "Bursa",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -394,6 +415,9 @@
  {
   "id": "canakkale-onsekiz-mart-universitesi",
   "name": "Çanakkale Onsekiz Mart Üniversitesi",
+  "aliases": [
+   "ÇOMÜ"
+  ],
   "city": "Çanakkale",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -410,6 +434,7 @@
  {
   "id": "cankiri-karatekin-universitesi",
   "name": "Çankırı Karatekin Üniversitesi",
+  "abbreviation": "ÇAKÜ",
   "city": "Çankırı",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -450,6 +475,9 @@
  {
   "id": "dokuz-eylul-universitesi",
   "name": "Dokuz Eylül Üniversitesi",
+  "aliases": [
+   "DEU"
+  ],
   "city": "İzmir",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -474,6 +502,7 @@
  {
   "id": "erciyes-universitesi",
   "name": "Erciyes Üniversitesi",
+  "abbreviation": "ERÜ",
   "city": "Kayseri",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -498,6 +527,10 @@
  {
   "id": "eskisehir-osmangazi-universitesi",
   "name": "Eskişehir Osmangazi Üniversitesi",
+  "abbreviation": "ESOGÜ",
+  "aliases": [
+   "OGÜ"
+  ],
   "city": "Eskişehir",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -506,6 +539,7 @@
  {
   "id": "eskisehir-teknik-universitesi",
   "name": "Eskişehir Teknik Üniversitesi",
+  "abbreviation": "ESTÜ",
   "city": "Eskişehir",
   "type": "DEVLET",
   "kind": "TEKNIK",
@@ -538,6 +572,7 @@
  {
   "id": "galatasaray-universitesi",
   "name": "Galatasaray Üniversitesi",
+  "abbreviation": "GSÜ",
   "city": "İstanbul",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -562,6 +597,7 @@
  {
   "id": "gaziantep-universitesi",
   "name": "Gaziantep Üniversitesi",
+  "abbreviation": "GAÜN",
   "city": "Gaziantep",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -570,6 +606,9 @@
  {
   "id": "gebze-teknik-universitesi",
   "name": "Gebze Teknik Üniversitesi",
+  "aliases": [
+   "GTU"
+  ],
   "city": "Kocaeli",
   "type": "DEVLET",
   "kind": "TEKNIK",
@@ -594,6 +633,10 @@
  {
   "id": "hacettepe-universitesi",
   "name": "Hacettepe Üniversitesi",
+  "aliases": [
+   "HÜ",
+   "HACETTEPE"
+  ],
   "city": "Ankara",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -618,6 +661,7 @@
  {
   "id": "harran-universitesi",
   "name": "Harran Üniversitesi",
+  "abbreviation": "HRÜ",
   "city": "Şanlıurfa",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -634,6 +678,7 @@
  {
   "id": "hatay-mustafa-kemal-universitesi",
   "name": "Hatay Mustafa Kemal Üniversitesi",
+  "abbreviation": "MKÜ",
   "city": "Hatay",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -666,6 +711,10 @@
  {
   "id": "ihsan-dogramaci-bilkent-universitesi",
   "name": "İhsan Doğramacı Bilkent Üniversitesi",
+  "abbreviation": "Bilkent",
+  "aliases": [
+   "İDBÜ"
+  ],
   "city": "Ankara",
   "type": "VAKIF",
   "kind": "GENEL",
@@ -674,6 +723,7 @@
  {
   "id": "inonu-universitesi",
   "name": "İnönü Üniversitesi",
+  "abbreviation": "İNÜ",
   "city": "Malatya",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -690,6 +740,7 @@
  {
   "id": "iskenderun-teknik-universitesi",
   "name": "İskenderun Teknik Üniversitesi",
+  "abbreviation": "İSTE",
   "city": "Hatay",
   "type": "DEVLET",
   "kind": "TEKNIK",
@@ -738,6 +789,9 @@
  {
   "id": "istanbul-bilgi-universitesi",
   "name": "İstanbul Bilgi Üniversitesi",
+  "aliases": [
+   "BİLGİ"
+  ],
   "city": "İstanbul",
   "type": "VAKIF",
   "kind": "GENEL",
@@ -850,6 +904,9 @@
  {
   "id": "istanbul-teknik-universitesi",
   "name": "İstanbul Teknik Üniversitesi",
+  "aliases": [
+   "ITU"
+  ],
   "city": "İstanbul",
   "type": "DEVLET",
   "kind": "TEKNIK",
@@ -858,6 +915,7 @@
  {
   "id": "istanbul-ticaret-universitesi",
   "name": "İstanbul Ticaret Üniversitesi",
+  "abbreviation": "İTİCÜ",
   "city": "İstanbul",
   "type": "VAKIF",
   "kind": "GENEL",
@@ -882,6 +940,10 @@
  {
   "id": "istanbul-universitesi-cerrahpasa",
   "name": "İstanbul Üniversitesi-Cerrahpaşa",
+  "aliases": [
+   "İÜC",
+   "IUC"
+  ],
   "city": "İstanbul",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -938,6 +1000,9 @@
  {
   "id": "izmir-yuksek-teknoloji-enstitusu",
   "name": "İzmir Yüksek Teknoloji Enstitüsü",
+  "aliases": [
+   "IYTE"
+  ],
   "city": "İzmir",
   "type": "DEVLET",
   "kind": "TEKNIK",
@@ -954,6 +1019,7 @@
  {
   "id": "kafkas-universitesi",
   "name": "Kafkas Üniversitesi",
+  "abbreviation": "KAÜ",
   "city": "Kars",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -970,6 +1036,7 @@
  {
   "id": "kahramanmaras-sutcu-imam-universitesi",
   "name": "Kahramanmaraş Sütçü İmam Üniversitesi",
+  "abbreviation": "KSÜ",
   "city": "Kahramanmaraş",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -994,6 +1061,9 @@
  {
   "id": "karadeniz-teknik-universitesi",
   "name": "Karadeniz Teknik Üniversitesi",
+  "aliases": [
+   "KTU"
+  ],
   "city": "Trabzon",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -1050,6 +1120,9 @@
  {
   "id": "kirsehir-ahi-evran-universitesi",
   "name": "Kırşehir Ahi Evran Üniversitesi",
+  "aliases": [
+   "AEÜ"
+  ],
   "city": "Kırşehir",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -1058,6 +1131,7 @@
  {
   "id": "koc-universitesi",
   "name": "Koç Üniversitesi",
+  "abbreviation": "KU",
   "city": "İstanbul",
   "type": "VAKIF",
   "kind": "GENEL",
@@ -1074,6 +1148,7 @@
  {
   "id": "kocaeli-universitesi",
   "name": "Kocaeli Üniversitesi",
+  "abbreviation": "KOÜ",
   "city": "Kocaeli",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -1090,6 +1165,7 @@
  {
   "id": "konya-teknik-universitesi",
   "name": "Konya Teknik Üniversitesi",
+  "abbreviation": "KTÜN",
   "city": "Konya",
   "type": "DEVLET",
   "kind": "TEKNIK",
@@ -1106,6 +1182,7 @@
  {
   "id": "kutahya-dumlupinar-universitesi",
   "name": "Kütahya Dumlupınar Üniversitesi",
+  "abbreviation": "DPÜ",
   "city": "Kütahya",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -1194,6 +1271,9 @@
  {
   "id": "mimar-sinan-guzel-sanatlar-universitesi",
   "name": "Mimar Sinan Güzel Sanatlar Üniversitesi",
+  "aliases": [
+   "MSÜ"
+  ],
   "city": "İstanbul",
   "type": "DEVLET",
   "kind": "SANAT",
@@ -1242,6 +1322,7 @@
  {
   "id": "nevsehir-haci-bektas-veli-universitesi",
   "name": "Nevşehir Hacı Bektaş Veli Üniversitesi",
+  "abbreviation": "NEVÜ",
   "city": "Nevşehir",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -1282,6 +1363,10 @@
  {
   "id": "orta-dogu-teknik-universitesi",
   "name": "Orta Doğu Teknik Üniversitesi",
+  "aliases": [
+   "METU",
+   "ODTU"
+  ],
   "city": "Ankara",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -1306,6 +1391,7 @@
  {
   "id": "ozyegin-universitesi",
   "name": "Özyeğin Üniversitesi",
+  "abbreviation": "ÖzÜ",
   "city": "İstanbul",
   "type": "VAKIF",
   "kind": "GENEL",
@@ -1314,6 +1400,7 @@
  {
   "id": "pamukkale-universitesi",
   "name": "Pamukkale Üniversitesi",
+  "abbreviation": "PAÜ",
   "city": "Denizli",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -1338,6 +1425,7 @@
  {
   "id": "sabanci-universitesi",
   "name": "Sabancı Üniversitesi",
+  "abbreviation": "SU",
   "city": "İstanbul",
   "type": "VAKIF",
   "kind": "GENEL",
@@ -1354,6 +1442,7 @@
  {
   "id": "sakarya-universitesi",
   "name": "Sakarya Üniversitesi",
+  "abbreviation": "SAÜ",
   "city": "Sakarya",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -1426,6 +1515,10 @@
  {
   "id": "sivas-cumhuriyet-universitesi",
   "name": "Sivas Cumhuriyet Üniversitesi",
+  "aliases": [
+   "CÜ",
+   "CUMHURİYET"
+  ],
   "city": "Sivas",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -1458,6 +1551,7 @@
  {
   "id": "tekirdag-namik-kemal-universitesi",
   "name": "Tekirdağ Namık Kemal Üniversitesi",
+  "abbreviation": "NKÜ",
   "city": "Tekirdağ",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -1466,6 +1560,11 @@
  {
   "id": "tobb-ekonomi-ve-teknoloji-universitesi",
   "name": "TOBB Ekonomi ve Teknoloji Üniversitesi",
+  "abbreviation": "TOBB ETÜ",
+  "aliases": [
+   "ETÜ",
+   "TOBB"
+  ],
   "city": "Ankara",
   "type": "VAKIF",
   "kind": "GENEL",
@@ -1474,6 +1573,11 @@
  {
   "id": "tokat-gaziosmanpasa-universitesi",
   "name": "Tokat Gaziosmanpaşa Üniversitesi",
+  "abbreviation": "TOGÜ",
+  "aliases": [
+   "GOP",
+   "GOÜ"
+  ],
   "city": "Tokat",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -1546,6 +1650,7 @@
  {
   "id": "van-yuzuncu-yil-universitesi",
   "name": "Van Yüzüncü Yıl Üniversitesi",
+  "abbreviation": "YYÜ",
   "city": "Van",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -1586,6 +1691,9 @@
  {
   "id": "yildiz-teknik-universitesi",
   "name": "Yıldız Teknik Üniversitesi",
+  "aliases": [
+   "YTU"
+  ],
   "city": "İstanbul",
   "type": "DEVLET",
   "kind": "TEKNIK",
@@ -1594,6 +1702,7 @@
  {
   "id": "yozgat-bozok-universitesi",
   "name": "Yozgat Bozok Üniversitesi",
+  "abbreviation": "BOZOK",
   "city": "Yozgat",
   "type": "DEVLET",
   "kind": "GENEL",
@@ -1610,6 +1719,7 @@
  {
   "id": "zonguldak-bulent-ecevit-universitesi",
   "name": "Zonguldak Bülent Ecevit Üniversitesi",
+  "abbreviation": "BEÜ",
   "city": "Zonguldak",
   "type": "DEVLET",
   "kind": "GENEL",

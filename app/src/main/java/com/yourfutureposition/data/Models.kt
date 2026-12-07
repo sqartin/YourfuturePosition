@@ -13,6 +13,10 @@ enum class UniversityKind { GENEL, TEKNIK, SAGLIK, SANAT, SOSYAL }
 data class University(
     val id: String,
     val name: String,
+    /** Yaygın kısaltma (ör. "TOBB ETÜ"); yoksa adın baş harflerinden üretilir. */
+    val abbreviation: String? = null,
+    /** Ek arama anahtarları (ör. "METU", "BOUN"). */
+    val aliases: List<String> = emptyList(),
     val city: String,
     val type: UniversityType,
     val kind: UniversityKind,
@@ -87,6 +91,8 @@ data class Department(
     /** Bu bölümü açabilecek en yüksek tier numarası (ör. Tıp için 3). */
     val minTier: Int = 4,
     val devletOnly: Boolean = false,
+    /** Arama için kısaltmalar (ör. "YBS", "PDR"). */
+    val aliases: List<String> = emptyList(),
     val profile: Profile = Profile(),
     val roles: List<String> = emptyList(),
 )

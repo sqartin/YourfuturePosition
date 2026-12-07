@@ -11,6 +11,10 @@ dayanarak, seçilen yıl sayısı sonrası (1–10 yıl) için şunu gösterir:
 - **Beklenen ortalama gelir** (çalışıyorsan)
 - **Yıllara göre grafik**: 1–10 yıl sonrası; bir yıla dokununca o yılın sonucu açılır
 - **Mezunların çalıştığı yerler**: bölüme özgü tipik işverenler / pozisyonlar
+- **Akıllı arama**: üniversite adı, şehir veya kısaltma (İTÜ, ODTÜ/METU, BOUN, YTÜ, DEÜ, İYTE,
+  TOBB ETÜ, MSGSÜ…); Türkçe karakter ve aksan fark etmez (`odtu`, `odtú`, `ODTÜ` aynı). Kısaltma,
+  veri setindeki `abbreviation` alanından ya da adın baş harflerinden üretilir; `aliases` ek anahtarlar
+  ekler. Bölümlerde de kısaltma çalışır (YBS, PDR, BÖTE, CENG…).
 
 ## ⚠️ Veri hakkında — önemli
 
@@ -32,7 +36,8 @@ modeldir ve uygulama içinde de böyle etiketlenir. Model:
 
 Veri `app/src/main/assets/` altındaki iki JSON dosyasındadır; kod değişmeden değiştirilebilir:
 
-- `universities.json` — `id, name, city, type (DEVLET|VAKIF), kind, tier` ve isteğe bağlı
+- `universities.json` — `id, name, city, type (DEVLET|VAKIF), kind, tier`, isteğe bağlı
+  `abbreviation` / `aliases` (arama kısaltmaları) ve isteğe bağlı
   `programs` (gerçek bölüm id listesi; verilirse kural tabanlı bölüm listesi yerine bu kullanılır).
 - `departments.json` — `groups` (alan profilleri) ve `departments` (bölüm + isteğe bağlı profil
   düzeltmeleri). Program bazında gerçek veri (YÖK Atlas / Cumhurbaşkanlığı İK Ofisi mezun istihdam

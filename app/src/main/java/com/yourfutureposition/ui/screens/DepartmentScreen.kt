@@ -24,7 +24,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.yourfutureposition.data.Catalog
-import com.yourfutureposition.data.matchesQuery
 import com.yourfutureposition.ui.AppViewModel
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -34,7 +33,7 @@ fun DepartmentScreen(vm: AppViewModel) {
     var query by rememberSaveable { mutableStateOf("") }
     val programs = remember(university) { vm.catalog.programsFor(university) }
     val grouped = remember(programs, query) {
-        programs.filter { "${it.name} ${it.faculty}".matchesQuery(query) }
+        vm.catalog.searchPrograms(programs, query)
             .groupBy { it.faculty }
             .toSortedMap(Catalog.turkishCollator)
     }

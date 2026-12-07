@@ -615,6 +615,9 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "FTR"
+   ],
    "profile": {
     "unemploymentStart": 0.25,
     "unemploymentLongRun": 0.1,
@@ -749,6 +752,10 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "CENG",
+    "BM"
+   ],
    "profile": {
     "unemploymentStart": 0.1,
     "unemploymentLongRun": 0.04,
@@ -832,6 +839,10 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "EEM",
+    "EE"
+   ],
    "profile": {
     "unemploymentStart": 0.14,
     "unemploymentLongRun": 0.05,
@@ -869,6 +880,9 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "IE"
+   ],
    "profile": {
     "unemploymentStart": 0.16,
     "unemploymentLongRun": 0.06,
@@ -890,7 +904,10 @@
    "group": "MUHENDISLIK",
    "years": 4,
    "minTier": 4,
-   "devletOnly": false
+   "devletOnly": false,
+   "aliases": [
+    "ME"
+   ]
   },
   {
    "id": "mekatronik-muhendisligi",
@@ -1218,6 +1235,9 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "MBG"
+   ],
    "profile": {
     "unemploymentStart": 0.38,
     "unemploymentLongRun": 0.14,
@@ -1377,6 +1397,10 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "Uİ",
+    "IR"
+   ],
    "profile": {
     "unemploymentStart": 0.35,
     "unemploymentLongRun": 0.13,
@@ -1393,6 +1417,10 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "SBKY",
+    "Kamu Yönetimi"
+   ],
    "profile": {
     "unemploymentStart": 0.38,
     "unemploymentLongRun": 0.14,
@@ -1421,6 +1449,9 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "ÇEEİ"
+   ],
    "profile": {
     "unemploymentStart": 0.38,
     "unemploymentLongRun": 0.14,
@@ -1463,6 +1494,9 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "YBS"
+   ],
    "profile": {
     "unemploymentStart": 0.18,
     "unemploymentLongRun": 0.06,
@@ -1607,6 +1641,9 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "TDE"
+   ],
    "profile": {
     "unemploymentStart": 0.42,
     "kamu": 0.38
@@ -1620,6 +1657,9 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "İDE"
+   ],
    "profile": {
     "unemploymentStart": 0.3,
     "unemploymentLongRun": 0.12,
@@ -1795,6 +1835,9 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "PDR"
+   ],
    "profile": {
     "unemploymentStart": 0.35
    }
@@ -1821,6 +1864,9 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "BÖTE"
+   ],
    "profile": {
     "unemploymentStart": 0.4,
     "kurumsal": 0.1
@@ -1834,6 +1880,9 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "DKAB"
+   ],
    "profile": {
     "unemploymentStart": 0.45
    }
@@ -1846,6 +1895,9 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "BESYO"
+   ],
    "profile": {
     "unemploymentStart": 0.55,
     "kamu": 0.4
@@ -1889,6 +1941,9 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "HİR"
+   ],
    "profile": {
     "unemploymentStart": 0.38
    }
@@ -1901,6 +1956,9 @@
    "years": 4,
    "minTier": 4,
    "devletOnly": false,
+   "aliases": [
+    "RTS"
+   ],
    "profile": {
     "unemploymentStart": 0.45,
     "serbest": 0.25
