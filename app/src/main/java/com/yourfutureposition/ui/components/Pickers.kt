@@ -31,13 +31,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -59,7 +61,7 @@ import kotlin.math.roundToInt
 
 /**
  * Döner tambur seçici (iOS saat seçicisi gibi): kaydırınca yuvaya oturur, her adımda titreşir.
- * Ortadaki değer büyük ve degradeli; uzaklaştıkça küçülür, solar ve geriye doğru eğilir.
+ * Ortadaki değer kalın; uzaklaştıkça solar ve geriye doğru eğilir.
  */
 @Composable
 fun WheelPicker(
@@ -67,8 +69,8 @@ fun WheelPicker(
     selected: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    itemHeight: Dp = 76.dp,
-    visibleCount: Int = 5,
+    itemHeight: Dp = 56.dp,
+    visibleCount: Int = 7,
     label: String = "",
 ) {
     val c = LocalAppColors.current
@@ -105,17 +107,9 @@ fun WheelPicker(
     ) {
         // Seçim bandı
         Box(
-            Modifier.padding(horizontal = 24.dp).fillMaxWidth().height(itemHeight)
-                .glass(RoundedCornerShape(26.dp), strong = true),
+            Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(itemHeight)
+                .clip(RoundedCornerShape(12.dp)).background(c.fill),
         )
-        Canvas(Modifier.padding(horizontal = 24.dp).fillMaxWidth().height(itemHeight)) {
-            drawRoundRect(
-                Brush.horizontalGradient(listOf(c.accentStart, c.accentMid, c.accentEnd)),
-                cornerRadius = CornerRadius(26.dp.toPx()),
-                style = Stroke(1.5.dp.toPx()),
-                alpha = 0.8f,
-            )
-        }
         LazyColumn(
             state = listState,
             flingBehavior = fling,
@@ -152,17 +146,20 @@ fun WheelPicker(
                             val d = if (item == null) 2f
                             else (item.offset + item.size / 2f - viewportCenter) / itemPx
                             val ad = abs(d).coerceAtMost(2.5f)
-                            val s = 1f - 0.22f * ad
+                            val s = 1f - 0.08f * ad
                             scaleX = s; scaleY = s
-                            alpha = (1f - 0.32f * ad).coerceAtLeast(0.15f)
-                            rotationX = -d * 22f
+                            alpha = (1f - 0.28f * ad).coerceAtLeast(0.1f)
+                            rotationX = -d * 18f
                             cameraDistance = 12f * density
                         },
                     contentAlignment = Alignment.Center,
                 ) {
-                    val style = MaterialTheme.typography.displayMedium
-                    if (isCenter) GradientText("$v", style)
-                    else Text("$v", style = style, color = c.textMuted)
+                    Text(
+                        "$v",
+                        style = MaterialTheme.typography.headlineLarge,
+                        fontWeight = if (isCenter) FontWeight.Bold else FontWeight.Normal,
+                        color = if (isCenter) c.text else c.textSecondary,
+                    )
                 }
             }
         }
@@ -170,7 +167,7 @@ fun WheelPicker(
 }
 
 /**
- * Adımlı kaydırıcı: degrade dolgu, parlayan tutamak, her adımda titreşim.
+ * Adımlı kaydırıcı: marka renginde dolgu, beyaz tutamak, her adımda titreşim.
  * Dokunarak ya da sürükleyerek seçilir.
  */
 @Composable
@@ -223,25 +220,19 @@ fun StepSlider(
             val cy = size.height / 2
             val left = thumbR
             val right = size.width - thumbR
-            val track = 8.dp.toPx()
-            drawRoundRect(c.glassStrong, Offset(left, cy - track / 2), Size(right - left, track), CornerRadius(track / 2))
+            val track = 4.dp.toPx()
+            drawRoundRect(c.fill, Offset(left, cy - track / 2), Size(right - left, track), CornerRadius(track / 2))
             val x = left + (right - left) * pos.value
-            drawRoundRect(
-                Brush.horizontalGradient(listOf(c.accentStart, c.accentMid, c.accentEnd), startX = left, endX = right),
-                Offset(left, cy - track / 2), Size(x - left, track), CornerRadius(track / 2),
-            )
-            // Adım noktaları
+            drawRoundRect(c.brand, Offset(left, cy - track / 2), Size(x - left, track), CornerRadius(track / 2))
+            // Adım çentikleri
             for (i in 0..steps) {
                 val tx = left + (right - left) * i / steps
-                drawCircle(if (tx <= x) c.night.copy(alpha = 0.35f) else c.textFaint, 2.dp.toPx(), Offset(tx, cy))
+                drawCircle(if (tx <= x) c.brand else c.separator, 2.5.dp.toPx(), Offset(tx, cy))
             }
-            // Parlayan tutamak
-            drawCircle(
-                Brush.radialGradient(listOf(c.accentMid.copy(alpha = 0.55f), Color.Transparent), center = Offset(x, cy), radius = thumbR * 2.4f),
-                thumbR * 2.4f, Offset(x, cy),
-            )
+            // Beyaz tutamak + yumuşak gölge
+            drawCircle(Color.Black.copy(alpha = 0.10f), thumbR + 1.5.dp.toPx(), Offset(x, cy + 1.5.dp.toPx()))
+            drawCircle(Color.Black.copy(alpha = 0.06f), thumbR + 0.5.dp.toPx(), Offset(x, cy))
             drawCircle(Color.White, thumbR, Offset(x, cy))
-            drawCircle(c.accentMid, thumbR * 0.38f, Offset(x, cy))
         }
     }
 }

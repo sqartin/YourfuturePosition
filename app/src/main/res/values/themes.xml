@@ -1,6 +1,5 @@
 <resources>
-    <!-- Uygulama her zaman koyu; açılışta beyaz ekran parlamasın diye pencere zemini gece rengi. -->
-    <style name="Theme.YourFuturePosition" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/night</item>
+    <style name="Theme.YourFuturePosition" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
     </style>
 </resources>

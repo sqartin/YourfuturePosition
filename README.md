@@ -57,19 +57,15 @@ python3 tools/build_dataset.py build/yokatlas_lisans.json app/src/main/assets
 
 ## Arayüz
 
-Koyu "gece + kuzey ışıkları" teması: arkada yavaşça süzülen mor-pembe-turuncu ışıklar, üzerinde
-buzlu cam kartlar ve degrade vurgular.
+Sade, telefonun kendi uygulamaları gibi: gruplanmış listeler, tek düz marka rengi (koyu yeşil),
+renk geçişi ya da parlama yok. Açık/koyu mod telefona göre.
 
-- **Giriş 3 adım**: yaş kaydırmalı çarkla seçilir (yuvaya oturur, her adımda titreşir), durum
-  kartlarla seçilir (üniversitedeysen sınıf, mezunsan yıl seçimi kartın içinde açılır), kaç yıl
-  sonrası kaydırıcıyla seçilir.
-- **Listeler**: satırlar sırayla belirir, basınca hafifçe küçülür; aramada satırlar kayarak yer değiştirir.
-- **Sonuç**: halka grafik dönerek çizilir, ortadaki yüzde ve beklenen gelir sayarak gelir. Bir dilime
-  ya da satıra dokununca o durum vurgulanır. Yıl seçilince halka, çubuklar ve maaşlar yeni değerlere akar.
-- Telefonda "animasyonları kaldır" açıksa hareketler atlanır.
+- **Giriş 3 adım**: yaş kaydırmalı çarkla seçilir (her sayıda hafif titreşim), durum listeden
+  seçilir (üniversitedeysen sınıf seçimi altta açılır), kaç yıl sonrası kaydırıcıyla seçilir.
+- **Hareket**: sayfalar itilerek açılır/kapanır, seçim çubukları kayar, sayılar sayarak değişir,
+  çubuklar yıl değişince yeni değerlerine akar. Telefonda "animasyonları kaldır" açıksa atlanır.
 
-Yazı tipleri: Bricolage Grotesque (başlık ve sayılar) ve Figtree (metin), ikisi de SIL Open Font
-License ile (`licenses/`).
+Yazı tipi: Figtree (SIL Open Font License, `licenses/`).
 
 Ekran görüntüleri `app/src/test/snapshots/images/` klasöründedir (Paparazzi ile üretilir):
 
@@ -85,7 +81,7 @@ app/src/main/java/com/yourfutureposition/
   data/Catalog.kt           JSON yükleme, üniversite→program listesi, Türkçe/kısaltma arama
   domain/ProjectionEngine.kt Tahmin motoru (olasılıklar + maaş)
   ui/                       Jetpack Compose ekranları (profil, üniversite, bölüm, sonuç)
-  ui/components/Fx.kt       Arka plan, cam kart, degrade düğme, basma/sırayla belirme animasyonları
+  ui/components/Ui.kt       Düğmeler, gruplanmış liste, segment kontrolü, sayfa geçişi
   ui/components/Pickers.kt  Yaş çarkı ve adımlı kaydırıcı
 app/src/main/assets/        universities.json, departments.json, programs.json (üretilmiş)
 tools/                      YÖK Atlas veri çekme + veri seti üretme betikleri, alan profilleri

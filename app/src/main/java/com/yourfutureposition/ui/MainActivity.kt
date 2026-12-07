@@ -2,29 +2,24 @@ package com.yourfutureposition.ui
 
 import android.os.Bundle
 import android.provider.Settings
-import android.graphics.Color
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.ContentTransform
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import com.yourfutureposition.ui.components.slideStep
+import com.yourfutureposition.ui.theme.LocalAppColors
 import com.yourfutureposition.ui.screens.DepartmentScreen
 import com.yourfutureposition.ui.screens.ProfileScreen
 import com.yourfutureposition.ui.screens.ResultScreen
 import com.yourfutureposition.ui.screens.UniversityScreen
 import com.yourfutureposition.ui.theme.AppTheme
-import com.yourfutureposition.ui.components.AuroraBackground
-import com.yourfutureposition.ui.components.EaseOutQuint
 import com.yourfutureposition.ui.theme.LocalReduceMotion
 
 class MainActivity : ComponentActivity() {
@@ -32,10 +27,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-        )
+        enableEdgeToEdge()
         val noAnimations = Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
         setContent { AppTheme(reduceMotion = noAnimations) { App(vm.state) } }
     }
@@ -44,22 +36,16 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun App(state: AppState) {
     val reduce = LocalReduceMotion.current
+    val c = LocalAppColors.current
     BackHandler(enabled = state.screen != Screen.PROFILE || state.profileStep > 0) { state.back() }
-    AuroraBackground {
-        AnimatedContent(
-            targetState = state.screen,
-            transitionSpec = {
-                if (reduce) {
-                    ContentTransform(fadeIn(tween(0)), fadeOut(tween(0)))
-                } else {
-                    // İleri giderken yeni sayfa sağdan gelir, geri dönerken soldan.
-                    val dir = if (state.navigatingBack) -1 else 1
-                    (slideInHorizontally(tween(440, easing = EaseOutQuint)) { w -> dir * w / 3 } + fadeIn(tween(320, delayMillis = 60)))
-                        .togetherWith(slideOutHorizontally(tween(320, easing = EaseOutQuint)) { w -> -dir * w / 5 } + fadeOut(tween(180)))
-                }
-            },
-            label = "screen",
-        ) { screen ->
+    AnimatedContent(
+        targetState = state.screen,
+        transitionSpec = { slideStep(forward = !state.navigatingBack, reduce = reduce) },
+        label = "screen",
+        modifier = Modifier.fillMaxSize().background(c.bg),
+    ) { screen ->
+        // Her sayfanın kendi zemini olmalı: geçişte alttaki sayfa görünmesin.
+        Box(Modifier.fillMaxSize().background(c.bg)) {
             when (screen) {
                 Screen.PROFILE -> ProfileScreen(state)
                 Screen.UNIVERSITY -> UniversityScreen(state)

@@ -8,7 +8,11 @@ import com.yourfutureposition.ui.App
 import com.yourfutureposition.ui.AppState
 import com.yourfutureposition.ui.Screen
 import com.yourfutureposition.ui.StageType
-import com.yourfutureposition.ui.components.AuroraBackground
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import com.yourfutureposition.ui.theme.LocalAppColors
 import com.yourfutureposition.ui.screens.ResultScreen
 import com.yourfutureposition.ui.theme.AppTheme
 import org.junit.Rule
@@ -31,13 +35,16 @@ class ScreenSnapshotTest {
         showForPreview(uni?.let { c.university(it) }, null, screen)
     }
 
-    private fun shot(state: AppState) = paparazzi.snapshot { AppTheme(reduceMotion = true) { App(state) } }
+    private fun shot(state: AppState, dark: Boolean = false) =
+        paparazzi.snapshot { AppTheme(dark = dark, reduceMotion = true) { App(state) } }
 
     @Test fun profileAge() = shot(state(Screen.PROFILE))
     @Test fun profileStage() = shot(state(Screen.PROFILE, step = 1).apply { stageType = StageType.STUDENT; grade = 2 })
     @Test fun profileHorizon() = shot(state(Screen.PROFILE, step = 2))
     @Test fun university() = shot(state(Screen.UNIVERSITY))
     @Test fun department() = shot(state(Screen.DEPARTMENT, "orta-dogu-teknik-universitesi"))
+    @Test fun profileAgeDark() = shot(state(Screen.PROFILE), dark = true)
+    @Test fun universityDark() = shot(state(Screen.UNIVERSITY), dark = true)
 }
 
 /** Sonuç ekranı uzun: farklı kaydırma konumlarında birkaç parça halinde çizilir. */
@@ -53,15 +60,18 @@ class ResultSnapshotTest {
         showForPreview(c.university(uni), c.program(uni, dep), Screen.RESULT)
     }
 
-    private fun shots(state: AppState, parts: Int) {
+    private fun shots(state: AppState, parts: Int, dark: Boolean = false) {
         repeat(parts) { i ->
             paparazzi.snapshot("part$i") {
-                AppTheme(reduceMotion = true) { AuroraBackground { ResultScreen(state, ScrollState(i * 1900)) } }
+                AppTheme(dark = dark, reduceMotion = true) {
+                    Box(Modifier.fillMaxSize().background(LocalAppColors.current.bg)) { ResultScreen(state, ScrollState(i * 1900)) }
+                }
             }
         }
     }
 
     @Test fun result() = shots(state("orta-dogu-teknik-universitesi", "bilgisayar-muhendisligi"), 4)
+    @Test fun resultDark() = shots(state("orta-dogu-teknik-universitesi", "bilgisayar-muhendisligi"), 1, dark = true)
     @Test fun resultStudying() = shots(state("hacettepe-universitesi", "tip", horizon = 3), 1)
 }
 
@@ -72,7 +82,7 @@ class AnimationGifTest {
 
     private fun gif(name: String, end: Long, state: AppState) {
         val view = androidx.compose.ui.platform.ComposeView(paparazzi.context).apply {
-            setContent { AppTheme { App(state) } }
+            setContent { AppTheme(dark = false) { App(state) } }
         }
         paparazzi.gif(view, name, start = 0L, end = end, fps = 20)
     }
@@ -85,8 +95,23 @@ class AnimationGifTest {
             c.program("orta-dogu-teknik-universitesi", "bilgisayar-muhendisligi"), Screen.RESULT)
     })
 
-    @Test fun universityReveal() = gif("university", 1400L, AppState().apply {
-        useCatalog(TestCatalog.catalog)
-        showForPreview(null, null, Screen.UNIVERSITY)
-    })
+    /** Giriş akışı: adımlar arası itme geçişi, durum seçimi ve sınıf seçiminin açılması. */
+    @Test fun profileFlow() {
+        val state = AppState().apply { useCatalog(TestCatalog.catalog) }
+        val view = androidx.compose.ui.platform.ComposeView(paparazzi.context).apply {
+            setContent {
+                androidx.compose.runtime.LaunchedEffect(Unit) {
+                    kotlinx.coroutines.delay(300); state.nextProfileStep()
+                    kotlinx.coroutines.delay(800); state.stageType = StageType.STUDENT
+                    kotlinx.coroutines.delay(600); state.grade = 3
+                    kotlinx.coroutines.delay(500); state.nextProfileStep()
+                    kotlinx.coroutines.delay(700); state.horizon = 6
+                    kotlinx.coroutines.delay(300); state.horizon = 7
+                    kotlinx.coroutines.delay(300); state.horizon = 8
+                }
+                AppTheme(dark = false) { App(state) }
+            }
+        }
+        paparazzi.gif(view, "flow", start = 0L, end = 4200L, fps = 20)
+    }
 }

@@ -5,12 +5,9 @@ import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,11 +18,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,26 +32,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.yourfutureposition.data.Program
 import com.yourfutureposition.data.ProgramVariant
 import com.yourfutureposition.domain.Outcome
 import com.yourfutureposition.domain.Projection
 import com.yourfutureposition.ui.AppState
-import com.yourfutureposition.ui.components.EaseOutQuint
-import com.yourfutureposition.ui.components.GlassCard
-import com.yourfutureposition.ui.components.GradientText
-import com.yourfutureposition.ui.components.glass
-import com.yourfutureposition.ui.components.pressable
+import com.yourfutureposition.ui.components.GroupedSection
+import com.yourfutureposition.ui.components.RowDivider
+import com.yourfutureposition.ui.components.SecondaryButton
+import com.yourfutureposition.ui.components.SegmentedControl
 import com.yourfutureposition.ui.components.rememberCountUp
-import com.yourfutureposition.ui.components.staggerIn
-import com.yourfutureposition.ui.theme.Display
+import com.yourfutureposition.ui.components.rememberReveal
+import com.yourfutureposition.ui.components.rowClickable
 import com.yourfutureposition.ui.theme.LocalAppColors
 import com.yourfutureposition.ui.theme.LocalReduceMotion
 import kotlin.math.ceil
@@ -69,147 +62,137 @@ fun ResultScreen(state: AppState, scroll: ScrollState = rememberScrollState()) {
     val c = LocalAppColors.current
     val timeline = remember(program, age, stage) { state.timeline() }
     val p = timeline.firstOrNull { it.horizonYears == state.horizon } ?: state.projection() ?: return
-    val reveal = rememberReveal(durationMs = 1400, delayMs = 250)
+    val reveal = rememberReveal(durationMs = 900, delayMs = 200)
     var highlighted by remember { mutableStateOf<Outcome?>(null) }
     val studying = p.yearsSinceGraduation < 0
+    val section = Modifier.padding(horizontal = 16.dp)
 
     Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
-        ScreenHeader(title = program.department.name, subtitle = program.university.name, onBack = { state.back() })
-        Spacer(Modifier.height(18.dp))
-        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Hero(p, reveal, highlighted, { highlighted = it }, Modifier.staggerIn(2))
+        ScreenHeader(title = program.department.name, subtitle = program.university.name, onBack = { state.back() }, backLabel = "Bölümler")
 
-            GlassCard(Modifier.staggerIn(3)) {
-                SectionHeading("Yıl yıl", "Bir yıla dokun; yukarıdaki halka ve aşağıdaki her şey o yıla göre değişir.")
-                TimelineChart(timeline, state.horizon) { state.horizon = it }
-                Spacer(Modifier.height(10.dp))
-                Legend(Outcome.entries.filter { o -> timeline.any { it.probabilityOf(o) > 0.001 } })
-            }
+        Text(
+            "Kaç yıl sonra?", style = MaterialTheme.typography.bodySmall, color = c.textSecondary,
+            modifier = Modifier.padding(start = 32.dp, top = 20.dp, bottom = 7.dp),
+        )
+        SegmentedControl(
+            labels = (1..AppState.MAX_HORIZON).map { "$it" },
+            selected = state.horizon - 1,
+            onSelect = { state.horizon = it + 1 },
+            descriptions = (1..AppState.MAX_HORIZON).map { "$it yıl sonra" },
+            modifier = section,
+        )
+        Spacer(Modifier.height(20.dp))
 
-            if (!studying) {
-                GlassCard(Modifier.staggerIn(4)) {
-                    SectionHeading("${p.horizonYears} yıl sonra olasılıklar", "Bir satıra dokunursan halkada parlar.")
-                    p.shares.filter { it.probability > 0.001 }.sortedByDescending { it.probability }.forEach { s ->
+        Column(verticalArrangement = Arrangement.spacedBy(28.dp)) {
+            GroupedSection(section) {
+                Summary(p, reveal, highlighted)
+                if (!studying) {
+                    RowDivider()
+                    p.shares.filter { it.probability > 0.001 }.sortedByDescending { it.probability }.forEachIndexed { i, s ->
+                        if (i > 0) RowDivider(startInset = 38.dp)
                         OutcomeRow(
                             s, highlighted = highlighted == s.outcome,
-                            dimmed = highlighted != null && highlighted != s.outcome, reveal = reveal,
+                            dimmed = highlighted != null && highlighted != s.outcome,
                         ) { highlighted = if (highlighted == s.outcome) null else s.outcome }
                     }
                 }
-                if (p.shares.any { it.salary != null && it.probability > 0.01 }) {
-                    GlassCard(Modifier.staggerIn(5)) {
-                        SectionHeading("Aylık net maaş", "Beyaz nokta ortanca maaş, renkli çubuk alt ve üst sınır.")
-                        SalaryRangeChart(p.shares, reveal)
+            }
+
+            p.expectedMonthlyIncome?.let { income ->
+                GroupedSection(section, footer = "Çalışma ihtimallerine göre ağırlıklı ortalama, ${catalog.meta.referenceYear} TL'si ile.") {
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("Beklenen aylık net gelir", style = MaterialTheme.typography.bodyLarge, color = c.text, modifier = Modifier.weight(1f))
+                        val shown = rememberCountUp(income, durationMs = 900, delayMs = 200)
+                        Text(
+                            formatTry(shown), style = MaterialTheme.typography.titleMedium, color = c.text,
+                            modifier = Modifier.semantics { contentDescription = formatTry(income) },
+                        )
                     }
                 }
             }
 
-            YokAtlasCard(program, catalog.meta.referenceYear)
-
-            GlassCard {
-                SectionHeading("Mezunlar nerede çalışıyor?")
-                catalog.rolesOf(program.department).forEach { r ->
-                    Row(Modifier.padding(vertical = 5.dp), verticalAlignment = Alignment.Top) {
-                        Box(Modifier.padding(top = 7.dp).size(8.dp).clip(CircleShape).background(c.accentHorizontal))
-                        Spacer(Modifier.width(12.dp))
-                        Text(r, style = MaterialTheme.typography.bodyMedium, color = c.text)
-                    }
+            GroupedSection(section, title = "Yıllara göre", footer = "Bir sütuna dokunarak o yılı seçebilirsin.") {
+                Column(Modifier.padding(16.dp)) {
+                    TimelineChart(timeline, state.horizon) { state.horizon = it }
+                    Spacer(Modifier.height(12.dp))
+                    Legend(Outcome.entries.filter { o -> timeline.any { it.probabilityOf(o) > 0.001 } })
                 }
             }
 
-            Text(
-                "Maaşlar aylık net ve ${catalog.meta.referenceYear} TL'si cinsinden (enflasyondan arındırılmış). " +
-                    "${catalog.meta.note} Kaynak: ${catalog.meta.source}.",
-                style = MaterialTheme.typography.bodySmall,
-                color = c.textFaint,
-                modifier = Modifier.padding(horizontal = 6.dp),
-            )
+            if (!studying && p.shares.any { it.salary != null && it.probability > 0.01 }) {
+                GroupedSection(section, title = "Aylık net maaş", footer = "Nokta ortanca maaş, çubuk alt ve üst sınır.") {
+                    Column(Modifier.padding(16.dp)) { SalaryRangeChart(p.shares, reveal) }
+                }
+            }
 
-            Box(
-                Modifier.fillMaxWidth().heightIn(min = 56.dp).pressable(onClick = state::editProfile)
-                    .glass(RoundedCornerShape(28.dp)),
-                contentAlignment = Alignment.Center,
-            ) { Text("Yaşımı ya da durumumu değiştir", style = MaterialTheme.typography.titleMedium, color = c.text) }
-            Spacer(Modifier.navigationBarsPadding().height(16.dp))
+            YokAtlasSection(program, catalog.meta.referenceYear, section)
+
+            GroupedSection(section, title = "Mezunlar nerede çalışıyor?") {
+                catalog.rolesOf(program.department).forEachIndexed { i, r ->
+                    if (i > 0) RowDivider()
+                    Text(
+                        r, style = MaterialTheme.typography.bodyLarge, color = c.text,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = 16.dp, vertical = 11.dp),
+                    )
+                }
+            }
+
+            Column(section) {
+                SecondaryButton("Bilgilerimi değiştir", onClick = state::editProfile)
+                Text(
+                    "Maaşlar aylık net ve ${catalog.meta.referenceYear} TL'si cinsinden (enflasyondan arındırılmış). " +
+                        "${catalog.meta.note} Kaynak: ${catalog.meta.source}.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = c.textSecondary,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
+                )
+            }
+            Spacer(Modifier.navigationBarsPadding())
         }
     }
 }
 
-/** Açılış anı: halka dönerek çizilir, ortadaki yüzde sayarak gelir. */
+/** Üst özet: en olası durumun yüzdesi sayarak gelir, cümle ve dağılım çubuğu. */
 @Composable
-private fun Hero(p: Projection, reveal: Float, highlighted: Outcome?, onHighlight: (Outcome?) -> Unit, modifier: Modifier) {
+private fun Summary(p: Projection, reveal: Float, highlighted: Outcome?) {
     val c = LocalAppColors.current
     val reduce = LocalReduceMotion.current
     val since = p.yearsSinceGraduation
     val focus = highlighted?.let { h -> p.shares.firstOrNull { it.outcome == h } } ?: p.mostLikely
-    GlassCard(modifier, padding = 20.dp) {
-        Box(
-            Modifier.align(Alignment.CenterHorizontally).glass(CircleShape, strong = true)
-                .padding(horizontal = 14.dp, vertical = 7.dp),
-        ) {
-            Text("${p.horizonYears} yıl sonra, ${p.ageAtHorizon} yaşında", style = MaterialTheme.typography.labelLarge, color = c.text)
-        }
-        Spacer(Modifier.height(18.dp))
-        DonutChart(
-            shares = p.shares, reveal = reveal, highlighted = highlighted, onSelect = onHighlight,
-            modifier = Modifier.align(Alignment.CenterHorizontally),
-        ) {
-            val pct = (focus.probability * 100).roundToInt()
-            val shown = rememberCountUp(pct, durationMs = 1300, delayMs = 250)
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = "${focus.outcome.shortLabel} yüzde $pct" },
-            ) {
-                GradientText("%$shown", MaterialTheme.typography.displayMedium)
-                AnimatedContent(
-                    targetState = focus.outcome,
-                    transitionSpec = {
-                        if (reduce) ContentTransform(fadeIn(tween(0)), fadeOut(tween(0)))
-                        else (fadeIn(tween(260, 80)) + scaleIn(tween(320, easing = EaseOutQuint), 0.85f)) togetherWith fadeOut(tween(120))
-                    },
-                    label = "centerLabel",
-                ) { o -> Text(o.shortLabel, style = MaterialTheme.typography.titleMedium, color = c.textMuted) }
-            }
-        }
-        Spacer(Modifier.height(18.dp))
-        AnimatedContent(
-            targetState = focus.outcome to (focus.probability * 100).roundToInt(),
-            transitionSpec = {
-                if (reduce) ContentTransform(fadeIn(tween(0)), fadeOut(tween(0)))
-                else fadeIn(tween(300, 100)) togetherWith fadeOut(tween(120))
-            },
-            label = "phrase",
-            modifier = Modifier.fillMaxWidth(),
-        ) { (o, pct) ->
-            Text(
-                if (o == Outcome.OGRENCI && since < 0) "Bu tarihte hâlâ öğrenci olacaksın."
-                else "%$pct ihtimalle ${phraseOf(o)}.",
-                style = MaterialTheme.typography.headlineSmall, color = c.text, textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
+    Column(Modifier.fillMaxWidth().padding(16.dp)) {
+        Text(
+            "${p.horizonYears} yıl sonra, ${p.ageAtHorizon} yaşında",
+            style = MaterialTheme.typography.bodyMedium, color = c.textSecondary,
+        )
         if (since < 0) {
+            Text("Hâlâ öğrenci olacaksın", style = MaterialTheme.typography.headlineMedium, color = c.text,
+                modifier = Modifier.padding(top = 6.dp))
             Text(
                 "Mezuniyetine o tarihten sonra yaklaşık ${ceil(-since).toInt()} yıl kalacak. Mezuniyet sonrasını görmek için " +
-                    "aşağıdan daha ileri bir yıl seç.",
-                style = MaterialTheme.typography.bodyMedium, color = c.textMuted, textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    "yukarıdan daha ileri bir yıl seç.",
+                style = MaterialTheme.typography.bodyMedium, color = c.textSecondary, modifier = Modifier.padding(top = 4.dp),
             )
+            return@Column
         }
-        p.expectedMonthlyIncome?.let { income ->
-            Spacer(Modifier.height(18.dp))
-            val shownIncome = rememberCountUp(income, durationMs = 1500, delayMs = 400)
-            Column(
-                Modifier.fillMaxWidth().glass(RoundedCornerShape(22.dp), strong = true).padding(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text("Çalışıyorsan beklenen aylık net gelir", style = MaterialTheme.typography.bodyMedium, color = c.textMuted)
-                GradientText(
-                    formatTry(shownIncome), MaterialTheme.typography.headlineLarge,
-                    modifier = Modifier.semantics { contentDescription = formatTry(income) },
-                )
-            }
-        }
+        val pct = (focus.probability * 100).roundToInt()
+        val shown = rememberCountUp(pct, durationMs = 800, delayMs = 150)
+        Text(
+            "%$shown", style = MaterialTheme.typography.displayLarge, color = c.brand,
+            modifier = Modifier.padding(top = 2.dp).semantics { contentDescription = "Yüzde $pct" },
+        )
+        AnimatedContent(
+            targetState = focus.outcome,
+            transitionSpec = {
+                if (reduce) ContentTransform(fadeIn(tween(0)), fadeOut(tween(0)))
+                else fadeIn(tween(220, 60)) togetherWith fadeOut(tween(100))
+            },
+            label = "phrase",
+        ) { o -> Text("ihtimalle ${phraseOf(o)}.", style = MaterialTheme.typography.titleLarge, color = c.text) }
+        Spacer(Modifier.height(16.dp))
+        DistributionBar(p.shares, reveal, highlighted)
     }
 }
 
@@ -225,37 +208,33 @@ private fun phraseOf(o: Outcome) = when (o) {
 }
 
 @Composable
-private fun YokAtlasCard(program: Program, year: Int) {
+private fun YokAtlasSection(program: Program, year: Int, modifier: Modifier) {
     val uriHandler = LocalUriHandler.current
     val c = LocalAppColors.current
-    GlassCard {
-        SectionHeading(
-            "YÖK Atlas $year",
-            "${program.info.faculty}, ${program.info.years} yıl" + (program.info.scoreType?.let { ", $it puan türü" } ?: ""),
-        )
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            program.info.variants.forEach { v ->
-                Column(
-                    Modifier.fillMaxWidth()
-                        .pressable(onClickLabel = "YÖK Atlas'ta aç") { uriHandler.openUri(v.yokAtlasUrl) }
-                        .glass(RoundedCornerShape(20.dp), strong = true)
-                        .padding(14.dp),
-                ) {
-                    Text(v.name, style = MaterialTheme.typography.titleSmall, color = c.text)
+    GroupedSection(
+        modifier,
+        title = "YÖK Atlas $year",
+        footer = "${program.info.faculty}, ${program.info.years} yıl" +
+            (program.info.scoreType?.let { ", $it puan türü" } ?: "") + ". Bir satıra dokunursan YÖK Atlas sayfası açılır.",
+    ) {
+        program.info.variants.forEachIndexed { i, v ->
+            if (i > 0) RowDivider()
+            Row(
+                Modifier.fillMaxWidth()
+                    .rowClickable(onClickLabel = "YÖK Atlas'ta aç") { uriHandler.openUri(v.yokAtlasUrl) }
+                    .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(v.name, style = MaterialTheme.typography.bodyLarge, color = c.text)
                     val place = listOfNotNull(v.faculty?.takeIf { it != program.info.faculty }, v.city).joinToString(", ")
-                    if (place.isNotEmpty()) {
-                        Text(place, style = MaterialTheme.typography.bodySmall, color = c.textMuted)
-                    }
-                    Spacer(Modifier.height(10.dp))
+                    if (place.isNotEmpty()) Text(place, style = MaterialTheme.typography.bodySmall, color = c.textSecondary)
+                    Spacer(Modifier.height(8.dp))
                     VariantStats(v)
                 }
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = c.textTertiary, modifier = Modifier.size(22.dp))
             }
         }
-        Text(
-            "Bir karta dokunursan programın YÖK Atlas sayfası açılır.",
-            style = MaterialTheme.typography.bodySmall, color = c.textFaint,
-            modifier = Modifier.padding(top = 10.dp),
-        )
     }
 }
 
@@ -271,8 +250,8 @@ private fun VariantStats(v: ProgramVariant) {
     Row(Modifier.fillMaxWidth()) {
         stats.forEach { (value, label) ->
             Column(Modifier.weight(1f)) {
-                Text(value, style = MaterialTheme.typography.titleMedium.copy(fontFamily = Display), color = c.text, maxLines = 1)
-                Text(label, style = MaterialTheme.typography.labelSmall, color = c.textMuted)
+                Text(value, style = MaterialTheme.typography.titleSmall, color = c.text, maxLines = 1)
+                Text(label, style = MaterialTheme.typography.labelSmall, color = c.textSecondary)
             }
         }
     }
