@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.yourfutureposition.ui.components.slideStep
 import com.yourfutureposition.ui.theme.LocalAppColors
+import com.yourfutureposition.ui.screens.AboutScreen
 import com.yourfutureposition.ui.screens.DepartmentScreen
 import com.yourfutureposition.ui.screens.ProfileScreen
 import com.yourfutureposition.ui.screens.ResultScreen
@@ -51,6 +52,7 @@ fun App(state: AppState) {
                 Screen.UNIVERSITY -> UniversityScreen(state)
                 Screen.DEPARTMENT -> DepartmentScreen(state)
                 Screen.RESULT -> ResultScreen(state)
+                Screen.ABOUT -> AboutScreen(state)
             }
         }
     }

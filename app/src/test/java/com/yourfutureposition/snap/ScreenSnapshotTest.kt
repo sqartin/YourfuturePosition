@@ -43,6 +43,7 @@ class ScreenSnapshotTest {
     @Test fun profileHorizon() = shot(state(Screen.PROFILE, step = 2))
     @Test fun university() = shot(state(Screen.UNIVERSITY))
     @Test fun department() = shot(state(Screen.DEPARTMENT, "orta-dogu-teknik-universitesi"))
+    @Test fun about() = shot(state(Screen.ABOUT))
     @Test fun profileAgeDark() = shot(state(Screen.PROFILE), dark = true)
     @Test fun universityDark() = shot(state(Screen.UNIVERSITY), dark = true)
 }

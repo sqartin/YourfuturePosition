@@ -34,7 +34,7 @@ import com.yourfutureposition.ui.theme.LocalAppColors
 import java.text.NumberFormat
 import java.util.Locale
 
-private val TR = Locale("tr", "TR")
+private val TR = Locale.forLanguageTag("tr-TR")
 private val trNumber = NumberFormat.getIntegerInstance(TR)
 private val trDecimal = NumberFormat.getNumberInstance(TR).apply {
     minimumFractionDigits = 2; maximumFractionDigits = 2
@@ -68,6 +68,15 @@ fun BackButton(label: String = "Geri", onClick: () -> Unit) {
         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = null, tint = c.brand, modifier = Modifier.size(30.dp))
         Text(label, style = MaterialTheme.typography.bodyLarge, color = c.brand)
     }
+}
+
+/** Başlık çubuğundaki yazı bağlantısı ("Hakkında"). */
+@Composable
+fun TextLink(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Box(
+        modifier.heightIn(min = 44.dp).buttonClickable(onClickLabel = text, onClick = onClick).padding(horizontal = 4.dp),
+        contentAlignment = Alignment.Center,
+    ) { Text(text, style = MaterialTheme.typography.bodyLarge, color = LocalAppColors.current.brand) }
 }
 
 /** Ekran başlığı: geri düğmesi ve büyük başlık. */

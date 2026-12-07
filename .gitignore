@@ -9,3 +9,10 @@ captures/
 __pycache__/
 *.pyc
 app/src/test/snapshots/videos/
+
+# İmzalama anahtarı ve şifreleri: ASLA git'e eklenmez
+keystore.properties
+*.jks
+*.keystore
+app/src/test/snapshots/images/*StoreScreenshotTest*
+release-keys/

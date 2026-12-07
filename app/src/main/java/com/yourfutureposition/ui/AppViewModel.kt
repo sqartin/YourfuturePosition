@@ -17,7 +17,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-enum class Screen { PROFILE, UNIVERSITY, DEPARTMENT, RESULT }
+enum class Screen { PROFILE, UNIVERSITY, DEPARTMENT, RESULT, ABOUT }
 enum class StageType { PREPARING, STUDENT, GRADUATE }
 
 /** Android ViewModel: yalnızca kataloğu arka planda yükler; ekran durumu [AppState]'tedir. */
@@ -118,6 +118,14 @@ class AppState {
         go(Screen.RESULT)
     }
 
+    /** Hakkında sayfasından dönülecek ekran. */
+    private var aboutReturn = Screen.PROFILE
+
+    fun openAbout() {
+        aboutReturn = screen
+        go(Screen.ABOUT)
+    }
+
     fun editProfile() {
         profileStep = 0
         go(Screen.PROFILE)
@@ -135,6 +143,7 @@ class AppState {
                 Screen.UNIVERSITY -> Screen.PROFILE
                 Screen.DEPARTMENT -> Screen.UNIVERSITY
                 Screen.RESULT -> Screen.DEPARTMENT
+                Screen.ABOUT -> aboutReturn
             },
         )
         return true

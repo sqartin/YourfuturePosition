@@ -1,0 +1,134 @@
+# Play Store'a yükleme rehberi
+
+Uygulama Play Store kurallarına göre hazırlandı. Bu sayfa, Play Console'da neyi nereye yazacağını adım adım anlatır.
+
+## Hazır olanlar
+
+| Ne | Nerede |
+|---|---|
+| İmzalı uygulama paketi (AAB) | `gradle :app:bundleRelease` → `app/build/outputs/bundle/release/app-release.aab` |
+| Simge 512×512 | `store/icon-512.png` |
+| Öne çıkan görsel 1024×500 | `store/feature-graphic.png` |
+| Telefon ekran görüntüleri 1080×1920 (6 adet) | `store/screenshots/` |
+| Gizlilik politikası (Türkçe ve İngilizce) | `docs/privacy-policy.md`, `docs/privacy-policy.html` |
+
+Uygulamada yapılan Play ve güvenlik ayarları:
+
+- Hedef Android sürümü API 36 (Android 16); Play'in şu anki zorunluluğu bu.
+- En düşük Android sürümü 8.0 (API 26).
+- Hiç izin istemiyor; internet izni bile yok. Veri toplamıyor.
+- Telefon yedeğine veri alınmıyor, şifresiz (http) bağlantı kapalı.
+- Kod küçültülüyor ve karıştırılıyor (R8); uygulama 1,5 MB civarı.
+- İçindeki küçük yerel kütüphane 16 KB sayfa boyutuna uygun.
+- Bağlantılar yalnızca YÖK Atlas adreslerine gidiyor; tarayıcı yoksa uygulama çökmüyor.
+- "Hakkında" ekranında ve sonuç ekranının altında "resmî uygulama değildir, tahmindir" uyarısı var.
+
+## 1. İmza anahtarı (çok önemli)
+
+`release-keys/` klasöründe iki dosya var:
+
+- `upload-keystore.jks`: yükleme anahtarı
+- `keystore.properties`: anahtarın şifresi
+
+Bu iki dosyayı **güvenli bir yere yedekle** (ör. şifreli bir bulut klasörü). GitHub'a **koyma**; `.gitignore` bunu zaten engelliyor.
+
+Yeni bir AAB derlemek için `keystore.properties` dosyasını projenin ana klasörüne koy; dosyadaki `storeFile` satırı anahtarın yerini gösterir.
+
+Play Console ilk yüklemede **Play Uygulama İmzalama**'yı (Play App Signing) açar. Asıl anahtarı Google saklar. Yükleme anahtarını kaybedersen Play Console'dan yenisini isteyebilirsin.
+
+## 2. Play Console hesabı
+
+1. https://play.google.com/console adresinden geliştirici hesabı aç (tek seferlik 25 dolar).
+2. Kimlik doğrulamasını tamamla.
+3. **Kişisel hesap** açtıysan, uygulamayı herkese açmadan önce **kapalı test** yapman gerekir. En az 12 kişi uygulamayı 14 gün boyunca denemeli. Bu Google'ın kuralı.
+
+## 3. Uygulama oluştur
+
+- Uygulama adı: **Gelecek Pozisyonum**
+- Varsayılan dil: Türkçe
+- Uygulama mı, oyun mu: Uygulama
+- Ücretsiz mi, ücretli mi: Ücretsiz
+
+## 4. Mağaza sayfası
+
+**Kısa açıklama** (en fazla 80 karakter):
+
+> Bölümünü seç; mezunların iş, maaş ve işsizlik tahminini yıl yıl gör.
+
+**Tam açıklama:**
+
+> Gelecek Pozisyonum, Türkiye'deki üniversite bölümlerinden mezun olanların birkaç yıl sonra nerede çalışıyor olabileceğini tahmin eder.
+>
+> Nasıl çalışır?
+> • Yaşını ve şu an ne yaptığını seç: sınava hazırlanıyorum, üniversitede okuyorum ya da mezun oldum.
+> • Üniversiteni ara. Kısaltmalarla da bulursun: İTÜ, ODTÜ, YTÜ…
+> • Bölümünü seç: kontenjan ve taban puanları görürsün.
+> • 1 ile 10 yıl sonrasını seç ve sonucu gör.
+>
+> Neler görürsün?
+> • Kurumsal şirket, küçük işletme, devlet, akademi, kendi işi, yurt dışı ve işsizlik oranları
+> • Beklenen aylık net maaş ve maaş aralıkları
+> • Yıllara göre değişim grafiği
+> • Bölümün YÖK Atlas bilgileri
+>
+> Gizlilik: Uygulama hiçbir kişisel bilgi toplamaz. Hesap, reklam ve internet bağlantısı gerekmez.
+>
+> Önemli: Bu resmî bir uygulama değildir. YÖK, YÖK Atlas, ÖSYM ya da herhangi bir üniversiteyle bağlantısı yoktur. Üniversite ve bölüm bilgileri YÖK Atlas'ın herkese açık verilerinden alınmıştır. İş ve maaş oranları tahmindir, kesin sonuç değildir.
+
+**Görseller:**
+
+- Uygulama simgesi: `store/icon-512.png`
+- Öne çıkan görsel: `store/feature-graphic.png`
+- Telefon ekran görüntüleri: `store/screenshots/` içindeki 6 dosya (sırayla s1 … s6)
+
+**Kategori:** Eğitim
+
+## 5. Uygulama içeriği (Policy → App content)
+
+| Soru | Cevap |
+|---|---|
+| Gizlilik politikası | Gizlilik politikasının herkese açık bağlantısı (aşağıya bak) |
+| Uygulama erişimi | Tüm özellikler giriş yapmadan kullanılabilir |
+| Reklamlar | Hayır, reklam yok |
+| İçerik derecelendirmesi | Kategori: "Referans, Haber veya Eğitim". Şiddet, kumar gibi tüm sorulara **Hayır** |
+| Hedef kitle | **13-15, 16-17, 18 ve üzeri**. 13 yaş altını **seçme** |
+| Çocuklara hitap ediyor mu? | Hayır |
+| Veri güvenliği | "Uygulamanız kullanıcı verisi topluyor ya da paylaşıyor mu?" → **Hayır** |
+| Haber uygulaması mı? | Hayır |
+| Devlet uygulaması mı? | **Hayır** |
+| Finans / sağlık özellikleri | Yok |
+
+**Gizlilik politikası bağlantısı:** Play herkese açık bir web adresi ister. Politika şu sayfada hazır:
+
+https://claude.ai/artifact/AFBTNzxomgfQGCVRFJaQyd
+
+Sayfa şu an yalnızca sana açık. Sayfayı aç → **Paylaş** → **herkese açık bağlantı**'yı aç, sonra bağlantıyı Play Console'a yapıştır. İstersen aynı metni (`docs/privacy-policy.html`) başka bir yerde de yayınlayabilirsin, ör. Google Sites.
+
+## 6. Yükle ve yayınla
+
+1. Test → Kapalı test → Yeni sürüm oluştur.
+2. AAB dosyasını yükle. Sürüm notu: "İlk sürüm."
+3. Test edecek kişilerin e-postalarını ekle; 14 gün bekle.
+4. Sonra Üretim → Yeni sürüm → aynı AAB → İncelemeye gönder.
+
+## Yeni sürüm çıkarırken
+
+`app/build.gradle.kts` içinde `versionCode` sayısını 1 artır (2, 3, …) ve `versionName` değerini değiştir (1.0.1 gibi). Sonra:
+
+```
+gradle :app:bundleRelease
+```
+
+## Mağaza görsellerini yeniden üretmek
+
+```
+gradle :app:recordPaparazziDebug --tests '*StoreScreenshotTest*'
+python3 tools/store_assets.py
+```
+
+## Kaynaklar
+
+- Hedef API kuralı: https://support.google.com/googleplay/android-developer/answer/11926878
+- Hedef API ayrıntıları: https://developer.android.com/google/play/requirements/target-sdk
+- Kapalı test kuralı (kişisel hesaplar): https://support.google.com/googleplay/android-developer/answer/14151465
+- Veri güvenliği formu: https://support.google.com/googleplay/android-developer/answer/10787469

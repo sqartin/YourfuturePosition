@@ -69,7 +69,7 @@ class Catalog(
 
     companion object {
         private val json = Json { ignoreUnknownKeys = true }
-        val turkishCollator: Collator = Collator.getInstance(Locale("tr", "TR"))
+        val turkishCollator: Collator = Collator.getInstance(Locale.forLanguageTag("tr-TR"))
 
         fun parse(universitiesJson: String, departmentsJson: String, programsJson: String): Catalog =
             Catalog(
@@ -80,7 +80,7 @@ class Catalog(
     }
 }
 
-private val TR = Locale("tr", "TR")
+private val TR = Locale.forLanguageTag("tr-TR")
 private val COMBINING_MARKS = Regex("\\p{Mn}+")
 
 /**

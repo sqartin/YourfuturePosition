@@ -32,6 +32,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -143,12 +145,14 @@ fun ResultScreen(state: AppState, scroll: ScrollState = rememberScrollState()) {
             Column(section) {
                 SecondaryButton("Bilgilerimi değiştir", onClick = state::editProfile)
                 Text(
-                    "Maaşlar aylık net ve ${catalog.meta.referenceYear} TL'si cinsinden (enflasyondan arındırılmış). " +
+                    "Bu bir tahmindir, kesin sonuç değildir. Resmî bir YÖK ya da ÖSYM uygulaması değildir. " +
+                        "Maaşlar aylık net ve ${catalog.meta.referenceYear} TL'si cinsinden (enflasyondan arındırılmış). " +
                         "${catalog.meta.note} Kaynak: ${catalog.meta.source}.",
                     style = MaterialTheme.typography.bodySmall,
                     color = c.textSecondary,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp),
                 )
+                TextLink("Hakkında ve gizlilik", Modifier.padding(start = 12.dp), onClick = state::openAbout)
             }
             Spacer(Modifier.navigationBarsPadding())
         }
@@ -210,7 +214,17 @@ private fun phraseOf(o: Outcome) = when (o) {
 @Composable
 private fun YokAtlasSection(program: Program, year: Int, modifier: Modifier) {
     val uriHandler = LocalUriHandler.current
+    val context = LocalContext.current
     val c = LocalAppColors.current
+    // Yalnızca YÖK Atlas adreslerini açar; tarayıcı yoksa çökmek yerine bilgi verir.
+    fun open(url: String) {
+        if (!url.startsWith("https://yokatlas.yok.gov.tr/")) return
+        try {
+            uriHandler.openUri(url)
+        } catch (_: Exception) {
+            Toast.makeText(context, "Bağlantıyı açacak bir tarayıcı bulunamadı.", Toast.LENGTH_SHORT).show()
+        }
+    }
     GroupedSection(
         modifier,
         title = "YÖK Atlas $year",
@@ -221,7 +235,7 @@ private fun YokAtlasSection(program: Program, year: Int, modifier: Modifier) {
             if (i > 0) RowDivider()
             Row(
                 Modifier.fillMaxWidth()
-                    .rowClickable(onClickLabel = "YÖK Atlas'ta aç") { uriHandler.openUri(v.yokAtlasUrl) }
+                    .rowClickable(onClickLabel = "YÖK Atlas'ta aç") { open(v.yokAtlasUrl) }
                     .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

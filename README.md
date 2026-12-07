@@ -80,21 +80,27 @@ app/src/main/java/com/yourfutureposition/
   data/Models.kt            Veri modelleri (University, Department, Profile…)
   data/Catalog.kt           JSON yükleme, üniversite→program listesi, Türkçe/kısaltma arama
   domain/ProjectionEngine.kt Tahmin motoru (olasılıklar + maaş)
-  ui/                       Jetpack Compose ekranları (profil, üniversite, bölüm, sonuç)
+  ui/                       Jetpack Compose ekranları (profil, üniversite, bölüm, sonuç, hakkında)
   ui/components/Ui.kt       Düğmeler, gruplanmış liste, segment kontrolü, sayfa geçişi
   ui/components/Pickers.kt  Yaş çarkı ve adımlı kaydırıcı
 app/src/main/assets/        universities.json, departments.json, programs.json (üretilmiş)
-tools/                      YÖK Atlas veri çekme + veri seti üretme betikleri, alan profilleri
+tools/                      YÖK Atlas veri çekme + veri seti üretme betikleri, alan profilleri,
+                            store_assets.py (Play Store görselleri)
+store/                      Play Store simgesi, öne çıkan görsel, ekran görüntüleri
+docs/                       Gizlilik politikası
 app/src/test/               Birim testleri (katalog + tahmin motoru) ve ekran görüntüsü testleri
 ```
 
 ## Derleme
 
-Gereksinimler: JDK 17+, Android SDK (platform 35).
+Gereksinimler: JDK 17+, Android SDK (platform 36).
 
 ```bash
 ./gradlew :app:assembleDebug          # APK: app/build/outputs/apk/debug/app-debug.apk
 ./gradlew :app:testDebugUnitTest      # birim testleri
+./gradlew :app:bundleRelease          # Play Store paketi (AAB), keystore.properties gerekir
 ```
 
-Teknoloji: Kotlin 2.0, Jetpack Compose (Material 3), kotlinx.serialization, minSdk 24.
+Play Store'a yükleme adımları: [PLAY_STORE.md](PLAY_STORE.md).
+
+Teknoloji: Kotlin 2.1, Jetpack Compose (Material 3), kotlinx.serialization. minSdk 26, targetSdk 36.

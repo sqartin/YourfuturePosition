@@ -1,8 +1,6 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- yükselen sütunlar + mezuniyet kepi -->
-    <path android:fillColor="#FFFFFF" android:pathData="M34,70h8v-12h-8z M48,70h8v-20h-8z M62,70h8v-28h-8z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M54,30l18,7l-18,7l-18,-7z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M70,37v8h1.5v-8z" />
+    <!-- yükselen üç sütun -->
+    <path android:fillColor="#FFFFFF" android:pathData="M33.5,72V60.5A2.5,2.5 0 0 1 36.0,58H41.0A2.5,2.5 0 0 1 43.5,60.5V72Z M48.5,72V49.5A2.5,2.5 0 0 1 51.0,47H56.0A2.5,2.5 0 0 1 58.5,49.5V72Z M63.5,72V38.5A2.5,2.5 0 0 1 66.0,36H71.0A2.5,2.5 0 0 1 73.5,38.5V72Z" />
 </vector>

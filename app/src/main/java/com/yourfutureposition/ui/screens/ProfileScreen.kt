@@ -66,12 +66,14 @@ fun ProfileScreen(state: AppState) {
     val step = state.profileStep
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp)) {
-            Box(Modifier.height(44.dp), contentAlignment = Alignment.CenterStart) {
+            Box(Modifier.fillMaxWidth().height(44.dp)) {
                 androidx.compose.animation.AnimatedVisibility(
                     visible = step > 0,
                     enter = fadeIn(tween(if (reduce) 0 else 200)),
                     exit = fadeOut(tween(if (reduce) 0 else 150)),
+                    modifier = Modifier.align(Alignment.CenterStart),
                 ) { BackButton { state.back() } }
+                TextLink("Hakkında", Modifier.align(Alignment.CenterEnd), onClick = state::openAbout)
             }
             StepProgress((step + 1f) / AppState.PROFILE_STEPS, Modifier.padding(vertical = 6.dp))
         }
