@@ -9,6 +9,7 @@ object TestCatalog {
         Catalog.parse(
             File(assets, "universities.json").readText(),
             File(assets, "departments.json").readText(),
+            File(assets, "programs.json").readText(),
         )
     }
 }

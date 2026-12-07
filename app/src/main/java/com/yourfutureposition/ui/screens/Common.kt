@@ -22,9 +22,21 @@ import java.text.NumberFormat
 import java.util.Locale
 
 private val trNumber = NumberFormat.getIntegerInstance(Locale("tr", "TR"))
+private val trDecimal = NumberFormat.getNumberInstance(Locale("tr", "TR")).apply {
+    minimumFractionDigits = 2; maximumFractionDigits = 2
+}
 
-fun formatTry(v: Int) = "${trNumber.format(v)} ₺"
+fun formatTry(v: Number) = "${trNumber.format(v)} ₺"
 fun formatEur(v: Int) = "€${trNumber.format(v)}"
+fun formatInt(v: Number): String = trNumber.format(v)
+fun formatScore(v: Double): String = trDecimal.format(v)
+
+@Composable
+fun Loading(modifier: Modifier = Modifier) {
+    androidx.compose.foundation.layout.Box(modifier.fillMaxWidth().padding(32.dp), contentAlignment = androidx.compose.ui.Alignment.Center) {
+        androidx.compose.material3.CircularProgressIndicator()
+    }
+}
 fun formatPercent(p: Double): String {
     val pct = p * 100
     return if (pct > 0 && pct < 1) "<%1" else "%${kotlin.math.round(pct).toInt()}"

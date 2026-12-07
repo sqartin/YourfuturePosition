@@ -1,61 +1,70 @@
 # Gelecek Pozisyonum (YourFuturePosition)
 
 Android uygulaması: Kullanıcı yaşını ve durumunu (sınava hazırlanıyor / üniversitede / mezun) girer,
-Türkiye'deki **202 üniversiteden** (128 devlet, 74 vakıf) birini ve o üniversitedeki **bölümü**
-(118 lisans programı) seçer. Uygulama, o bölümün mezunlarının nerede çalıştığına ve ne kazandığına
-dayanarak, seçilen yıl sayısı sonrası (1–10 yıl) için şunu gösterir:
+Türkiye'deki **202 üniversiteden** (128 devlet, 74 vakıf) birini ve o üniversitede **gerçekten açık
+olan bölümü** seçer (YÖK Atlas 2026: 351 lisans bölümü, 7.259 program). Uygulama şunları gösterir:
 
-- **Olasılık dağılımı**: ör. 5 yıl sonra %20 işsiz, %30 kurumsal şirkette, %35 devlette…
+- **YÖK Atlas bilgileri (gerçek veri)**: fakülte, öğrenim süresi, puan türü; her tercih kodu (dil,
+  burs/indirim, kampüs) için taban puan, başarı sırası, kontenjan ve yıllık ücret. Satıra dokununca
+  programın YÖK Atlas sayfası açılır.
+- **Olasılık dağılımı (tahmini)**: ör. 5 yıl sonra %20 işsiz, %30 kurumsal şirkette, %35 devlette…
   (Kamu, Kurumsal, KOBİ, Serbest/kendi işi, Yurt dışı, Akademi, Öğrenci, İşsiz)
-- **Her durum için maaş aralığı**: aylık net, alt–üst aralık ve medyan (yurt dışı için € ve ₺ karşılığı)
-- **Beklenen ortalama gelir** (çalışıyorsan)
-- **Yıllara göre grafik**: 1–10 yıl sonrası; bir yıla dokununca o yılın sonucu açılır
+- **Her durum için maaş aralığı (tahmini)**: aylık net, alt–üst aralık ve medyan (yurt dışı için € ve ₺)
+- **Beklenen ortalama gelir** ve **yıllara göre grafik** (1–10 yıl; bir yıla dokununca o yıl açılır)
 - **Mezunların çalıştığı yerler**: bölüme özgü tipik işverenler / pozisyonlar
 - **Akıllı arama**: üniversite adı, şehir veya kısaltma (İTÜ, ODTÜ/METU, BOUN, YTÜ, DEÜ, İYTE,
-  TOBB ETÜ, MSGSÜ…); Türkçe karakter ve aksan fark etmez (`odtu`, `odtú`, `ODTÜ` aynı). Kısaltma,
-  veri setindeki `abbreviation` alanından ya da adın baş harflerinden üretilir; `aliases` ek anahtarlar
-  ekler. Bölümlerde de kısaltma çalışır (YBS, PDR, BÖTE, CENG…).
+  TOBB ETÜ, MSGSÜ…); Türkçe karakter ve aksan fark etmez (`odtu`, `odtú`, `ODTÜ` aynı). Bölümlerde de
+  kısaltma çalışır (YBS, PDR, BÖTE, CENG…).
 
 ## ⚠️ Veri hakkında — önemli
 
-Türkiye'de mezunların **kişi bazında** nerede çalıştığı ve maaşı (KVKK nedeniyle) açık veri değildir.
-Bu yüzden uygulama **program bazında toplu (aggregate) göstergeler** üzerine kuruludur.
+| Bilgi | Kaynak |
+|---|---|
+| Üniversite listesi, hangi üniversitede hangi bölüm var, fakülte, süre, kontenjan, taban puan, başarı sırası, ücret | **YÖK Atlas** (gerçek, `tools/yokatlas_fetch.py` ile çekilir) |
+| Programın seçicilik düzeyi (1–4) | YÖK Atlas başarı sıralarından **hesaplanır** |
+| Mezunların çalışma durumu ve maaşları | **TAHMİNİ model** |
 
-İlk sürümdeki veri seti **TAHMİNİDİR**: alan bazlı kamuya açık istatistiklerden (TÜİK yükseköğretim
-mezunları işgücü göstergeleri, YÖK Atlas mezun göstergeleri, kamu maaş katsayıları) türetilmiş bir
-modeldir ve uygulama içinde de böyle etiketlenir. Model:
+YÖK Atlas'ın güncel sürümü program bazında **mezun istihdam/maaş verisi yayımlamıyor**; Türkiye'de
+mezunların kişi bazında nerede çalıştığı ve maaşı da (KVKK nedeniyle) açık veri değil. Bu yüzden mezun
+sonuçları, alan bazlı kamuya açık göstergelerden türetilmiş bir modelle hesaplanır ve uygulamada da
+"tahmini" diye etiketlenir:
 
-1. **Alan profili** (`departments.json` → `groups` + bölüm bazlı düzeltmeler): mezuniyetteki ve uzun
-   vadeli işsizlik, sektör dağılımı, sektöre göre giriş maaşı, reel maaş artışı.
-2. **Üniversite düzeyi** (`tier` 1–4) ve **büyük şehir** etkisi: işsizlik, kurumsal/yurt dışı payı, maaş.
+1. **Alan profili** (`tools/field_profiles.py` → `departments.json`): mezuniyetteki ve uzun vadeli
+   işsizlik, sektör dağılımı, sektöre göre giriş maaşı, reel maaş artışı. YÖK'teki 351 bölümün 111'i
+   doğrudan tanımlı, geri kalanı anahtar kelime kurallarıyla en yakın alana bağlanır.
+2. **Programın seçicilik düzeyi** (tier 1–4): programın başarı sırasının (en iyi kontenjan ile kontenjan
+   ağırlıklı medyanın geometrik ortalaması), aynı bölümü açan tüm programlar içindeki yüzdelik dilimi.
+   KKTC/yurt dışı kampüsleri ve uyruk kontenjanları hesaba katılmaz. Büyük şehir etkisi de eklenir.
 3. **Zaman**: Mezuniyet anındaki dağılımdan (yüksek işsizlik, KPSS beklemesi nedeniyle düşük kamu
    payı) uzun vadeli dağılıma üstel yaklaşım: `D(t) = S + (D0 − S)·e^(−t/2.5)`.
 4. **Maaş**: deneyim yılıyla reel büyüme; değerler referans yılın (2026) TL'si cinsinden.
 
-### Gerçek veriyle değiştirme
+### Veri setini güncelleme
 
-Veri `app/src/main/assets/` altındaki iki JSON dosyasındadır; kod değişmeden değiştirilebilir:
+```bash
+python3 tools/yokatlas_fetch.py build/yokatlas_lisans.json            # YÖK Atlas'tan tüm lisans programları (~1 dk)
+python3 tools/build_dataset.py build/yokatlas_lisans.json app/src/main/assets
+```
 
-- `universities.json` — `id, name, city, type (DEVLET|VAKIF), kind, tier`, isteğe bağlı
-  `abbreviation` / `aliases` (arama kısaltmaları) ve isteğe bağlı
-  `programs` (gerçek bölüm id listesi; verilirse kural tabanlı bölüm listesi yerine bu kullanılır).
-- `departments.json` — `groups` (alan profilleri) ve `departments` (bölüm + isteğe bağlı profil
-  düzeltmeleri). Program bazında gerçek veri (YÖK Atlas / Cumhurbaşkanlığı İK Ofisi mezun istihdam
-  göstergeleri, SGK) elde edildiğinde her bölüm için `profile` alanları doldurulabilir.
+Üretilen dosyalar (`app/src/main/assets/`):
 
-Önerilen sonraki adım: YÖK Atlas program listesini ve mezun istihdam göstergelerini program bazında
-çekip bu iki dosyayı üreten bir veri hattı (sunucu tarafında) kurmak; uygulama da veriyi bir API'den
-güncelleyebilir.
+- `universities.json` — `id, yokId, name, abbreviation?, aliases?, city, type (DEVLET|VAKIF), tier`
+  (kısaltmalar `tools/university_aliases.json` dosyasından gelir)
+- `departments.json` — `meta`, `groups` (alan profilleri) ve `departments` (YÖK program grupları +
+  profil düzeltmeleri). Program bazında resmi mezun verisi bulunursa bölümün `profile` alanı doldurulabilir.
+- `programs.json` — üniversite × bölüm; her biri için tercih kodu varyantları (dil, burs, kampüs,
+  kontenjan, taban puan, başarı sırası, ücret)
 
 ## Proje yapısı
 
 ```
 app/src/main/java/com/yourfutureposition/
   data/Models.kt            Veri modelleri (University, Department, Profile…)
-  data/Catalog.kt           JSON yükleme, üniversite→bölüm eşleştirme, Türkçe arama
+  data/Catalog.kt           JSON yükleme, üniversite→program listesi, Türkçe/kısaltma arama
   domain/ProjectionEngine.kt Tahmin motoru (olasılıklar + maaş)
   ui/                       Jetpack Compose ekranları (profil, üniversite, bölüm, sonuç)
-app/src/main/assets/        universities.json, departments.json
+app/src/main/assets/        universities.json, departments.json, programs.json (üretilmiş)
+tools/                      YÖK Atlas veri çekme + veri seti üretme betikleri, alan profilleri
 app/src/test/               Birim testleri (katalog + tahmin motoru)
 ```
 

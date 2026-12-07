@@ -1,9 +1,8 @@
 package com.yourfutureposition.domain
 
 import com.yourfutureposition.data.Catalog
-import com.yourfutureposition.data.Department
 import com.yourfutureposition.data.Profile
-import com.yourfutureposition.data.University
+import com.yourfutureposition.data.Program
 import kotlin.math.exp
 import kotlin.math.max
 import kotlin.math.pow
@@ -43,8 +42,7 @@ data class OutcomeShare(
 )
 
 data class Projection(
-    val university: University,
-    val department: Department,
+    val program: Program,
     val horizonYears: Int,
     val ageAtHorizon: Int,
     /** Hedef anda mezuniyetin üzerinden geçen yıl; < 0 ise hâlâ öğrenci. */
@@ -61,7 +59,8 @@ data class Projection(
 /**
  * Tahmin modeli.
  *
- * 1. Bölüm profilini (grup + bölüm) üniversite düzeyi ve şehir etkisiyle ayarlar.
+ * 1. Bölüm profilini (grup + bölüm) programın seçicilik düzeyi (YÖK Atlas başarı sırası) ve
+ *    şehir etkisiyle ayarlar.
  * 2. Mezuniyet anındaki dağılımdan (yüksek işsizlik, düşük kamu payı — KPSS bekleme) uzun
  *    vadeli dağılıma üstel olarak yaklaşır: D(t) = S + (D0 - S)·e^(-t/τ).
  * 3. Maaşları deneyim yılıyla reel olarak büyütür (referans yıl TL'si).
@@ -69,17 +68,16 @@ data class Projection(
 class ProjectionEngine(private val catalog: Catalog) {
 
     fun project(
-        university: University,
-        department: Department,
+        program: Program,
         age: Int,
         stage: Stage,
         horizonYears: Int,
     ): Projection {
         require(horizonYears >= 0) { "Ufuk negatif olamaz" }
-        val gradIn = yearsUntilGraduation(age, stage, department)
+        val gradIn = yearsUntilGraduation(age, stage, program.info.years)
         val t = (horizonYears - gradIn).toDouble()
-        val profile = adjusted(catalog.profileOf(department), university)
-        val roles = catalog.rolesOf(department)
+        val profile = adjusted(catalog.profileOf(program.department), program)
+        val roles = catalog.rolesOf(program.department)
 
         val shares = if (t < 0) {
             listOf(OutcomeShare(Outcome.OGRENCI, 1.0, null))
@@ -101,8 +99,7 @@ class ProjectionEngine(private val catalog: Catalog) {
         } else null
 
         return Projection(
-            university = university,
-            department = department,
+            program = program,
             horizonYears = horizonYears,
             ageAtHorizon = age + horizonYears,
             yearsSinceGraduation = t,
@@ -114,12 +111,11 @@ class ProjectionEngine(private val catalog: Catalog) {
 
     /** 0..maxYears arası her yıl için projeksiyon (zaman çizelgesi grafiği için). */
     fun timeline(
-        university: University,
-        department: Department,
+        program: Program,
         age: Int,
         stage: Stage,
         maxYears: Int = 10,
-    ): List<Projection> = (1..maxYears).map { project(university, department, age, stage, it) }
+    ): List<Projection> = (1..maxYears).map { project(program, age, stage, it) }
 
     companion object {
         /** Dağılımın uzun vadeye yaklaşma süresi (yıl). */
@@ -129,9 +125,9 @@ class ProjectionEngine(private val catalog: Catalog) {
         private const val YURTDISI_GROWTH = 0.05
         private val BIG_CITIES = setOf("İstanbul", "Ankara", "İzmir", "Kocaeli")
 
-        fun yearsUntilGraduation(age: Int, stage: Stage, department: Department): Int = when (stage) {
-            Stage.Preparing -> max(1, 18 - age) + department.years
-            is Stage.Student -> max(1, department.years - stage.grade + 1)
+        fun yearsUntilGraduation(age: Int, stage: Stage, programYears: Int): Int = when (stage) {
+            Stage.Preparing -> max(1, 18 - age) + programYears
+            is Stage.Student -> max(1, programYears - stage.grade + 1)
             is Stage.Graduate -> -stage.yearsAgo
         }
     }
@@ -146,9 +142,10 @@ class ProjectionEngine(private val catalog: Catalog) {
         else -> Tier(1.18, 0.82, 0.6, 0.8, 1.1, 0.93)
     }
 
-    /** Üniversite düzeyi + şehir etkisi uygulanmış profil. */
-    private fun adjusted(p: Profile, u: University): Profile {
-        val tier = tierOf(u.tier)
+    /** Program seçicilik düzeyi + şehir etkisi uygulanmış profil. */
+    private fun adjusted(p: Profile, program: Program): Profile {
+        val u = program.university
+        val tier = tierOf(program.info.tier)
         val city = if (u.city in BIG_CITIES) 1.10 else 1.0
         fun Double?.x(f: Double) = (this ?: 0.0) * f
         fun Int?.s(f: Double) = ((this ?: 0) * f).roundToInt()

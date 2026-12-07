@@ -1,6 +1,7 @@
 package com.yourfutureposition.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,8 +30,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.yourfutureposition.data.Program
 import com.yourfutureposition.domain.Outcome
 import com.yourfutureposition.domain.OutcomeShare
 import com.yourfutureposition.domain.Projection
@@ -40,12 +43,14 @@ import kotlin.math.ceil
 
 @Composable
 fun ResultScreen(vm: AppViewModel) {
-    val uni = vm.university ?: return
-    val dep = vm.department ?: return
+    val program = vm.program ?: return
+    val catalog = vm.catalog ?: return
     val age = vm.age ?: return
     val stage = vm.stage
-    val timeline = remember(uni, dep, age, stage) { vm.timeline() }
+    val timeline = remember(program, age, stage) { vm.timeline() }
     val p = timeline.firstOrNull { it.horizonYears == vm.horizon } ?: vm.projection() ?: return
+    val uni = program.university
+    val dep = program.department
 
     Scaffold(topBar = { AppBar(dep.name, uni.name, onBack = { vm.back() }) }) { pad ->
         Column(
@@ -89,8 +94,10 @@ fun ResultScreen(vm: AppViewModel) {
                 Legend(present)
             }
 
+            YokAtlasCard(program, catalog.meta.referenceYear)
+
             SectionCard("Bu bölümün mezunları nerede çalışıyor?") {
-                vm.catalog.rolesOf(dep).forEach { r ->
+                catalog.rolesOf(dep).forEach { r ->
                     Row(verticalAlignment = Alignment.Top) {
                         Text("•", modifier = Modifier.width(16.dp))
                         Text(r, style = MaterialTheme.typography.bodyMedium)
@@ -98,7 +105,7 @@ fun ResultScreen(vm: AppViewModel) {
                 }
             }
 
-            Disclaimer(vm.catalog.meta.note, vm.catalog.meta.referenceYear)
+            Disclaimer(catalog.meta.note, catalog.meta.source, catalog.meta.referenceYear)
 
             OutlinedButton(onClick = vm::editProfile, modifier = Modifier.fillMaxWidth()) {
                 Text("Yaş / durum bilgilerini değiştir")
@@ -171,13 +178,51 @@ private fun SectionCard(title: String, content: @Composable androidx.compose.fou
 }
 
 @Composable
-private fun Disclaimer(note: String, year: Int) {
+private fun YokAtlasCard(program: Program, year: Int) {
+    val uriHandler = LocalUriHandler.current
+    SectionCard("YÖK Atlas $year bilgileri") {
+        Text(
+            "${program.info.faculty} · ${program.info.years} yıl · toplam ${formatInt(program.totalQuota)} kontenjan" +
+                (program.info.scoreType?.let { " · $it" } ?: ""),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        program.info.variants.forEachIndexed { i, v ->
+            if (i > 0) HorizontalDivider()
+            Column(
+                Modifier.fillMaxWidth().clickable { uriHandler.openUri(v.yokAtlasUrl) }.padding(vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(v.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                val place = listOfNotNull(v.faculty, v.city).joinToString(" · ")
+                if (place.isNotEmpty()) {
+                    Text(place, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                val facts = buildList {
+                    add(v.minScore?.let { "Taban puan ${formatScore(it)}" } ?: "Taban puan yok (dolmadı / yeni)")
+                    v.rank?.let { add("Başarı sırası ${formatInt(it)}") }
+                    add("Kontenjan ${v.quota}")
+                    v.fee?.let { add("Yıllık ücret ${formatTry(it)}") }
+                }
+                Text(facts.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        Text(
+            "Bir satıra dokunarak YÖK Atlas'ta açabilirsin.",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun Disclaimer(note: String, source: String, year: Int) {
     Row(Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.Top) {
         Icon(Icons.Default.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
         Text(
-            "Maaşlar aylık net ve $year TL'si cinsindendir (enflasyondan arındırılmış). $note",
+            "Maaşlar aylık net ve $year TL'si cinsindendir (enflasyondan arındırılmış). $note Kaynak: $source.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

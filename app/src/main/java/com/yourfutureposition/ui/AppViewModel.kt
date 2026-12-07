@@ -6,26 +6,43 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
 import com.yourfutureposition.data.Catalog
-import com.yourfutureposition.data.Department
+import com.yourfutureposition.data.Program
 import com.yourfutureposition.data.University
 import com.yourfutureposition.domain.Projection
 import com.yourfutureposition.domain.ProjectionEngine
 import com.yourfutureposition.domain.Stage
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 enum class Screen { PROFILE, UNIVERSITY, DEPARTMENT, RESULT }
 enum class StageType { PREPARING, STUDENT, GRADUATE }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
 
-    val catalog: Catalog by lazy {
-        val assets = app.assets
-        Catalog.parse(
-            assets.open("universities.json").bufferedReader().use { it.readText() },
-            assets.open("departments.json").bufferedReader().use { it.readText() },
-        )
+    /** Katalog (~3 MB JSON) arka planda yüklenir; yüklenene kadar null. */
+    var catalog by mutableStateOf<Catalog?>(null)
+        private set
+    private var engine: ProjectionEngine? = null
+
+    init {
+        viewModelScope.launch {
+            val loaded = withContext(Dispatchers.Default) {
+                val assets = app.assets
+                fun read(name: String) = assets.open(name).bufferedReader().use { it.readText() }
+                Catalog.parse(read("universities.json"), read("departments.json"), read("programs.json"))
+            }
+            useCatalog(loaded)
+        }
     }
-    private val engine by lazy { ProjectionEngine(catalog) }
+
+    /** Testler ve önizlemeler için. */
+    fun useCatalog(c: Catalog) {
+        catalog = c
+        engine = ProjectionEngine(c)
+    }
 
     var screen by mutableStateOf(Screen.PROFILE)
         private set
@@ -38,7 +55,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     var university by mutableStateOf<University?>(null)
         private set
-    var department by mutableStateOf<Department?>(null)
+    var program by mutableStateOf<Program?>(null)
         private set
 
     val age: Int? get() = ageText.toIntOrNull()?.takeIf { it in MIN_AGE..MAX_AGE }
@@ -53,15 +70,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun goToUniversity() { if (age != null) screen = Screen.UNIVERSITY }
 
     fun selectUniversity(u: University) {
+        if (university?.id != u.id) program = null
         university = u
-        if (department?.let { catalog.isOffered(u, it) } != true) department = null
         screen = Screen.DEPARTMENT
     }
 
-    fun selectDepartment(d: Department) {
-        department = d
+    fun selectProgram(p: Program) {
+        program = p
         // Bölüm süresi seçilen sınıftan kısaysa sınıfı düzelt (ör. 6. sınıf -> 4 yıllık bölüm).
-        if (grade > d.years) grade = d.years
+        if (grade > p.info.years) grade = p.info.years
         screen = Screen.RESULT
     }
 
@@ -79,17 +96,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun projection(): Projection? {
-        val u = university ?: return null
-        val d = department ?: return null
+        val p = program ?: return null
         val a = age ?: return null
-        return engine.project(u, d, a, stage, horizon)
+        return engine?.project(p, a, stage, horizon)
     }
 
     fun timeline(): List<Projection> {
-        val u = university ?: return emptyList()
-        val d = department ?: return emptyList()
+        val p = program ?: return emptyList()
         val a = age ?: return emptyList()
-        return engine.timeline(u, d, a, stage, MAX_HORIZON)
+        return engine?.timeline(p, a, stage, MAX_HORIZON).orEmpty()
     }
 
     companion object {

@@ -5,13 +5,28 @@ import java.text.Collator
 import java.text.Normalizer
 import java.util.Locale
 
-/** Üniversite + bölüm kataloğu. Veri JSON'dan gelir, böylece resmi veriyle değiştirilebilir. */
+/**
+ * Üniversite + bölüm + program kataloğu. Veri, YÖK Atlas'tan üretilen JSON dosyalarından gelir
+ * (bkz. tools/build_dataset.py).
+ */
 class Catalog(
-    val universities: List<University>,
+    universities: List<University>,
     val dataset: DepartmentDataset,
+    programInfos: List<ProgramInfo>,
 ) {
+    val universities: List<University> = universities.sortedWith(compareBy(turkishCollator) { it.name })
+    private val universitiesById = universities.associateBy { it.id }
     private val groupsById = dataset.groups.associateBy { it.id }
     private val departmentsById = dataset.departments.associateBy { it.id }
+
+    private val programsByUniversity: Map<String, List<Program>> = programInfos
+        .mapNotNull { info ->
+            val u = universitiesById[info.university] ?: return@mapNotNull null
+            val d = departmentsById[info.department] ?: return@mapNotNull null
+            Program(u, d, info)
+        }
+        .groupBy { it.university.id }
+        .mapValues { (_, list) -> list.sortedWith(compareBy(turkishCollator) { it.department.name }) }
 
     val departments: List<Department> get() = dataset.departments
     val meta: DatasetMeta get() = dataset.meta
@@ -20,7 +35,13 @@ class Catalog(
         groupsById[department.group] ?: error("Bilinmeyen grup: ${department.group}")
 
     fun department(id: String): Department? = departmentsById[id]
-    fun university(id: String): University? = universities.firstOrNull { it.id == id }
+    fun university(id: String): University? = universitiesById[id]
+
+    /** Üniversitede okunabilecek bölümler (YÖK Atlas'taki gerçek liste), Türkçe alfabetik. */
+    fun programsFor(university: University): List<Program> = programsByUniversity[university.id].orEmpty()
+
+    fun program(universityId: String, departmentId: String): Program? =
+        programsByUniversity[universityId]?.firstOrNull { it.department.id == departmentId }
 
     /** Bölümün tam (grup + bölüm birleşik) profili. */
     fun profileOf(department: Department): Profile =
@@ -28,21 +49,6 @@ class Catalog(
 
     fun rolesOf(department: Department): List<String> =
         department.roles.ifEmpty { group(department).roles }
-
-    /** Üniversitede okunabilecek bölümler, Türkçe alfabetik sırada. */
-    fun programsFor(university: University): List<Department> {
-        val list = university.programs?.mapNotNull { departmentsById[it] }
-            ?: departments.filter { isOffered(university, it) }
-        return list.sortedWith(compareBy(turkishCollator) { it.name })
-    }
-
-    fun isOffered(university: University, department: Department): Boolean {
-        university.programs?.let { return department.id in it }
-        if (university.kind !in group(department).kinds) return false
-        if (university.tier > department.minTier) return false
-        if (department.devletOnly && university.type != UniversityType.DEVLET) return false
-        return true
-    }
 
     /**
      * Üniversite arama. Sıralama: kısaltması tam eşleşenler (ör. "itu" -> İTÜ), kısaltması
@@ -54,19 +60,23 @@ class Catalog(
     }
 
     /** Bölüm arama: kısaltma ("YBS", "PDR") veya ad/fakülte. */
-    fun searchPrograms(programs: List<Department>, query: String): List<Department> =
-        rankedSearch(programs, query, { d -> d.aliases.map { it.compactKey() } }, { "${it.name} ${it.faculty}" })
+    fun searchPrograms(programs: List<Program>, query: String): List<Program> =
+        rankedSearch(
+            programs, query,
+            { p -> p.department.aliases.map { it.compactKey() } },
+            { "${it.department.name} ${it.info.faculty}" },
+        )
 
     companion object {
         private val json = Json { ignoreUnknownKeys = true }
         val turkishCollator: Collator = Collator.getInstance(Locale("tr", "TR"))
 
-        fun parse(universitiesJson: String, departmentsJson: String): Catalog {
-            val unis = json.decodeFromString<List<University>>(universitiesJson)
-                .sortedWith(compareBy(turkishCollator) { it.name })
-            val ds = json.decodeFromString<DepartmentDataset>(departmentsJson)
-            return Catalog(unis, ds)
-        }
+        fun parse(universitiesJson: String, departmentsJson: String, programsJson: String): Catalog =
+            Catalog(
+                json.decodeFromString<List<University>>(universitiesJson),
+                json.decodeFromString<DepartmentDataset>(departmentsJson),
+                json.decodeFromString<List<ProgramInfo>>(programsJson),
+            )
     }
 }
 
@@ -84,6 +94,13 @@ fun String.searchKey(): String {
 
 /** Boşluk ve noktalama olmadan anahtar: "TOBB ETÜ" -> "tobbetu", "İ.T.Ü." -> "itu". */
 fun String.compactKey(): String = searchKey().filter { it.isLetterOrDigit() }
+
+fun String.matchesQuery(query: String): Boolean {
+    val q = query.trim().searchKey()
+    if (q.isEmpty()) return true
+    val key = searchKey()
+    return q.split(' ').filter { it.isNotBlank() }.all { key.contains(it) }
+}
 
 /** Adın baş harfleri ("ve" hariç): "İstanbul Teknik Üniversitesi" -> "İTÜ". */
 fun initialsOf(name: String): String = name.split(' ', '-')
@@ -117,11 +134,4 @@ private fun <T> rankedSearch(
         }
     }
     return exact.sortedBy(priority) + prefix.sortedBy(priority) + other
-}
-
-fun String.matchesQuery(query: String): Boolean {
-    val q = query.trim().searchKey()
-    if (q.isEmpty()) return true
-    val key = searchKey()
-    return q.split(' ').filter { it.isNotBlank() }.all { key.contains(it) }
 }

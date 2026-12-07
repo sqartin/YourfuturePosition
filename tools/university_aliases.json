@@ -1,0 +1,216 @@
+{
+ "akdeniz-universitesi": {
+  "abbreviation": "AKDENİZ"
+ },
+ "anadolu-universitesi": {
+  "abbreviation": "ANADOLU"
+ },
+ "ankara-universitesi": {
+  "abbreviation": "AÜ"
+ },
+ "ataturk-universitesi": {
+  "abbreviation": "ATAÜNİ",
+  "aliases": [
+   "ATAUNI"
+  ]
+ },
+ "aydin-adnan-menderes-universitesi": {
+  "abbreviation": "ADÜ"
+ },
+ "bahcesehir-universitesi": {
+  "abbreviation": "BAU",
+  "aliases": [
+   "BAÜ"
+  ]
+ },
+ "bogazici-universitesi": {
+  "aliases": [
+   "BOUN",
+   "BÜ"
+  ]
+ },
+ "burdur-mehmet-akif-ersoy-universitesi": {
+  "abbreviation": "MAKÜ"
+ },
+ "bursa-uludag-universitesi": {
+  "abbreviation": "BUÜ",
+  "aliases": [
+   "UÜ"
+  ]
+ },
+ "canakkale-onsekiz-mart-universitesi": {
+  "aliases": [
+   "ÇOMÜ"
+  ]
+ },
+ "cankiri-karatekin-universitesi": {
+  "abbreviation": "ÇAKÜ"
+ },
+ "dokuz-eylul-universitesi": {
+  "aliases": [
+   "DEU"
+  ]
+ },
+ "erciyes-universitesi": {
+  "abbreviation": "ERÜ"
+ },
+ "eskisehir-osmangazi-universitesi": {
+  "abbreviation": "ESOGÜ",
+  "aliases": [
+   "OGÜ"
+  ]
+ },
+ "eskisehir-teknik-universitesi": {
+  "abbreviation": "ESTÜ"
+ },
+ "galatasaray-universitesi": {
+  "abbreviation": "GSÜ"
+ },
+ "gaziantep-universitesi": {
+  "abbreviation": "GAÜN"
+ },
+ "gebze-teknik-universitesi": {
+  "aliases": [
+   "GTU"
+  ]
+ },
+ "hacettepe-universitesi": {
+  "aliases": [
+   "HÜ",
+   "HACETTEPE"
+  ]
+ },
+ "harran-universitesi": {
+  "abbreviation": "HRÜ"
+ },
+ "hatay-mustafa-kemal-universitesi": {
+  "abbreviation": "MKÜ"
+ },
+ "ihsan-dogramaci-bilkent-universitesi": {
+  "abbreviation": "Bilkent",
+  "aliases": [
+   "İDBÜ"
+  ]
+ },
+ "inonu-universitesi": {
+  "abbreviation": "İNÜ"
+ },
+ "iskenderun-teknik-universitesi": {
+  "abbreviation": "İSTE"
+ },
+ "istanbul-bilgi-universitesi": {
+  "aliases": [
+   "BİLGİ"
+  ]
+ },
+ "istanbul-teknik-universitesi": {
+  "aliases": [
+   "ITU"
+  ]
+ },
+ "istanbul-ticaret-universitesi": {
+  "abbreviation": "İTİCÜ"
+ },
+ "istanbul-universitesi-cerrahpasa": {
+  "aliases": [
+   "İÜC",
+   "IUC"
+  ]
+ },
+ "izmir-yuksek-teknoloji-enstitusu": {
+  "aliases": [
+   "IYTE"
+  ]
+ },
+ "kafkas-universitesi": {
+  "abbreviation": "KAÜ"
+ },
+ "kahramanmaras-sutcu-imam-universitesi": {
+  "abbreviation": "KSÜ"
+ },
+ "karadeniz-teknik-universitesi": {
+  "aliases": [
+   "KTU"
+  ]
+ },
+ "kirsehir-ahi-evran-universitesi": {
+  "aliases": [
+   "AEÜ"
+  ]
+ },
+ "koc-universitesi": {
+  "abbreviation": "KU"
+ },
+ "kocaeli-universitesi": {
+  "abbreviation": "KOÜ"
+ },
+ "konya-teknik-universitesi": {
+  "abbreviation": "KTÜN"
+ },
+ "kutahya-dumlupinar-universitesi": {
+  "abbreviation": "DPÜ"
+ },
+ "mimar-sinan-guzel-sanatlar-universitesi": {
+  "aliases": [
+   "MSÜ"
+  ]
+ },
+ "nevsehir-haci-bektas-veli-universitesi": {
+  "abbreviation": "NEVÜ"
+ },
+ "orta-dogu-teknik-universitesi": {
+  "aliases": [
+   "METU",
+   "ODTU"
+  ]
+ },
+ "ozyegin-universitesi": {
+  "abbreviation": "ÖzÜ"
+ },
+ "pamukkale-universitesi": {
+  "abbreviation": "PAÜ"
+ },
+ "sabanci-universitesi": {
+  "abbreviation": "SU"
+ },
+ "sakarya-universitesi": {
+  "abbreviation": "SAÜ"
+ },
+ "sivas-cumhuriyet-universitesi": {
+  "aliases": [
+   "CÜ",
+   "CUMHURİYET"
+  ]
+ },
+ "tekirdag-namik-kemal-universitesi": {
+  "abbreviation": "NKÜ"
+ },
+ "tobb-ekonomi-ve-teknoloji-universitesi": {
+  "abbreviation": "TOBB ETÜ",
+  "aliases": [
+   "ETÜ",
+   "TOBB"
+  ]
+ },
+ "tokat-gaziosmanpasa-universitesi": {
+  "abbreviation": "TOGÜ",
+  "aliases": [
+   "GOP",
+   "GOÜ"
+  ]
+ },
+ "van-yuzuncu-yil-universitesi": {
+  "abbreviation": "YYÜ"
+ },
+ "yildiz-teknik-universitesi": {
+  "aliases": [
+   "YTU"
+  ]
+ },
+ "yozgat-bozok-universitesi": {
+  "abbreviation": "BOZOK"
+ },
+ "zonguldak-bulent-ecevit-universitesi": {
+  "abbreviation": "BEÜ"
+ }
+}

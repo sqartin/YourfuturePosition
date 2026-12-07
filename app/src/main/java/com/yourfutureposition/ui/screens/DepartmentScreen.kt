@@ -24,17 +24,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.yourfutureposition.data.Catalog
+import com.yourfutureposition.data.Program
 import com.yourfutureposition.ui.AppViewModel
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun DepartmentScreen(vm: AppViewModel) {
     val university = vm.university ?: return
+    val catalog = vm.catalog ?: return
     var query by rememberSaveable { mutableStateOf("") }
-    val programs = remember(university) { vm.catalog.programsFor(university) }
+    val programs = remember(university) { catalog.programsFor(university) }
     val grouped = remember(programs, query) {
-        vm.catalog.searchPrograms(programs, query)
-            .groupBy { it.faculty }
+        catalog.searchPrograms(programs, query)
+            .groupBy { it.info.faculty }
             .toSortedMap(Catalog.turkishCollator)
     }
     Scaffold(topBar = { AppBar("Bölümünü seç", university.name, onBack = { vm.back() }) }) { pad ->
@@ -44,7 +46,7 @@ fun DepartmentScreen(vm: AppViewModel) {
                 Text("Sonuç bulunamadı.", Modifier.padding(24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             LazyColumn(Modifier.fillMaxSize()) {
-                grouped.forEach { (faculty, deps) ->
+                grouped.forEach { (faculty, list) ->
                     stickyHeader(key = "h-$faculty") {
                         Text(
                             faculty,
@@ -55,11 +57,11 @@ fun DepartmentScreen(vm: AppViewModel) {
                                 .padding(horizontal = 16.dp, vertical = 8.dp),
                         )
                     }
-                    items(deps, key = { it.id }) { d ->
+                    items(list, key = { "$faculty/${it.department.id}" }) { p ->
                         ListItem(
-                            headlineContent = { Text(d.name) },
-                            supportingContent = { Text("${d.years} yıl") },
-                            modifier = Modifier.clickable { vm.selectDepartment(d) },
+                            headlineContent = { Text(p.department.name) },
+                            supportingContent = { Text(programSummary(p)) },
+                            modifier = Modifier.clickable { vm.selectProgram(p) },
                         )
                         HorizontalDivider()
                     }
@@ -68,3 +70,11 @@ fun DepartmentScreen(vm: AppViewModel) {
         }
     }
 }
+
+/** "4 yıl · 120 kontenjan · taban 452,31" */
+fun programSummary(p: Program): String = buildList {
+    add("${p.info.years} yıl")
+    add("${formatInt(p.totalQuota)} kontenjan")
+    p.topVariant?.minScore?.let { add("taban ${formatScore(it)}") }
+    p.info.scoreType?.let { add(it) }
+}.joinToString(" · ")

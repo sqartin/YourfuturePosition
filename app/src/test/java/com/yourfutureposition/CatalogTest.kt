@@ -13,11 +13,13 @@ import org.junit.Test
 class CatalogTest {
     private val catalog = TestCatalog.catalog
 
-    @Test fun `tum devlet ve vakif universiteleri yuklenir`() {
+    @Test fun `YOK Atlas'taki tum devlet ve vakif universiteleri yuklenir`() {
         assertTrue(catalog.universities.size >= 200)
         assertTrue(catalog.universities.count { it.type == UniversityType.DEVLET } >= 125)
         assertTrue(catalog.universities.count { it.type == UniversityType.VAKIF } >= 70)
         assertEquals(catalog.universities.size, catalog.universities.map { it.id }.toSet().size)
+        assertTrue(catalog.universities.all { it.tier in 1..4 && it.yokId != null })
+        assertTrue(catalog.departments.size >= 300)
     }
 
     @Test fun `her bolumun profili eksiksizdir`() {
@@ -31,24 +33,25 @@ class CatalogTest {
         }
     }
 
-    @Test fun `her universitede en az bir bolum vardir`() {
-        for (u in catalog.universities) assertTrue(u.name, catalog.programsFor(u).isNotEmpty())
+    @Test fun `her universitede gercek program listesi vardir`() {
+        for (u in catalog.universities) {
+            val programs = catalog.programsFor(u)
+            assertTrue(u.name, programs.isNotEmpty())
+            assertTrue(programs.all { it.info.variants.isNotEmpty() && it.info.tier in 1..4 })
+        }
     }
 
-    @Test fun `program kurallari mantiklidir`() {
-        val odtu = catalog.university("orta-dogu-teknik-universitesi")!!
-        val itu = catalog.university("istanbul-teknik-universitesi")!!
-        val koc = catalog.university("koc-universitesi")!!
-        val hakkari = catalog.university("hakkari-universitesi")!!
-        val bilgisayar = catalog.department("bilgisayar-muhendisligi")!!
-        val tip = catalog.department("tip")!!
-        val veteriner = catalog.department("veteriner-hekimlik")!!
-
-        assertTrue(catalog.isOffered(odtu, bilgisayar))
-        assertFalse(catalog.isOffered(itu, tip))          // teknik üniversite
-        assertFalse(catalog.isOffered(hakkari, tip))      // yeni/küçük üniversite
-        assertTrue(catalog.isOffered(koc, tip))
-        assertFalse(catalog.isOffered(koc, veteriner))    // vakıfta veteriner yok
+    @Test fun `program listesi YOK Atlas ile tutarlidir`() {
+        assertNotNull(catalog.program("orta-dogu-teknik-universitesi", "bilgisayar-muhendisligi"))
+        assertNotNull(catalog.program("koc-universitesi", "tip"))
+        assertNotNull(catalog.program("hacettepe-universitesi", "tip"))
+        assertEquals(null, catalog.program("istanbul-teknik-universitesi", "tip"))
+        val odtuCeng = catalog.program("orta-dogu-teknik-universitesi", "bilgisayar-muhendisligi")!!
+        assertEquals(1, odtuCeng.info.tier)
+        assertTrue(odtuCeng.topVariant!!.rank!! < 10_000)
+        assertTrue(odtuCeng.totalQuota > 0)
+        val tip = catalog.program("hacettepe-universitesi", "tip")!!
+        assertEquals(6, tip.info.years)
     }
 
     @Test fun `arama turkce karakterden bagimsizdir`() {
@@ -101,9 +104,11 @@ class CatalogTest {
 
     @Test fun `bolum kisaltmasi`() {
         val odtu = catalog.university("orta-dogu-teknik-universitesi")!!
-        val ankara = catalog.university("ankara-universitesi")!!
-        assertEquals("yonetim-bilisim-sistemleri", catalog.searchPrograms(catalog.programsFor(ankara), "ybs").first().id)
-        assertEquals("bilgisayar-muhendisligi", catalog.searchPrograms(catalog.programsFor(odtu), "ceng").first().id)
-        assertEquals("rehberlik-ve-psikolojik-danismanlik", catalog.searchPrograms(catalog.programsFor(ankara), "pdr").first().id)
+        val gazi = catalog.university("gazi-universitesi")!!
+        fun first(u: com.yourfutureposition.data.University, q: String) =
+            catalog.searchPrograms(catalog.programsFor(u), q).first().department.id
+        assertEquals("yonetim-bilisim-sistemleri", first(gazi, "ybs"))
+        assertEquals("bilgisayar-muhendisligi", first(odtu, "ceng"))
+        assertEquals("rehberlik-ve-psikolojik-danismanlik", first(gazi, "pdr"))
     }
 }
