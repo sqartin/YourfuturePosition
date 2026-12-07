@@ -87,6 +87,9 @@ class AppState {
     var gradYearsAgo by mutableIntStateOf(0)
     var horizon by mutableIntStateOf(5)
 
+    /** Üniversite aramasındaki yazı; bölüm ekranından geri dönünce kaybolmasın diye burada. */
+    var universityQuery by mutableStateOf("")
+
     var university by mutableStateOf<University?>(null)
         private set
     var program by mutableStateOf<Program?>(null)

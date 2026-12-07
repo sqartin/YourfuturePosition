@@ -23,9 +23,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -90,10 +92,24 @@ fun WheelPicker(
             (listState.firstVisibleItemIndex + extra).coerceIn(0, values.lastIndex)
         }
     }
+    // Değer dışarıdan değişirse (ör. kayıtlı durum) çark oraya döner; bu sırada geçilen
+    // değerler seçim olarak bildirilmez.
+    var syncing by remember { mutableStateOf(false) }
     LaunchedEffect(listState) {
         snapshotFlow { centerIndex }.distinctUntilChanged().drop(1).collect { i ->
+            if (syncing) return@collect
             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
             onSelectNow(values[i])
+        }
+    }
+    LaunchedEffect(selected) {
+        val i = values.indexOf(selected)
+        if (i < 0 || i == centerIndex || listState.isScrollInProgress) return@LaunchedEffect
+        syncing = true
+        try {
+            if (reduce) listState.scrollToItem(i) else listState.animateScrollToItem(i)
+        } finally {
+            syncing = false
         }
     }
 

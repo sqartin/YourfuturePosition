@@ -46,12 +46,12 @@ private val FILTERS = listOf(null, UniversityType.DEVLET, UniversityType.VAKIF)
 @Composable
 fun UniversityScreen(state: AppState) {
     val catalog = state.catalog
-    var query by rememberSaveable { mutableStateOf("") }
+    val query = state.universityQuery
     var typeFilter by rememberSaveable { mutableStateOf<UniversityType?>(null) }
     val list = remember(catalog, query, typeFilter) { catalog?.searchUniversities(query, typeFilter).orEmpty() }
     Column(Modifier.fillMaxSize().imePadding()) {
         ScreenHeader(title = "Üniversite", onBack = { state.back() }, backLabel = "Bilgilerin")
-        SearchField(query, { query = it }, "Ara: İTÜ, ODTÜ, şehir…")
+        SearchField(query, { state.universityQuery = it }, "Ara: İTÜ, ODTÜ, şehir…")
         SegmentedControl(
             labels = listOf("Tümü", "Devlet", "Vakıf"),
             selected = FILTERS.indexOf(typeFilter),
