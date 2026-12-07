@@ -1,26 +1,32 @@
 package com.yourfutureposition.ui.screens
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,155 +40,271 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.yourfutureposition.domain.Outcome
 import com.yourfutureposition.domain.OutcomeShare
 import com.yourfutureposition.domain.Projection
-import com.yourfutureposition.ui.components.OptikBubble
+import com.yourfutureposition.ui.components.EaseInOutCubic
+import com.yourfutureposition.ui.components.EaseOutQuint
+import com.yourfutureposition.ui.theme.Display
+import com.yourfutureposition.ui.theme.LocalAppColors
 import com.yourfutureposition.ui.theme.LocalChartColors
-import com.yourfutureposition.ui.theme.LocalFormColors
 import com.yourfutureposition.ui.theme.LocalReduceMotion
-
-private val GAP = 2.dp
+import kotlin.math.atan2
+import kotlin.math.hypot
 
 /** Ekran ilk açıldığında 0'dan 1'e giden açılış ilerlemesi (hareket azaltılmışsa hep 1). */
 @Composable
-fun rememberReveal(durationMs: Int = 900, delayMs: Int = 0): Float {
+fun rememberReveal(durationMs: Int = 1100, delayMs: Int = 0): Float {
     val reduce = LocalReduceMotion.current
     val anim = remember { Animatable(if (reduce) 1f else 0f) }
     LaunchedEffect(reduce) {
         if (reduce) anim.snapTo(1f)
-        else anim.animateTo(1f, tween(durationMs, delayMillis = delayMs, easing = FastOutSlowInEasing))
+        else anim.animateTo(1f, tween(durationMs, delayMillis = delayMs, easing = EaseOutQuint))
     }
     return anim.value
 }
 
-/** Her durumun olasılığını ayrı ayrı canlandırır; yıl değişince çubuklar akarak yeni yerine geçer. */
+/** Her durumun olasılığını ayrı ayrı canlandırır; yıl değişince dilimler akarak yeni yerine geçer. */
 @Composable
 private fun animatedShares(shares: List<OutcomeShare>): Map<Outcome, Float> {
     val reduce = LocalReduceMotion.current
     return Outcome.entries.associateWith { o ->
         val target = shares.firstOrNull { it.outcome == o }?.probability?.toFloat() ?: 0f
-        val v by animateFloatAsState(target, if (reduce) tween(0) else tween(520, easing = FastOutSlowInEasing), label = "share")
+        val v by animateFloatAsState(target, if (reduce) tween(0) else tween(600, easing = EaseInOutCubic), label = "share")
         v
     }
 }
 
-/** Tek satırlık yığılmış çubuk: olasılık dağılımı. Açılışta soldan sağa dolar. */
+/**
+ * Halka grafik: açılışta saat yönünde dönerek çizilir. Bir dilime dokununca o dilim kalınlaşır,
+ * diğerleri solar ([onSelect] null ile seçim kalkar). Ortasına [center] çizilir.
+ */
 @Composable
-fun DistributionBar(shares: List<OutcomeShare>, reveal: Float, modifier: Modifier = Modifier, height: Int = 28) {
+fun DonutChart(
+    shares: List<OutcomeShare>,
+    reveal: Float,
+    highlighted: Outcome?,
+    onSelect: (Outcome?) -> Unit,
+    modifier: Modifier = Modifier,
+    diameter: Dp = 248.dp,
+    center: @Composable () -> Unit,
+) {
     val colors = LocalChartColors.current
+    val reduce = LocalReduceMotion.current
     val values = animatedShares(shares)
+    val emphasis = Outcome.entries.associateWith { o ->
+        val target = when (highlighted) { null -> 0.5f; o -> 1f; else -> 0f }
+        val v by animateFloatAsState(target, if (reduce) tween(0) else spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMediumLow), label = "emph")
+        v
+    }
     val visible = shares.filter { it.probability > 0.001 }
-    Canvas(
-        modifier.fillMaxWidth().height(height.dp).clip(RoundedCornerShape(8.dp))
+    Box(
+        modifier.size(diameter)
             .semantics { contentDescription = visible.joinToString { "${it.outcome.shortLabel} ${formatPercent(it.probability)}" } },
+        contentAlignment = Alignment.Center,
     ) {
-        val gap = GAP.toPx()
-        val total = values.values.sum().coerceAtLeast(0.0001f)
-        val active = values.count { it.value > 0.002f }
-        val usable = size.width - gap * (active - 1).coerceAtLeast(0)
-        var x = 0f
-        val limit = size.width * reveal
-        Outcome.entries.forEach { o ->
-            val v = values.getValue(o)
-            if (v <= 0.002f) return@forEach
-            val w = usable * v / total
-            val right = minOf(x + w, limit)
-            if (right > x) drawRect(colors.of(o), Offset(x, 0f), Size(right - x, size.height))
-            x += w + gap
+        Canvas(
+            Modifier.fillMaxSize().pointerInput(shares) {
+                detectTapGestures { p ->
+                    val cx = size.width / 2f
+                    val cy = size.height / 2f
+                    val r = hypot(p.x - cx, p.y - cy)
+                    if (r < size.width * 0.28f || r > size.width * 0.52f) { onSelect(null); return@detectTapGestures }
+                    // 12 yönünden saat yönünde açı (0..1)
+                    var a = Math.toDegrees(atan2((p.y - cy).toDouble(), (p.x - cx).toDouble())).toFloat() + 90f
+                    if (a < 0) a += 360f
+                    val total = values.values.sum()
+                    var acc = 0f
+                    for (o in Outcome.entries) {
+                        acc += values.getValue(o) / total * 360f
+                        if (a <= acc) { onSelect(if (highlighted == o) null else o); break }
+                    }
+                }
+            },
+        ) {
+            val base = 26.dp.toPx()
+            val extra = 10.dp.toPx()
+            val gapDeg = 2.2f
+            val total = values.values.sum().coerceAtLeast(0.0001f)
+            val radius = size.minDimension / 2 - (base + extra) / 2
+            val sweepTotal = 360f * reveal
+            // Açılışta hafif dönerek gelir.
+            var start = -90f - 60f * (1f - reveal)
+            val active = Outcome.entries.filter { values.getValue(it) > 0.003f }
+            active.forEach { o ->
+                val sweep = values.getValue(o) / total * sweepTotal
+                val e = emphasis.getValue(o)
+                val width = base + extra * (if (highlighted == null) 0f else e)
+                val alpha = if (highlighted == null) 1f else 0.28f + 0.72f * e
+                val drawSweep = (sweep - if (active.size > 1) gapDeg else 0f).coerceAtLeast(0.5f)
+                drawArc(
+                    color = colors.of(o).copy(alpha = alpha),
+                    startAngle = start + (if (active.size > 1) gapDeg / 2 else 0f),
+                    sweepAngle = drawSweep,
+                    useCenter = false,
+                    topLeft = Offset(size.width / 2 - radius, size.height / 2 - radius),
+                    size = Size(radius * 2, radius * 2),
+                    style = Stroke(width),
+                )
+                start += sweep
+            }
+        }
+        center()
+    }
+}
+
+/** Olasılık satırı: renk, ad, oranı gösteren ince çubuk ve yüzde. Dokununca halkada vurgulanır. */
+@Composable
+fun OutcomeRow(s: OutcomeShare, highlighted: Boolean, dimmed: Boolean, reveal: Float, onClick: () -> Unit) {
+    val c = LocalAppColors.current
+    val color = LocalChartColors.current.of(s.outcome)
+    val reduce = LocalReduceMotion.current
+    val bar by animateFloatAsState(s.probability.toFloat(), if (reduce) tween(0) else tween(600, easing = EaseInOutCubic), label = "rowBar")
+    val alpha by animateFloatAsState(if (dimmed) 0.45f else 1f, tween(200), label = "rowAlpha")
+    val bg by animateFloatAsState(if (highlighted) 1f else 0f, tween(200), label = "rowBg")
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
+            .background(c.glassStrong.copy(alpha = c.glassStrong.alpha * bg))
+            .selectable(highlighted, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(12.dp).clip(CircleShape).background(color.copy(alpha = alpha)))
+            Spacer(Modifier.width(12.dp))
+            Text(s.outcome.label, style = MaterialTheme.typography.bodyLarge, color = c.text.copy(alpha = alpha), modifier = Modifier.weight(1f))
+            Text(formatPercent(s.probability), style = MaterialTheme.typography.titleLarge, color = c.text.copy(alpha = alpha))
+        }
+        Canvas(Modifier.padding(start = 24.dp, top = 6.dp).fillMaxWidth().height(6.dp)) {
+            drawRoundRect(c.glassStrong, cornerRadius = CornerRadius(3.dp.toPx()))
+            drawRoundRect(
+                color.copy(alpha = alpha), size = Size(size.width * bar * reveal, size.height),
+                cornerRadius = CornerRadius(3.dp.toPx()),
+            )
         }
     }
 }
 
-/** Renk kutusu + kısa ad lejantı. */
+/** Renk + kısa ad lejantı. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun Legend(outcomes: List<Outcome>) {
     val colors = LocalChartColors.current
+    val c = LocalAppColors.current
     FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         outcomes.forEach { o ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(10.dp).clip(RoundedCornerShape(3.dp)).background(colors.of(o)))
+                Box(Modifier.size(10.dp).clip(CircleShape).background(colors.of(o)))
                 Spacer(Modifier.width(6.dp))
-                Text(o.shortLabel, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(o.shortLabel, style = MaterialTheme.typography.labelMedium, color = c.textMuted)
             }
         }
     }
 }
 
 /**
- * Yıllara göre yığılmış sütunlar; sütunlar soldan sağa sırayla yükselir. Altlarındaki optik
- * yuvarlaklar yıl seçicidir (dokunmak mobilde "üzerine gelme"nin yerini tutar).
- * Alttan üste sıra, dağılım çubuğunun soldan sağa sırasıyla aynıdır.
+ * Yıllara göre yığılmış sütunlar; açılışta soldan sağa sırayla yükselir. Altta, seçili yılın
+ * arkasında degrade bir hap kayarak yer değiştirir. Dokunmak yılı seçer.
+ * Alttan üste sıra, lejant sırasıyla aynıdır.
  */
 @Composable
 fun TimelineChart(timeline: List<Projection>, selectedYear: Int, onSelect: (Int) -> Unit) {
     val colors = LocalChartColors.current
-    val form = LocalFormColors.current
+    val c = LocalAppColors.current
     val reduce = LocalReduceMotion.current
-    val reveal = rememberReveal(durationMs = 1100)
+    val reveal = rememberReveal(durationMs = 1300, delayMs = 250)
     val n = timeline.size.coerceAtLeast(1)
-    // Koyu zeminde soluk sütunlar çamurlaşmasın diye biraz daha opak.
-    val dim = if (form.paper.luminance() < 0.5f) 0.45f else 0.32f
-    Row(Modifier.fillMaxWidth().selectableGroup()) {
-        timeline.forEachIndexed { i, p ->
-            val selected = p.horizonYears == selectedYear
-            val alpha by animateFloatAsState(if (selected) 1f else dim, if (reduce) tween(0) else tween(240), label = "colAlpha")
-            // Her sütun bir öncekinden biraz sonra başlar.
-            val start = i.toFloat() / n * 0.45f
-            val local = ((reveal - start) / 0.55f).coerceIn(0f, 1f)
-            val top = p.mostLikely
-            Column(
-                Modifier.weight(1f)
-                    .selectable(selected, role = Role.RadioButton) { onSelect(p.horizonYears) }
-                    .semantics {
-                        contentDescription = "${p.horizonYears} yıl sonra: en olası ${top.outcome.shortLabel} ${formatPercent(top.probability)}"
-                    },
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Canvas(Modifier.padding(horizontal = 3.dp).fillMaxWidth().height(156.dp)) {
-                    val gap = GAP.toPx()
-                    val shares = p.shares.filter { it.probability > 0.001 }
-                    val usable = size.height - gap * (shares.size - 1).coerceAtLeast(0)
-                    val total = shares.sumOf { it.probability }.toFloat().coerceAtLeast(0.0001f)
-                    val limitTop = size.height * (1f - local)
-                    var bottom = size.height
-                    shares.forEach { s ->
-                        val h = usable * s.probability.toFloat() / total
-                        val segTop = maxOf(bottom - h, limitTop)
-                        if (bottom > segTop) {
-                            drawRect(colors.of(s.outcome).copy(alpha = alpha), Offset(0f, segTop), Size(size.width, bottom - segTop))
+    val selectedIndex = timeline.indexOfFirst { it.horizonYears == selectedYear }.coerceAtLeast(0)
+    Column {
+        Row(Modifier.fillMaxWidth().selectableGroup()) {
+            timeline.forEachIndexed { i, p ->
+                val selected = i == selectedIndex
+                val alpha by animateFloatAsState(if (selected) 1f else 0.5f, if (reduce) tween(0) else tween(260), label = "colAlpha")
+                val start = i.toFloat() / n * 0.5f
+                val local = EaseOutQuint.transform(((reveal - start) / 0.5f).coerceIn(0f, 1f))
+                val top = p.mostLikely
+                Box(
+                    Modifier.weight(1f)
+                        .selectable(selected, role = Role.RadioButton) { onSelect(p.horizonYears) }
+                        .semantics {
+                            contentDescription = "${p.horizonYears} yıl sonra: en olası ${top.outcome.shortLabel} ${formatPercent(top.probability)}"
+                        },
+                ) {
+                    Canvas(Modifier.padding(horizontal = 3.dp).fillMaxWidth().height(160.dp).clip(RoundedCornerShape(10.dp))) {
+                        val gap = 2.dp.toPx()
+                        val shares = p.shares.filter { it.probability > 0.001 }
+                        val usable = size.height - gap * (shares.size - 1).coerceAtLeast(0)
+                        val total = shares.sumOf { it.probability }.toFloat().coerceAtLeast(0.0001f)
+                        val limitTop = size.height * (1f - local)
+                        var bottom = size.height
+                        shares.forEach { s ->
+                            val h = usable * s.probability.toFloat() / total
+                            val segTop = maxOf(bottom - h, limitTop)
+                            if (bottom > segTop) {
+                                drawRect(colors.of(s.outcome).copy(alpha = alpha), Offset(0f, segTop), Size(size.width, bottom - segTop))
+                            }
+                            bottom -= h + gap
                         }
-                        bottom -= h + gap
                     }
-                    if (selected) {
-                        // Seçili yılın altında mürekkep çizgisi.
-                        drawRoundRect(form.ink, Offset(0f, size.height + 3.dp.toPx()), Size(size.width, 2.dp.toPx()), CornerRadius(1f))
-                    }
-                }
-                Spacer(Modifier.height(10.dp))
-                Box(Modifier.heightIn(min = 48.dp), contentAlignment = Alignment.TopCenter) {
-                    OptikBubble("${p.horizonYears}", selected, size = 28.dp)
                 }
             }
         }
+        Spacer(Modifier.height(10.dp))
+        // Yıl etiketleri + kayan degrade hap
+        BoxWithConstraints(Modifier.fillMaxWidth().height(40.dp)) {
+            val cell = maxWidth / n
+            val x by animateDpAsState(
+                cell * selectedIndex,
+                if (reduce) tween(0) else spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMediumLow),
+                label = "yearPill",
+            )
+            Box(
+                Modifier.offset(x = x).width(cell).fillMaxSize().padding(horizontal = 2.dp)
+                    .clip(CircleShape).background(c.accentHorizontal),
+            )
+            Row(Modifier.fillMaxSize()) {
+                timeline.forEachIndexed { i, p ->
+                    val selected = i == selectedIndex
+                    Box(
+                        Modifier.weight(1f).fillMaxSize().clip(CircleShape)
+                            .selectable(selected, role = Role.RadioButton) { onSelect(p.horizonYears) },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            "${p.horizonYears}",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = if (selected) c.night else c.textMuted,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                }
+            }
+        }
+        Text(
+            "yıl sonra",
+            style = MaterialTheme.typography.labelSmall, color = c.textFaint,
+            modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp),
+        )
     }
 }
 
 /**
- * Aylık net maaş aralıkları ortak bir ₺ ekseninde: alt–üst aralık çubuğu ve medyan noktası.
+ * Aylık net maaş aralıkları ortak bir ₺ ekseninde: alt–üst aralık çubuğu ve ortanca noktası.
  * Yurt dışı maaşları (€) TL karşılığına çevrilerek aynı eksene konur.
  */
 @Composable
 fun SalaryRangeChart(shares: List<OutcomeShare>, reveal: Float) {
     val colors = LocalChartColors.current
-    val form = LocalFormColors.current
+    val c = LocalAppColors.current
     val reduce = LocalReduceMotion.current
     val rows = shares.filter { it.salary != null && it.probability > 0.01 }
     if (rows.isEmpty()) return
@@ -194,11 +316,11 @@ fun SalaryRangeChart(shares: List<OutcomeShare>, reveal: Float) {
     }
     val axisMax = niceCeil(rows.maxOf { tryRange(it).third })
 
-    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         rows.forEach { s ->
             val (low, median, high) = tryRange(s)
             val color = colors.of(s.outcome)
-            val spec = if (reduce) tween<Float>(0) else tween(520, easing = FastOutSlowInEasing)
+            val spec = if (reduce) tween<Float>(0) else tween(600, easing = EaseInOutCubic)
             val aLow by animateFloatAsState(low / axisMax, spec, label = "low")
             val aMed by animateFloatAsState(median / axisMax, spec, label = "med")
             val aHigh by animateFloatAsState(high / axisMax, spec, label = "high")
@@ -206,40 +328,42 @@ fun SalaryRangeChart(shares: List<OutcomeShare>, reveal: Float) {
             val fmt: (Int) -> String = if (r.currency == "EUR") ::formatEur else ::formatTry
             Column(
                 Modifier.semantics(mergeDescendants = true) {
-                    contentDescription = "${s.outcome.label}: ${fmt(r.low)} ile ${fmt(r.high)} arası, medyan ${fmt(r.median)}"
+                    contentDescription = "${s.outcome.label}: ${fmt(r.low)} ile ${fmt(r.high)} arası, ortanca ${fmt(r.median)}"
                 },
             ) {
                 Row(verticalAlignment = Alignment.Bottom) {
-                    Text(s.outcome.shortLabel, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.weight(1f))
-                    Text(fmt(r.median), style = MaterialTheme.typography.titleMedium.copy(fontFamily = com.yourfutureposition.ui.theme.Display),
-                        color = MaterialTheme.colorScheme.onSurface)
+                    Box(Modifier.padding(bottom = 5.dp).size(10.dp).clip(CircleShape).background(color))
+                    Spacer(Modifier.width(8.dp))
+                    Text(s.outcome.shortLabel, style = MaterialTheme.typography.titleSmall, color = c.text, modifier = Modifier.weight(1f))
+                    Text(fmt(r.median), style = MaterialTheme.typography.titleMedium.copy(fontFamily = Display), color = c.text)
                 }
-                Canvas(Modifier.fillMaxWidth().height(18.dp)) {
+                Canvas(Modifier.fillMaxWidth().height(22.dp)) {
                     val cy = size.height / 2
                     val w = size.width
-                    // Eksen izi
-                    drawRoundRect(form.inkTint.copy(alpha = 0.6f), Offset(0f, cy - 1.dp.toPx()), Size(w, 2.dp.toPx()), CornerRadius(2f))
+                    drawRoundRect(c.glassStrong, Offset(0f, cy - 2.dp.toPx()), Size(w, 4.dp.toPx()), CornerRadius(4f))
                     val x0 = aLow * w * reveal
                     val x1 = aHigh * w * reveal
-                    val bar = 8.dp.toPx()
-                    drawRoundRect(color.copy(alpha = 0.45f), Offset(x0, cy - bar / 2), Size((x1 - x0).coerceAtLeast(0f), bar), CornerRadius(bar / 2))
+                    val bar = 10.dp.toPx()
+                    drawRoundRect(
+                        Brush.horizontalGradient(listOf(color.copy(alpha = 0.35f), color.copy(alpha = 0.75f), color.copy(alpha = 0.35f)), startX = x0, endX = x1),
+                        Offset(x0, cy - bar / 2), Size((x1 - x0).coerceAtLeast(0f), bar), CornerRadius(bar / 2),
+                    )
                     val xm = aMed * w * reveal
-                    drawCircle(form.sheet, radius = 7.dp.toPx(), center = Offset(xm, cy))
-                    drawCircle(color, radius = 5.dp.toPx(), center = Offset(xm, cy))
+                    drawCircle(Brush.radialGradient(listOf(color.copy(alpha = 0.6f), Color.Transparent), Offset(xm, cy), 14.dp.toPx()), 14.dp.toPx(), Offset(xm, cy))
+                    drawCircle(Color.White, 6.dp.toPx(), Offset(xm, cy))
+                    drawCircle(color, 3.5.dp.toPx(), Offset(xm, cy))
                 }
                 Text(
                     "${fmt(r.low)} ile ${fmt(r.high)} arası" + (s.salaryTryEquivalent?.let { ", yaklaşık ${formatTry(it)}" } ?: ""),
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall, color = c.textMuted,
                 )
             }
         }
-        // Ortak eksen etiketleri
         Row(Modifier.fillMaxWidth()) {
             listOf(0f, axisMax / 2, axisMax).forEachIndexed { i, v ->
                 Text(
                     if (v == 0f) "0" else formatTryShort(v),
-                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelSmall, color = c.textFaint,
                     textAlign = when (i) { 0 -> TextAlign.Start; 1 -> TextAlign.Center; else -> TextAlign.End },
                     modifier = Modifier.weight(1f),
                 )

@@ -2,7 +2,9 @@ package com.yourfutureposition.ui
 
 import android.os.Bundle
 import android.provider.Settings
+import android.graphics.Color
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -15,17 +17,14 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import com.yourfutureposition.ui.screens.DepartmentScreen
 import com.yourfutureposition.ui.screens.ProfileScreen
 import com.yourfutureposition.ui.screens.ResultScreen
 import com.yourfutureposition.ui.screens.UniversityScreen
 import com.yourfutureposition.ui.theme.AppTheme
-import com.yourfutureposition.ui.theme.LocalFormColors
+import com.yourfutureposition.ui.components.AuroraBackground
+import com.yourfutureposition.ui.components.EaseOutQuint
 import com.yourfutureposition.ui.theme.LocalReduceMotion
 
 class MainActivity : ComponentActivity() {
@@ -33,7 +32,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+        )
         val noAnimations = Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
         setContent { AppTheme(reduceMotion = noAnimations) { App(vm.state) } }
     }
@@ -42,8 +44,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun App(state: AppState) {
     val reduce = LocalReduceMotion.current
-    BackHandler(enabled = state.screen != Screen.PROFILE) { state.back() }
-    Box(Modifier.fillMaxSize().background(LocalFormColors.current.paper)) {
+    BackHandler(enabled = state.screen != Screen.PROFILE || state.profileStep > 0) { state.back() }
+    AuroraBackground {
         AnimatedContent(
             targetState = state.screen,
             transitionSpec = {
@@ -52,8 +54,8 @@ fun App(state: AppState) {
                 } else {
                     // İleri giderken yeni sayfa sağdan gelir, geri dönerken soldan.
                     val dir = if (state.navigatingBack) -1 else 1
-                    (slideInHorizontally(tween(320)) { w -> dir * w / 4 } + fadeIn(tween(220, delayMillis = 60)))
-                        .togetherWith(slideOutHorizontally(tween(320)) { w -> -dir * w / 6 } + fadeOut(tween(160)))
+                    (slideInHorizontally(tween(440, easing = EaseOutQuint)) { w -> dir * w / 3 } + fadeIn(tween(320, delayMillis = 60)))
+                        .togetherWith(slideOutHorizontally(tween(320, easing = EaseOutQuint)) { w -> -dir * w / 5 } + fadeOut(tween(180)))
                 }
             },
             label = "screen",

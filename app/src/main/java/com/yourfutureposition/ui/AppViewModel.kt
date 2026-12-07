@@ -61,9 +61,26 @@ class AppState {
         screen = to
     }
 
-    /** Optik formdaki gibi basamak basamak yaş: onlar ve birler. */
-    var ageTens by mutableStateOf<Int?>(null)
-    var ageOnes by mutableStateOf<Int?>(null)
+    /** Giriş akışının adımı: 0 yaş, 1 durum, 2 kaç yıl sonrası. */
+    var profileStep by mutableIntStateOf(0)
+        private set
+
+    /** Yön (adım geçiş animasyonu için). */
+    var profileStepBack by mutableStateOf(false)
+        private set
+
+    fun nextProfileStep() {
+        if (profileStep < PROFILE_STEPS - 1) { profileStepBack = false; profileStep++ } else goToUniversity()
+    }
+
+    fun goToProfileStep(step: Int) {
+        profileStepBack = step < profileStep
+        profileStep = step.coerceIn(0, PROFILE_STEPS - 1)
+    }
+
+    /** Tamburda seçili yaş. */
+    var ageValue by mutableIntStateOf(17)
+        private set
 
     var stageType by mutableStateOf(StageType.PREPARING)
     var grade by mutableIntStateOf(1)
@@ -75,17 +92,9 @@ class AppState {
     var program by mutableStateOf<Program?>(null)
         private set
 
-    val age: Int?
-        get() {
-            val t = ageTens ?: return null
-            val o = ageOnes ?: return null
-            return (t * 10 + o).takeIf { it in MIN_AGE..MAX_AGE }
-        }
+    val age: Int? get() = ageValue.takeIf { it in MIN_AGE..MAX_AGE }
 
-    fun setAge(value: Int) {
-        ageTens = value / 10
-        ageOnes = value % 10
-    }
+    fun setAge(value: Int) { ageValue = value }
 
     val stage: Stage
         get() = when (stageType) {
@@ -109,13 +118,20 @@ class AppState {
         go(Screen.RESULT)
     }
 
-    fun editProfile() { go(Screen.PROFILE) }
+    fun editProfile() {
+        profileStep = 0
+        go(Screen.PROFILE)
+    }
 
     /** Geri tuşu; ilk ekranda false döner (uygulama kapanır). */
     fun back(): Boolean {
         go(
             when (screen) {
-                Screen.PROFILE -> return false
+                Screen.PROFILE -> {
+                    if (profileStep == 0) return false
+                    goToProfileStep(profileStep - 1)
+                    return true
+                }
                 Screen.UNIVERSITY -> Screen.PROFILE
                 Screen.DEPARTMENT -> Screen.UNIVERSITY
                 Screen.RESULT -> Screen.DEPARTMENT
@@ -147,5 +163,6 @@ class AppState {
         const val MIN_AGE = 14
         const val MAX_AGE = 65
         const val MAX_HORIZON = 10
+        const val PROFILE_STEPS = 3
     }
 }

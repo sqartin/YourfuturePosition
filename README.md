@@ -57,11 +57,16 @@ python3 tools/build_dataset.py build/yokatlas_lisans.json app/src/main/assets
 
 ## Arayüz
 
-Tasarım YKS optik formundan esinlenir: pembe-kırmızı form mürekkebi, beyaz kâğıt, kurşun kalemle
-dolan yuvarlaklar. Yaş rakam rakam işaretlenir, durum A/B/C şıklarıyla seçilir. Sonuç ekranında
-büyük yüzde sayarak gelir, dağılım çubuğu soldan dolar, yıl sütunları sırayla yükselir; bir yıl
-seçilince çubuklar ve maaş aralıkları yeni değerlerine akar. Telefonda "animasyonları kaldır"
-açıksa hareketler atlanır.
+Koyu "gece + kuzey ışıkları" teması: arkada yavaşça süzülen mor-pembe-turuncu ışıklar, üzerinde
+buzlu cam kartlar ve degrade vurgular.
+
+- **Giriş 3 adım**: yaş kaydırmalı çarkla seçilir (yuvaya oturur, her adımda titreşir), durum
+  kartlarla seçilir (üniversitedeysen sınıf, mezunsan yıl seçimi kartın içinde açılır), kaç yıl
+  sonrası kaydırıcıyla seçilir.
+- **Listeler**: satırlar sırayla belirir, basınca hafifçe küçülür; aramada satırlar kayarak yer değiştirir.
+- **Sonuç**: halka grafik dönerek çizilir, ortadaki yüzde ve beklenen gelir sayarak gelir. Bir dilime
+  ya da satıra dokununca o durum vurgulanır. Yıl seçilince halka, çubuklar ve maaşlar yeni değerlere akar.
+- Telefonda "animasyonları kaldır" açıksa hareketler atlanır.
 
 Yazı tipleri: Bricolage Grotesque (başlık ve sayılar) ve Figtree (metin), ikisi de SIL Open Font
 License ile (`licenses/`).
@@ -80,7 +85,8 @@ app/src/main/java/com/yourfutureposition/
   data/Catalog.kt           JSON yükleme, üniversite→program listesi, Türkçe/kısaltma arama
   domain/ProjectionEngine.kt Tahmin motoru (olasılıklar + maaş)
   ui/                       Jetpack Compose ekranları (profil, üniversite, bölüm, sonuç)
-  ui/components/Optik.kt    Optik form yuvarlakları, şıklar, sayaç animasyonu
+  ui/components/Fx.kt       Arka plan, cam kart, degrade düğme, basma/sırayla belirme animasyonları
+  ui/components/Pickers.kt  Yaş çarkı ve adımlı kaydırıcı
 app/src/main/assets/        universities.json, departments.json, programs.json (üretilmiş)
 tools/                      YÖK Atlas veri çekme + veri seti üretme betikleri, alan profilleri
 app/src/test/               Birim testleri (katalog + tahmin motoru) ve ekran görüntüsü testleri

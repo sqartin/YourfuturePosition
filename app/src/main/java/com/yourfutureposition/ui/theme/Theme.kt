@@ -1,14 +1,13 @@
 package com.yourfutureposition.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -20,70 +19,36 @@ import com.yourfutureposition.R
 import com.yourfutureposition.domain.Outcome
 
 /*
- * Görsel kimlik: YKS optik formu. Kırmızı-pembe form mürekkebi, beyaz kâğıt ve
- * işaretlenen yuvarlakların kurşun kalem grisi.
+ * Görsel kimlik: "gece yarısı + kuzey ışıkları". Koyu mürekkep mavisi zemin, arkada yavaşça
+ * süzülen mor-pembe-turuncu ışık lekeleri, üzerinde buzlu cam kartlar ve degrade vurgular.
  */
 
-/** Optik formun renkleri; Material renk şemasına ek olarak bileşenlerde kullanılır. */
 @Immutable
-data class FormColors(
-    /** Kâğıt (ekran zemini). */
-    val paper: Color,
-    /** Kart / form alanı. */
-    val sheet: Color,
-    /** Form mürekkebi: çizgiler, boş yuvarlakların kenarı, vurgu. */
-    val ink: Color,
-    /** Açık mürekkep: ızgara, seçili satır zemini. */
-    val inkTint: Color,
-    /** Kurşun kalem: dolu yuvarlak ve ana metin. */
-    val graphite: Color,
-    /** Dolu yuvarlağın içindeki yazı. */
-    val onGraphite: Color,
-    /** İkincil metin. */
-    val eraser: Color,
-)
-
-private val LightForm = FormColors(
-    paper = Color(0xFFFCF8F9),
-    sheet = Color(0xFFFFFFFF),
-    ink = Color(0xFFC9184A),
-    inkTint = Color(0xFFF7D6DF),
-    graphite = Color(0xFF26272B),
-    onGraphite = Color(0xFFFFFFFF),
-    eraser = Color(0xFF6B6870),
-)
-
-private val DarkForm = FormColors(
-    paper = Color(0xFF17171A),
-    sheet = Color(0xFF212125),
-    ink = Color(0xFFFF6B8E),
-    inkTint = Color(0xFF4A2230),
-    graphite = Color(0xFFEEEDF0),
-    onGraphite = Color(0xFF17171A),
-    eraser = Color(0xFFA29FA6),
-)
-
-private fun schemeOf(f: FormColors, dark: Boolean) = if (dark) darkColorScheme(
-    primary = f.ink, onPrimary = Color(0xFF2A0A14),
-    primaryContainer = f.inkTint, onPrimaryContainer = Color(0xFFFFD9E2),
-    secondary = f.graphite, onSecondary = f.onGraphite,
-    background = f.paper, onBackground = f.graphite,
-    surface = f.paper, onSurface = f.graphite,
-    surfaceContainerLow = f.sheet, surfaceContainer = f.sheet, surfaceContainerHigh = f.sheet,
-    surfaceContainerHighest = Color(0xFF2C2C31),
-    onSurfaceVariant = f.eraser,
-    outline = Color(0xFF6E4A55), outlineVariant = Color(0xFF3A2E33),
-) else lightColorScheme(
-    primary = f.ink, onPrimary = Color.White,
-    primaryContainer = f.inkTint, onPrimaryContainer = Color(0xFF5C0A24),
-    secondary = f.graphite, onSecondary = f.onGraphite,
-    background = f.paper, onBackground = f.graphite,
-    surface = f.paper, onSurface = f.graphite,
-    surfaceContainerLow = f.sheet, surfaceContainer = f.sheet, surfaceContainerHigh = f.sheet,
-    surfaceContainerHighest = Color(0xFFF3ECEE),
-    onSurfaceVariant = f.eraser,
-    outline = Color(0xFFE7AFC0), outlineVariant = Color(0xFFF1DDE3),
-)
+data class AppColors(
+    /** En alttaki zemin. */
+    val night: Color = Color(0xFF0B0A1A),
+    /** Işık lekeleri. */
+    val auroraViolet: Color = Color(0xFF7C3AED),
+    val auroraPink: Color = Color(0xFFDB2777),
+    val auroraOrange: Color = Color(0xFFF97316),
+    val auroraCyan: Color = Color(0xFF0891B2),
+    /** Cam kart dolgusu ve kenarı. */
+    val glass: Color = Color(0x14FFFFFF),
+    val glassStrong: Color = Color(0x24FFFFFF),
+    val glassBorder: Color = Color(0x1FFFFFFF),
+    /** Metin. */
+    val text: Color = Color(0xFFF7F5FF),
+    val textMuted: Color = Color(0xFFB4AFD3),
+    val textFaint: Color = Color(0xFF7D78A0),
+    /** Degrade vurgunun durakları. */
+    val accentStart: Color = Color(0xFFA78BFA),
+    val accentMid: Color = Color(0xFFF472B6),
+    val accentEnd: Color = Color(0xFFFDBA74),
+) {
+    /** Ana degrade (düğmeler, seçili öğeler, büyük sayılar). */
+    val accent: Brush get() = Brush.linearGradient(listOf(accentStart, accentMid, accentEnd))
+    val accentHorizontal: Brush get() = Brush.horizontalGradient(listOf(accentStart, accentMid, accentEnd))
+}
 
 /** Başlıklar ve büyük sayılar. */
 val Display = FontFamily(
@@ -101,72 +66,67 @@ val Body = FontFamily(
 )
 
 private fun display(size: Int, line: Int, weight: FontWeight = FontWeight.ExtraBold, tracking: Double = -0.02) =
-    TextStyle(fontFamily = Display, fontWeight = weight, fontSize = size.sp, lineHeight = line.sp,
-        letterSpacing = tracking.em)
+    TextStyle(fontFamily = Display, fontWeight = weight, fontSize = size.sp, lineHeight = line.sp, letterSpacing = tracking.em)
 
 private fun body(size: Int, line: Int, weight: FontWeight = FontWeight.Normal) =
     TextStyle(fontFamily = Body, fontWeight = weight, fontSize = size.sp, lineHeight = line.sp)
 
 private val AppTypography = Typography(
-    displayLarge = display(72, 72, tracking = -0.04),
-    displayMedium = display(48, 50, tracking = -0.03),
-    displaySmall = display(36, 40),
-    headlineLarge = display(32, 36),
+    displayLarge = display(80, 80, tracking = -0.045),
+    displayMedium = display(56, 58, tracking = -0.035),
+    displaySmall = display(40, 44, tracking = -0.03),
+    headlineLarge = display(34, 38, tracking = -0.025),
     headlineMedium = display(26, 30, FontWeight.SemiBold),
-    headlineSmall = display(22, 26, FontWeight.SemiBold),
+    headlineSmall = display(22, 27, FontWeight.SemiBold),
     titleLarge = display(20, 24, FontWeight.SemiBold, -0.01),
     titleMedium = body(16, 22, FontWeight.SemiBold),
     titleSmall = body(14, 20, FontWeight.SemiBold),
     bodyLarge = body(16, 24),
     bodyMedium = body(14, 21),
     bodySmall = body(13, 19),
-    labelLarge = body(14, 20, FontWeight.SemiBold),
+    labelLarge = body(15, 20, FontWeight.SemiBold),
     labelMedium = body(13, 18, FontWeight.Medium),
     labelSmall = body(12, 16, FontWeight.Medium),
 )
 
 /**
- * Kategorik grafik renkleri: sabit sırada atanır (Outcome sırası), asla döngüye girmez.
- * Açık ve koyu mod için ayrı ayrı doğrulanmış adımlar.
+ * Kategorik grafik renkleri: sabit sırada atanır (Outcome sırası), döngüye girmez.
+ * Koyu zemin için doğrulanmış adımlar.
  */
 @Immutable
-data class ChartColors(val series: List<Color>, val gap: Color) {
+data class ChartColors(val series: List<Color>) {
     fun of(outcome: Outcome): Color = series[outcome.ordinal]
 }
 
-private val LightChart = ChartColors(
-    series = listOf(
-        Color(0xFF257DE0), Color(0xFFF47230), Color(0xFF00B894), Color(0xFFF2A600),
-        Color(0xFFEE7FAC), Color(0xFF008A17), Color(0xFF6A4CE2), Color(0xFFEC4647),
-    ),
-    gap = Color(0xFFFFFFFF),
-)
-private val DarkChart = ChartColors(
-    series = listOf(
+private val Chart = ChartColors(
+    listOf(
         Color(0xFF338CED), Color(0xFFE76624), Color(0xFF00A888), Color(0xFFD28E05),
         Color(0xFFE24D8B), Color(0xFF0AAC23), Color(0xFF9887EF), Color(0xFFEB6263),
     ),
-    gap = Color(0xFF212125),
 )
 
-val LocalChartColors = staticCompositionLocalOf { LightChart }
-val LocalFormColors = staticCompositionLocalOf { LightForm }
+val LocalAppColors = staticCompositionLocalOf { AppColors() }
+val LocalChartColors = staticCompositionLocalOf { Chart }
 
 /** true ise animasyonlar atlanır (sistem "animasyonları kaldır" ayarı ve ekran görüntüsü testleri). */
 val LocalReduceMotion = staticCompositionLocalOf { false }
 
 @Composable
-fun AppTheme(
-    dark: Boolean = isSystemInDarkTheme(),
-    reduceMotion: Boolean = false,
-    content: @Composable () -> Unit,
-) {
-    val form = if (dark) DarkForm else LightForm
+fun AppTheme(reduceMotion: Boolean = false, content: @Composable () -> Unit) {
+    val c = AppColors()
+    val scheme = darkColorScheme(
+        primary = c.accentMid, onPrimary = c.night,
+        secondary = c.accentStart, tertiary = c.accentEnd,
+        background = c.night, onBackground = c.text,
+        surface = c.night, onSurface = c.text, onSurfaceVariant = c.textMuted,
+        surfaceContainer = Color(0xFF1A1833), surfaceContainerHigh = Color(0xFF221F40),
+        outline = c.glassBorder, outlineVariant = c.glassBorder,
+    )
     CompositionLocalProvider(
-        LocalChartColors provides if (dark) DarkChart else LightChart,
-        LocalFormColors provides form,
+        LocalAppColors provides c,
+        LocalChartColors provides Chart,
         LocalReduceMotion provides reduceMotion,
     ) {
-        MaterialTheme(colorScheme = schemeOf(form, dark), typography = AppTypography, content = content)
+        MaterialTheme(colorScheme = scheme, typography = AppTypography, content = content)
     }
 }
