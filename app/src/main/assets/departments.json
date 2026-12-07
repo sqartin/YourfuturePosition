@@ -1,0 +1,2230 @@
+{
+ "meta": {
+  "version": 1,
+  "referenceYear": 2026,
+  "currency": "TRY",
+  "eurTry": 50.0,
+  "dataQuality": "TAHMINI",
+  "note": "Bu veri seti, alan bazlı kamuya açık istatistiklerden (TÜİK yükseköğretim mezunları işgücü göstergeleri, YÖK Atlas mezun göstergeleri, kamu maaş katsayıları) türetilmiş TAHMİNİ bir modeldir; program bazlı resmi mezun verisi ile değiştirilmek üzere tasarlanmıştır."
+ },
+ "groups": [
+  {
+   "id": "TIP",
+   "name": "Tıp ve Hekimlik",
+   "kinds": [
+    "GENEL",
+    "SAGLIK"
+   ],
+   "profile": {
+    "unemploymentStart": 0.05,
+    "unemploymentLongRun": 0.01,
+    "kamu": 0.68,
+    "kurumsal": 0.12,
+    "kobi": 0.05,
+    "serbest": 0.07,
+    "yurtdisi": 0.05,
+    "akademi": 0.03,
+    "salaryKamu": 120000,
+    "salaryKurumsal": 135000,
+    "salaryKobi": 100000,
+    "salarySerbest": 140000,
+    "salaryAkademi": 110000,
+    "salaryYurtdisiEur": 5500,
+    "growth": 0.05
+   },
+   "roles": [
+    "Kamu hastaneleri",
+    "Özel hastane zincirleri",
+    "Muayenehane / klinik",
+    "Tıpta uzmanlık (asistanlık)"
+   ]
+  },
+  {
+   "id": "SAGLIK",
+   "name": "Sağlık Bilimleri",
+   "kinds": [
+    "GENEL",
+    "SAGLIK"
+   ],
+   "profile": {
+    "unemploymentStart": 0.18,
+    "unemploymentLongRun": 0.06,
+    "kamu": 0.55,
+    "kurumsal": 0.25,
+    "kobi": 0.12,
+    "serbest": 0.03,
+    "yurtdisi": 0.03,
+    "akademi": 0.02,
+    "salaryKamu": 60000,
+    "salaryKurumsal": 45000,
+    "salaryKobi": 36000,
+    "salarySerbest": 45000,
+    "salaryAkademi": 55000,
+    "salaryYurtdisiEur": 3200,
+    "growth": 0.04
+   },
+   "roles": [
+    "Kamu hastaneleri",
+    "Özel hastaneler",
+    "Rehabilitasyon ve bakım merkezleri"
+   ]
+  },
+  {
+   "id": "HUKUK",
+   "name": "Hukuk",
+   "kinds": [
+    "GENEL",
+    "SOSYAL"
+   ],
+   "profile": {
+    "unemploymentStart": 0.15,
+    "unemploymentLongRun": 0.05,
+    "kamu": 0.33,
+    "kurumsal": 0.15,
+    "kobi": 0.05,
+    "serbest": 0.42,
+    "yurtdisi": 0.01,
+    "akademi": 0.02,
+    "salaryKamu": 95000,
+    "salaryKurumsal": 60000,
+    "salaryKobi": 40000,
+    "salarySerbest": 55000,
+    "salaryAkademi": 60000,
+    "salaryYurtdisiEur": 3500,
+    "growth": 0.07
+   },
+   "roles": [
+    "Serbest avukatlık / hukuk bürosu",
+    "Hakimlik-savcılık",
+    "Şirket hukuk departmanları",
+    "Kamu kurumu avukatlığı"
+   ]
+  },
+  {
+   "id": "MUHENDISLIK",
+   "name": "Mühendislik",
+   "kinds": [
+    "GENEL",
+    "TEKNIK"
+   ],
+   "profile": {
+    "unemploymentStart": 0.18,
+    "unemploymentLongRun": 0.07,
+    "kamu": 0.15,
+    "kurumsal": 0.4,
+    "kobi": 0.3,
+    "serbest": 0.04,
+    "yurtdisi": 0.07,
+    "akademi": 0.04,
+    "salaryKamu": 62000,
+    "salaryKurumsal": 55000,
+    "salaryKobi": 42000,
+    "salarySerbest": 50000,
+    "salaryAkademi": 50000,
+    "salaryYurtdisiEur": 4000,
+    "growth": 0.07
+   },
+   "roles": [
+    "Sanayi ve üretim şirketleri",
+    "Savunma sanayii",
+    "Proje / danışmanlık firmaları",
+    "Kamu kurumları (DSİ, TCDD, belediyeler)"
+   ]
+  },
+  {
+   "id": "FEN",
+   "name": "Temel Bilimler",
+   "kinds": [
+    "GENEL",
+    "TEKNIK"
+   ],
+   "profile": {
+    "unemploymentStart": 0.38,
+    "unemploymentLongRun": 0.16,
+    "kamu": 0.3,
+    "kurumsal": 0.15,
+    "kobi": 0.25,
+    "serbest": 0.04,
+    "yurtdisi": 0.05,
+    "akademi": 0.21,
+    "salaryKamu": 55000,
+    "salaryKurumsal": 42000,
+    "salaryKobi": 33000,
+    "salarySerbest": 35000,
+    "salaryAkademi": 50000,
+    "salaryYurtdisiEur": 3200,
+    "growth": 0.05
+   },
+   "roles": [
+    "Öğretmenlik (pedagojik formasyon)",
+    "Ar-Ge laboratuvarları",
+    "Akademi / lisansüstü",
+    "Özel eğitim kurumları"
+   ]
+  },
+  {
+   "id": "MIMARLIK",
+   "name": "Mimarlık ve Tasarım",
+   "kinds": [
+    "GENEL",
+    "TEKNIK",
+    "SANAT"
+   ],
+   "profile": {
+    "unemploymentStart": 0.22,
+    "unemploymentLongRun": 0.08,
+    "kamu": 0.12,
+    "kurumsal": 0.18,
+    "kobi": 0.45,
+    "serbest": 0.18,
+    "yurtdisi": 0.05,
+    "akademi": 0.02,
+    "salaryKamu": 60000,
+    "salaryKurumsal": 45000,
+    "salaryKobi": 36000,
+    "salarySerbest": 50000,
+    "salaryAkademi": 48000,
+    "salaryYurtdisiEur": 3500,
+    "growth": 0.07
+   },
+   "roles": [
+    "Mimarlık ofisleri",
+    "İnşaat ve gayrimenkul firmaları",
+    "Belediyeler",
+    "Kendi ofisi"
+   ]
+  },
+  {
+   "id": "IKTISADI",
+   "name": "İktisadi ve İdari Bilimler",
+   "kinds": [
+    "GENEL",
+    "TEKNIK",
+    "SOSYAL"
+   ],
+   "profile": {
+    "unemploymentStart": 0.3,
+    "unemploymentLongRun": 0.11,
+    "kamu": 0.25,
+    "kurumsal": 0.3,
+    "kobi": 0.3,
+    "serbest": 0.06,
+    "yurtdisi": 0.03,
+    "akademi": 0.06,
+    "salaryKamu": 55000,
+    "salaryKurumsal": 45000,
+    "salaryKobi": 33000,
+    "salarySerbest": 40000,
+    "salaryAkademi": 50000,
+    "salaryYurtdisiEur": 3200,
+    "growth": 0.07
+   },
+   "roles": [
+    "Bankalar ve finans kuruluşları",
+    "Kurumsal şirketler (satış, İK, pazarlama)",
+    "Kamu kurumları (KPSS A)",
+    "KOBİ'ler"
+   ]
+  },
+  {
+   "id": "TURIZM",
+   "name": "Turizm",
+   "kinds": [
+    "GENEL"
+   ],
+   "profile": {
+    "unemploymentStart": 0.3,
+    "unemploymentLongRun": 0.12,
+    "kamu": 0.05,
+    "kurumsal": 0.35,
+    "kobi": 0.45,
+    "serbest": 0.1,
+    "yurtdisi": 0.05,
+    "akademi": 0.0,
+    "salaryKamu": 50000,
+    "salaryKurumsal": 36000,
+    "salaryKobi": 30000,
+    "salarySerbest": 38000,
+    "salaryAkademi": 48000,
+    "salaryYurtdisiEur": 2600,
+    "growth": 0.05
+   },
+   "roles": [
+    "Otel zincirleri",
+    "Seyahat acenteleri",
+    "Restoranlar",
+    "Kendi işletmesi"
+   ]
+  },
+  {
+   "id": "SOSYAL",
+   "name": "Sosyal Bilimler ve Dil",
+   "kinds": [
+    "GENEL",
+    "SANAT",
+    "SOSYAL"
+   ],
+   "profile": {
+    "unemploymentStart": 0.42,
+    "unemploymentLongRun": 0.18,
+    "kamu": 0.3,
+    "kurumsal": 0.12,
+    "kobi": 0.3,
+    "serbest": 0.05,
+    "yurtdisi": 0.03,
+    "akademi": 0.2,
+    "salaryKamu": 55000,
+    "salaryKurumsal": 36000,
+    "salaryKobi": 30000,
+    "salarySerbest": 32000,
+    "salaryAkademi": 50000,
+    "salaryYurtdisiEur": 2800,
+    "growth": 0.04
+   },
+   "roles": [
+    "Öğretmenlik (pedagojik formasyon)",
+    "Kamu kurumları",
+    "Yayıncılık ve medya",
+    "Akademi / lisansüstü"
+   ]
+  },
+  {
+   "id": "EGITIM",
+   "name": "Eğitim",
+   "kinds": [
+    "GENEL",
+    "SOSYAL"
+   ],
+   "profile": {
+    "unemploymentStart": 0.45,
+    "unemploymentLongRun": 0.15,
+    "kamu": 0.55,
+    "kurumsal": 0.05,
+    "kobi": 0.32,
+    "serbest": 0.05,
+    "yurtdisi": 0.02,
+    "akademi": 0.03,
+    "salaryKamu": 58000,
+    "salaryKurumsal": 40000,
+    "salaryKobi": 30000,
+    "salarySerbest": 35000,
+    "salaryAkademi": 55000,
+    "salaryYurtdisiEur": 2500,
+    "growth": 0.03
+   },
+   "roles": [
+    "MEB okulları",
+    "Özel okullar",
+    "Kurslar ve etüt merkezleri",
+    "Özel ders"
+   ]
+  },
+  {
+   "id": "ILETISIM",
+   "name": "İletişim",
+   "kinds": [
+    "GENEL",
+    "SOSYAL"
+   ],
+   "profile": {
+    "unemploymentStart": 0.4,
+    "unemploymentLongRun": 0.16,
+    "kamu": 0.08,
+    "kurumsal": 0.3,
+    "kobi": 0.4,
+    "serbest": 0.15,
+    "yurtdisi": 0.03,
+    "akademi": 0.04,
+    "salaryKamu": 52000,
+    "salaryKurumsal": 38000,
+    "salaryKobi": 30000,
+    "salarySerbest": 35000,
+    "salaryAkademi": 48000,
+    "salaryYurtdisiEur": 2800,
+    "growth": 0.05
+   },
+   "roles": [
+    "Ajanslar",
+    "Medya kuruluşları",
+    "Kurumsal iletişim departmanları",
+    "Serbest içerik üretimi"
+   ]
+  },
+  {
+   "id": "SANAT",
+   "name": "Güzel Sanatlar",
+   "kinds": [
+    "GENEL",
+    "SANAT"
+   ],
+   "profile": {
+    "unemploymentStart": 0.45,
+    "unemploymentLongRun": 0.18,
+    "kamu": 0.12,
+    "kurumsal": 0.12,
+    "kobi": 0.35,
+    "serbest": 0.35,
+    "yurtdisi": 0.03,
+    "akademi": 0.03,
+    "salaryKamu": 52000,
+    "salaryKurumsal": 36000,
+    "salaryKobi": 28000,
+    "salarySerbest": 32000,
+    "salaryAkademi": 48000,
+    "salaryYurtdisiEur": 2600,
+    "growth": 0.05
+   },
+   "roles": [
+    "Tasarım stüdyoları",
+    "Serbest sanatçılık",
+    "Öğretmenlik",
+    "Kültür kurumları"
+   ]
+  },
+  {
+   "id": "ILAHIYAT",
+   "name": "İlahiyat",
+   "kinds": [
+    "GENEL",
+    "SOSYAL"
+   ],
+   "profile": {
+    "unemploymentStart": 0.38,
+    "unemploymentLongRun": 0.14,
+    "kamu": 0.65,
+    "kurumsal": 0.03,
+    "kobi": 0.2,
+    "serbest": 0.05,
+    "yurtdisi": 0.02,
+    "akademi": 0.05,
+    "salaryKamu": 55000,
+    "salaryKurumsal": 32000,
+    "salaryKobi": 28000,
+    "salarySerbest": 30000,
+    "salaryAkademi": 50000,
+    "salaryYurtdisiEur": 2200,
+    "growth": 0.03
+   },
+   "roles": [
+    "Diyanet İşleri Başkanlığı",
+    "DKAB öğretmenliği",
+    "Vakıf ve dernekler"
+   ]
+  },
+  {
+   "id": "ZIRAAT",
+   "name": "Ziraat, Veterinerlik ve Su Ürünleri",
+   "kinds": [
+    "GENEL"
+   ],
+   "profile": {
+    "unemploymentStart": 0.45,
+    "unemploymentLongRun": 0.18,
+    "kamu": 0.3,
+    "kurumsal": 0.15,
+    "kobi": 0.35,
+    "serbest": 0.12,
+    "yurtdisi": 0.03,
+    "akademi": 0.05,
+    "salaryKamu": 58000,
+    "salaryKurumsal": 40000,
+    "salaryKobi": 32000,
+    "salarySerbest": 35000,
+    "salaryAkademi": 50000,
+    "salaryYurtdisiEur": 2800,
+    "growth": 0.05
+   },
+   "roles": [
+    "Tarım ve Orman Bakanlığı",
+    "Tarım/gıda şirketleri",
+    "Kooperatifler",
+    "Kendi işletmesi"
+   ]
+  },
+  {
+   "id": "SPOR",
+   "name": "Spor Bilimleri",
+   "kinds": [
+    "GENEL"
+   ],
+   "profile": {
+    "unemploymentStart": 0.5,
+    "unemploymentLongRun": 0.2,
+    "kamu": 0.2,
+    "kurumsal": 0.15,
+    "kobi": 0.4,
+    "serbest": 0.2,
+    "yurtdisi": 0.02,
+    "akademi": 0.03,
+    "salaryKamu": 52000,
+    "salaryKurumsal": 35000,
+    "salaryKobi": 28000,
+    "salarySerbest": 32000,
+    "salaryAkademi": 48000,
+    "salaryYurtdisiEur": 2400,
+    "growth": 0.05
+   },
+   "roles": [
+    "Spor kulüpleri",
+    "Spor salonları",
+    "Belediyeler",
+    "Özel antrenörlük"
+   ]
+  },
+  {
+   "id": "ULASTIRMA",
+   "name": "Havacılık ve Denizcilik",
+   "kinds": [
+    "GENEL",
+    "TEKNIK"
+   ],
+   "profile": {
+    "unemploymentStart": 0.25,
+    "unemploymentLongRun": 0.08,
+    "kamu": 0.06,
+    "kurumsal": 0.55,
+    "kobi": 0.2,
+    "serbest": 0.04,
+    "yurtdisi": 0.12,
+    "akademi": 0.03,
+    "salaryKamu": 70000,
+    "salaryKurumsal": 80000,
+    "salaryKobi": 60000,
+    "salarySerbest": 60000,
+    "salaryAkademi": 60000,
+    "salaryYurtdisiEur": 4500,
+    "growth": 0.07
+   },
+   "roles": [
+    "Havayolu şirketleri",
+    "Denizcilik şirketleri",
+    "Havalimanı işletmeleri",
+    "Yabancı bayraklı şirketler"
+   ]
+  }
+ ],
+ "departments": [
+  {
+   "id": "tip",
+   "name": "Tıp",
+   "faculty": "Tıp Fakültesi",
+   "group": "TIP",
+   "years": 6,
+   "minTier": 3,
+   "devletOnly": false
+  },
+  {
+   "id": "dis-hekimligi",
+   "name": "Diş Hekimliği",
+   "faculty": "Diş Hekimliği Fakültesi",
+   "group": "TIP",
+   "years": 5,
+   "minTier": 3,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.08,
+    "unemploymentLongRun": 0.03,
+    "kamu": 0.3,
+    "kurumsal": 0.15,
+    "kobi": 0.25,
+    "serbest": 0.25,
+    "yurtdisi": 0.03,
+    "akademi": 0.02,
+    "salaryKamu": 85000,
+    "salaryKurumsal": 90000,
+    "salaryKobi": 70000,
+    "salarySerbest": 110000,
+    "salaryAkademi": 80000,
+    "salaryYurtdisiEur": 4500,
+    "growth": 0.07
+   },
+   "roles": [
+    "Özel diş klinikleri",
+    "Kendi muayenehanesi",
+    "Ağız ve Diş Sağlığı Merkezleri"
+   ]
+  },
+  {
+   "id": "eczacilik",
+   "name": "Eczacılık",
+   "faculty": "Eczacılık Fakültesi",
+   "group": "TIP",
+   "years": 5,
+   "minTier": 3,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.08,
+    "unemploymentLongRun": 0.03,
+    "kamu": 0.15,
+    "kurumsal": 0.25,
+    "kobi": 0.15,
+    "serbest": 0.4,
+    "yurtdisi": 0.02,
+    "akademi": 0.03,
+    "salaryKamu": 70000,
+    "salaryKurumsal": 75000,
+    "salaryKobi": 50000,
+    "salarySerbest": 90000,
+    "salaryAkademi": 65000,
+    "salaryYurtdisiEur": 4000
+   },
+   "roles": [
+    "Serbest eczane",
+    "İlaç firmaları",
+    "Hastane eczaneleri",
+    "Ecza depoları"
+   ]
+  },
+  {
+   "id": "hemsirelik",
+   "name": "Hemşirelik",
+   "faculty": "Sağlık Bilimleri Fakültesi",
+   "group": "SAGLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.1,
+    "unemploymentLongRun": 0.03,
+    "kamu": 0.65,
+    "kurumsal": 0.22,
+    "kobi": 0.06,
+    "serbest": 0.01,
+    "yurtdisi": 0.05
+   }
+  },
+  {
+   "id": "ebelik",
+   "name": "Ebelik",
+   "faculty": "Sağlık Bilimleri Fakültesi",
+   "group": "SAGLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.25,
+    "unemploymentLongRun": 0.08,
+    "kamu": 0.72
+   }
+  },
+  {
+   "id": "fizyoterapi-ve-rehabilitasyon",
+   "name": "Fizyoterapi ve Rehabilitasyon",
+   "faculty": "Sağlık Bilimleri Fakültesi",
+   "group": "SAGLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.25,
+    "unemploymentLongRun": 0.1,
+    "kamu": 0.25,
+    "kurumsal": 0.25,
+    "kobi": 0.25,
+    "serbest": 0.2
+   }
+  },
+  {
+   "id": "beslenme-ve-diyetetik",
+   "name": "Beslenme ve Diyetetik",
+   "faculty": "Sağlık Bilimleri Fakültesi",
+   "group": "SAGLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.25,
+    "unemploymentLongRun": 0.09,
+    "kamu": 0.2,
+    "kurumsal": 0.3,
+    "kobi": 0.2,
+    "serbest": 0.25
+   }
+  },
+  {
+   "id": "odyoloji",
+   "name": "Odyoloji",
+   "faculty": "Sağlık Bilimleri Fakültesi",
+   "group": "SAGLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.22,
+    "kamu": 0.3,
+    "kurumsal": 0.3,
+    "kobi": 0.3
+   }
+  },
+  {
+   "id": "dil-ve-konusma-terapisi",
+   "name": "Dil ve Konuşma Terapisi",
+   "faculty": "Sağlık Bilimleri Fakültesi",
+   "group": "SAGLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.2,
+    "kamu": 0.25,
+    "kobi": 0.35,
+    "serbest": 0.25
+   }
+  },
+  {
+   "id": "ergoterapi",
+   "name": "Ergoterapi",
+   "faculty": "Sağlık Bilimleri Fakültesi",
+   "group": "SAGLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.3,
+    "unemploymentLongRun": 0.1
+   }
+  },
+  {
+   "id": "saglik-yonetimi",
+   "name": "Sağlık Yönetimi",
+   "faculty": "Sağlık Bilimleri Fakültesi",
+   "group": "SAGLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.35,
+    "unemploymentLongRun": 0.15,
+    "kamu": 0.3,
+    "kurumsal": 0.3,
+    "kobi": 0.35,
+    "salaryKurumsal": 40000
+   }
+  },
+  {
+   "id": "sosyal-hizmet",
+   "name": "Sosyal Hizmet",
+   "faculty": "Sağlık Bilimleri Fakültesi",
+   "group": "SAGLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.3,
+    "unemploymentLongRun": 0.12,
+    "kamu": 0.55,
+    "kurumsal": 0.1,
+    "kobi": 0.25,
+    "serbest": 0.02
+   }
+  },
+  {
+   "id": "acil-yardim-ve-afet-yonetimi",
+   "name": "Acil Yardım ve Afet Yönetimi",
+   "faculty": "Sağlık Bilimleri Fakültesi",
+   "group": "SAGLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.3,
+    "unemploymentLongRun": 0.1,
+    "kamu": 0.65
+   }
+  },
+  {
+   "id": "hukuk",
+   "name": "Hukuk",
+   "faculty": "Hukuk Fakültesi",
+   "group": "HUKUK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false
+  },
+  {
+   "id": "bilgisayar-muhendisligi",
+   "name": "Bilgisayar Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.1,
+    "unemploymentLongRun": 0.04,
+    "kamu": 0.07,
+    "kurumsal": 0.48,
+    "kobi": 0.25,
+    "serbest": 0.05,
+    "yurtdisi": 0.12,
+    "akademi": 0.03,
+    "salaryKurumsal": 70000,
+    "salaryKobi": 55000,
+    "salarySerbest": 65000,
+    "salaryYurtdisiEur": 4500,
+    "growth": 0.09
+   },
+   "roles": [
+    "Yazılım şirketleri",
+    "Bankalar ve fintech",
+    "Savunma sanayii",
+    "Yurt dışı teknoloji firmaları (uzaktan)"
+   ]
+  },
+  {
+   "id": "yazilim-muhendisligi",
+   "name": "Yazılım Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.12,
+    "unemploymentLongRun": 0.05,
+    "kamu": 0.06,
+    "kurumsal": 0.46,
+    "kobi": 0.28,
+    "serbest": 0.06,
+    "yurtdisi": 0.11,
+    "akademi": 0.03,
+    "salaryKurumsal": 68000,
+    "salaryKobi": 53000,
+    "salarySerbest": 62000,
+    "salaryYurtdisiEur": 4400,
+    "growth": 0.09
+   },
+   "roles": [
+    "Yazılım şirketleri",
+    "E-ticaret ve fintech",
+    "Oyun stüdyoları",
+    "Uzaktan yurt dışı işler"
+   ]
+  },
+  {
+   "id": "yapay-zeka-muhendisligi",
+   "name": "Yapay Zeka Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 3,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.12,
+    "unemploymentLongRun": 0.05,
+    "kamu": 0.06,
+    "kurumsal": 0.45,
+    "kobi": 0.25,
+    "serbest": 0.06,
+    "yurtdisi": 0.13,
+    "akademi": 0.05,
+    "salaryKurumsal": 72000,
+    "salaryKobi": 56000,
+    "salaryYurtdisiEur": 4600,
+    "growth": 0.09
+   }
+  },
+  {
+   "id": "elektrik-elektronik-muhendisligi",
+   "name": "Elektrik-Elektronik Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.14,
+    "unemploymentLongRun": 0.05,
+    "yurtdisi": 0.09,
+    "salaryKurumsal": 60000,
+    "growth": 0.08
+   },
+   "roles": [
+    "Savunma sanayii",
+    "Enerji şirketleri",
+    "Elektronik üretim",
+    "Telekom operatörleri"
+   ]
+  },
+  {
+   "id": "elektronik-ve-haberlesme-muhendisligi",
+   "name": "Elektronik ve Haberleşme Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.15,
+    "unemploymentLongRun": 0.06,
+    "yurtdisi": 0.09,
+    "salaryKurumsal": 58000
+   }
+  },
+  {
+   "id": "endustri-muhendisligi",
+   "name": "Endüstri Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.16,
+    "unemploymentLongRun": 0.06,
+    "kurumsal": 0.5,
+    "kobi": 0.25,
+    "salaryKurumsal": 55000
+   },
+   "roles": [
+    "Üretim planlama",
+    "Danışmanlık firmaları",
+    "Bankalar (analist)",
+    "Lojistik şirketleri"
+   ]
+  },
+  {
+   "id": "makine-muhendisligi",
+   "name": "Makine Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false
+  },
+  {
+   "id": "mekatronik-muhendisligi",
+   "name": "Mekatronik Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.2
+   }
+  },
+  {
+   "id": "insaat-muhendisligi",
+   "name": "İnşaat Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.22,
+    "unemploymentLongRun": 0.08,
+    "kamu": 0.18,
+    "kurumsal": 0.25,
+    "kobi": 0.4,
+    "serbest": 0.08,
+    "yurtdisi": 0.06,
+    "salaryKurumsal": 48000
+   },
+   "roles": [
+    "Müteahhitlik firmaları",
+    "Kamu (KGM, DSİ, belediyeler)",
+    "Yurt dışı şantiyeler",
+    "Proje büroları"
+   ]
+  },
+  {
+   "id": "kimya-muhendisligi",
+   "name": "Kimya Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.22,
+    "unemploymentLongRun": 0.08
+   }
+  },
+  {
+   "id": "gida-muhendisligi",
+   "name": "Gıda Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.3,
+    "unemploymentLongRun": 0.12,
+    "kamu": 0.15,
+    "kurumsal": 0.3,
+    "kobi": 0.4,
+    "salaryKurumsal": 42000,
+    "salaryKobi": 34000
+   }
+  },
+  {
+   "id": "cevre-muhendisligi",
+   "name": "Çevre Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.35,
+    "unemploymentLongRun": 0.14,
+    "kamu": 0.2,
+    "kurumsal": 0.25,
+    "kobi": 0.4,
+    "salaryKurumsal": 40000,
+    "salaryKobi": 33000
+   }
+  },
+  {
+   "id": "harita-muhendisligi",
+   "name": "Harita Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.22,
+    "unemploymentLongRun": 0.08,
+    "kamu": 0.3,
+    "serbest": 0.12
+   }
+  },
+  {
+   "id": "jeoloji-muhendisligi",
+   "name": "Jeoloji Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.35,
+    "unemploymentLongRun": 0.15,
+    "kamu": 0.25
+   }
+  },
+  {
+   "id": "jeofizik-muhendisligi",
+   "name": "Jeofizik Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.35,
+    "unemploymentLongRun": 0.15,
+    "kamu": 0.25
+   }
+  },
+  {
+   "id": "maden-muhendisligi",
+   "name": "Maden Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.25,
+    "unemploymentLongRun": 0.09,
+    "kamu": 0.25,
+    "kurumsal": 0.4
+   }
+  },
+  {
+   "id": "petrol-ve-dogalgaz-muhendisligi",
+   "name": "Petrol ve Doğalgaz Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 3,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.3,
+    "unemploymentLongRun": 0.1,
+    "yurtdisi": 0.12
+   }
+  },
+  {
+   "id": "metalurji-ve-malzeme-muhendisligi",
+   "name": "Metalurji ve Malzeme Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.22,
+    "unemploymentLongRun": 0.08
+   }
+  },
+  {
+   "id": "biyomedikal-muhendisligi",
+   "name": "Biyomedikal Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.28,
+    "unemploymentLongRun": 0.1
+   }
+  },
+  {
+   "id": "havacilik-ve-uzay-muhendisligi",
+   "name": "Havacılık ve Uzay Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 3,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.15,
+    "unemploymentLongRun": 0.05,
+    "kurumsal": 0.5,
+    "yurtdisi": 0.1,
+    "salaryKurumsal": 62000
+   },
+   "roles": [
+    "TUSAŞ, ROKETSAN, ASELSAN",
+    "Havayolu bakım merkezleri",
+    "Ar-Ge merkezleri",
+    "Yurt dışı havacılık firmaları"
+   ]
+  },
+  {
+   "id": "enerji-sistemleri-muhendisligi",
+   "name": "Enerji Sistemleri Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.3,
+    "unemploymentLongRun": 0.11
+   }
+  },
+  {
+   "id": "tekstil-muhendisligi",
+   "name": "Tekstil Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.3,
+    "unemploymentLongRun": 0.11,
+    "kurumsal": 0.3,
+    "kobi": 0.5,
+    "salaryKurumsal": 45000
+   }
+  },
+  {
+   "id": "orman-muhendisligi",
+   "name": "Orman Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": true,
+   "profile": {
+    "unemploymentStart": 0.4,
+    "unemploymentLongRun": 0.15,
+    "kamu": 0.4,
+    "kurumsal": 0.1,
+    "kobi": 0.3
+   }
+  },
+  {
+   "id": "gemi-insaati-ve-gemi-makineleri-muhendisligi",
+   "name": "Gemi İnşaatı ve Gemi Makineleri Mühendisliği",
+   "faculty": "Mühendislik Fakültesi",
+   "group": "MUHENDISLIK",
+   "years": 4,
+   "minTier": 3,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.25,
+    "yurtdisi": 0.12
+   }
+  },
+  {
+   "id": "matematik",
+   "name": "Matematik",
+   "faculty": "Fen-Edebiyat / Fen Fakültesi",
+   "group": "FEN",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.32,
+    "unemploymentLongRun": 0.12,
+    "kurumsal": 0.22
+   }
+  },
+  {
+   "id": "fizik",
+   "name": "Fizik",
+   "faculty": "Fen-Edebiyat / Fen Fakültesi",
+   "group": "FEN",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.38,
+    "unemploymentLongRun": 0.15
+   }
+  },
+  {
+   "id": "kimya",
+   "name": "Kimya",
+   "faculty": "Fen-Edebiyat / Fen Fakültesi",
+   "group": "FEN",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.35,
+    "unemploymentLongRun": 0.14,
+    "kurumsal": 0.2
+   }
+  },
+  {
+   "id": "biyoloji",
+   "name": "Biyoloji",
+   "faculty": "Fen-Edebiyat / Fen Fakültesi",
+   "group": "FEN",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.45,
+    "unemploymentLongRun": 0.2
+   }
+  },
+  {
+   "id": "molekuler-biyoloji-ve-genetik",
+   "name": "Moleküler Biyoloji ve Genetik",
+   "faculty": "Fen-Edebiyat / Fen Fakültesi",
+   "group": "FEN",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.38,
+    "unemploymentLongRun": 0.14,
+    "akademi": 0.3,
+    "yurtdisi": 0.1
+   }
+  },
+  {
+   "id": "istatistik",
+   "name": "İstatistik",
+   "faculty": "Fen-Edebiyat / Fen Fakültesi",
+   "group": "FEN",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.25,
+    "unemploymentLongRun": 0.09,
+    "kurumsal": 0.4,
+    "salaryKurumsal": 50000
+   },
+   "roles": [
+    "Bankalar (risk, veri analizi)",
+    "Araştırma şirketleri",
+    "TÜİK ve kamu kurumları",
+    "Veri bilimi ekipleri"
+   ]
+  },
+  {
+   "id": "aktuerya-bilimleri",
+   "name": "Aktüerya Bilimleri",
+   "faculty": "Fen-Edebiyat / Fen Fakültesi",
+   "group": "FEN",
+   "years": 4,
+   "minTier": 3,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.15,
+    "unemploymentLongRun": 0.05,
+    "kamu": 0.1,
+    "kurumsal": 0.65,
+    "kobi": 0.15,
+    "akademi": 0.05,
+    "salaryKurumsal": 60000
+   },
+   "roles": [
+    "Sigorta şirketleri",
+    "Emeklilik şirketleri",
+    "Bankalar",
+    "SGK ve SEDDK"
+   ]
+  },
+  {
+   "id": "mimarlik",
+   "name": "Mimarlık",
+   "faculty": "Mimarlık Fakültesi",
+   "group": "MIMARLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false
+  },
+  {
+   "id": "ic-mimarlik",
+   "name": "İç Mimarlık",
+   "faculty": "Mimarlık Fakültesi",
+   "group": "MIMARLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.28,
+    "unemploymentLongRun": 0.1,
+    "kamu": 0.03
+   }
+  },
+  {
+   "id": "sehir-ve-bolge-planlama",
+   "name": "Şehir ve Bölge Planlama",
+   "faculty": "Mimarlık Fakültesi",
+   "group": "MIMARLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.3,
+    "unemploymentLongRun": 0.12,
+    "kamu": 0.35
+   }
+  },
+  {
+   "id": "peyzaj-mimarligi",
+   "name": "Peyzaj Mimarlığı",
+   "faculty": "Mimarlık Fakültesi",
+   "group": "MIMARLIK",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.35,
+    "unemploymentLongRun": 0.13,
+    "kamu": 0.3
+   }
+  },
+  {
+   "id": "endustriyel-tasarim",
+   "name": "Endüstriyel Tasarım",
+   "faculty": "Mimarlık Fakültesi",
+   "group": "MIMARLIK",
+   "years": 4,
+   "minTier": 3,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.25,
+    "kamu": 0.03,
+    "kurumsal": 0.3
+   }
+  },
+  {
+   "id": "isletme",
+   "name": "İşletme",
+   "faculty": "İktisadi ve İdari Bilimler Fakültesi",
+   "group": "IKTISADI",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false
+  },
+  {
+   "id": "iktisat",
+   "name": "İktisat",
+   "faculty": "İktisadi ve İdari Bilimler Fakültesi",
+   "group": "IKTISADI",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "kamu": 0.3
+   }
+  },
+  {
+   "id": "ekonomi-ve-finans",
+   "name": "Ekonomi ve Finans",
+   "faculty": "İktisadi ve İdari Bilimler Fakültesi",
+   "group": "IKTISADI",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "kurumsal": 0.4,
+    "salaryKurumsal": 48000
+   }
+  },
+  {
+   "id": "uluslararasi-iliskiler",
+   "name": "Uluslararası İlişkiler",
+   "faculty": "İktisadi ve İdari Bilimler Fakültesi",
+   "group": "IKTISADI",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.35,
+    "unemploymentLongRun": 0.13,
+    "kamu": 0.25,
+    "kurumsal": 0.25,
+    "yurtdisi": 0.06
+   }
+  },
+  {
+   "id": "siyaset-bilimi-ve-kamu-yonetimi",
+   "name": "Siyaset Bilimi ve Kamu Yönetimi",
+   "faculty": "İktisadi ve İdari Bilimler Fakültesi",
+   "group": "IKTISADI",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.38,
+    "unemploymentLongRun": 0.14,
+    "kamu": 0.4
+   }
+  },
+  {
+   "id": "maliye",
+   "name": "Maliye",
+   "faculty": "İktisadi ve İdari Bilimler Fakültesi",
+   "group": "IKTISADI",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.32,
+    "unemploymentLongRun": 0.12,
+    "kamu": 0.45
+   }
+  },
+  {
+   "id": "calisma-ekonomisi-ve-endustri-iliskileri",
+   "name": "Çalışma Ekonomisi ve Endüstri İlişkileri",
+   "faculty": "İktisadi ve İdari Bilimler Fakültesi",
+   "group": "IKTISADI",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.38,
+    "unemploymentLongRun": 0.14,
+    "kamu": 0.35
+   }
+  },
+  {
+   "id": "ekonometri",
+   "name": "Ekonometri",
+   "faculty": "İktisadi ve İdari Bilimler Fakültesi",
+   "group": "IKTISADI",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.25,
+    "unemploymentLongRun": 0.09,
+    "kurumsal": 0.4,
+    "salaryKurumsal": 50000
+   }
+  },
+  {
+   "id": "uluslararasi-ticaret-ve-lojistik",
+   "name": "Uluslararası Ticaret ve Lojistik",
+   "faculty": "İktisadi ve İdari Bilimler Fakültesi",
+   "group": "IKTISADI",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.28,
+    "kobi": 0.4
+   }
+  },
+  {
+   "id": "yonetim-bilisim-sistemleri",
+   "name": "Yönetim Bilişim Sistemleri",
+   "faculty": "İktisadi ve İdari Bilimler Fakültesi",
+   "group": "IKTISADI",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.18,
+    "unemploymentLongRun": 0.06,
+    "kamu": 0.1,
+    "kurumsal": 0.45,
+    "salaryKurumsal": 55000,
+    "growth": 0.08
+   },
+   "roles": [
+    "Yazılım ve danışmanlık şirketleri",
+    "Bankalar (IT, iş analizi)",
+    "ERP danışmanlığı",
+    "E-ticaret firmaları"
+   ]
+  },
+  {
+   "id": "bankacilik-ve-finans",
+   "name": "Bankacılık ve Finans",
+   "faculty": "İktisadi ve İdari Bilimler Fakültesi",
+   "group": "IKTISADI",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.25,
+    "kurumsal": 0.5
+   }
+  },
+  {
+   "id": "muhasebe-ve-finans-yonetimi",
+   "name": "Muhasebe ve Finans Yönetimi",
+   "faculty": "İktisadi ve İdari Bilimler Fakültesi",
+   "group": "IKTISADI",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "serbest": 0.15
+   }
+  },
+  {
+   "id": "turizm-isletmeciligi",
+   "name": "Turizm İşletmeciliği",
+   "faculty": "Turizm Fakültesi",
+   "group": "TURIZM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false
+  },
+  {
+   "id": "gastronomi-ve-mutfak-sanatlari",
+   "name": "Gastronomi ve Mutfak Sanatları",
+   "faculty": "Turizm Fakültesi",
+   "group": "TURIZM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "serbest": 0.2,
+    "kobi": 0.5
+   }
+  },
+  {
+   "id": "rekreasyon-yonetimi",
+   "name": "Rekreasyon Yönetimi",
+   "faculty": "Turizm Fakültesi",
+   "group": "TURIZM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.4
+   }
+  },
+  {
+   "id": "psikoloji",
+   "name": "Psikoloji",
+   "faculty": "Fen-Edebiyat / Edebiyat Fakültesi",
+   "group": "SOSYAL",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.32,
+    "unemploymentLongRun": 0.12,
+    "kamu": 0.25,
+    "kurumsal": 0.2,
+    "kobi": 0.25,
+    "serbest": 0.2,
+    "salarySerbest": 50000
+   },
+   "roles": [
+    "Klinik ve danışmanlık merkezleri",
+    "Kurumsal İK departmanları",
+    "Okullar (rehberlik)",
+    "Kamu (aile ve sosyal hizmetler)"
+   ]
+  },
+  {
+   "id": "sosyoloji",
+   "name": "Sosyoloji",
+   "faculty": "Fen-Edebiyat / Edebiyat Fakültesi",
+   "group": "SOSYAL",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.45
+   }
+  },
+  {
+   "id": "felsefe",
+   "name": "Felsefe",
+   "faculty": "Fen-Edebiyat / Edebiyat Fakültesi",
+   "group": "SOSYAL",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.5,
+    "unemploymentLongRun": 0.2
+   }
+  },
+  {
+   "id": "tarih",
+   "name": "Tarih",
+   "faculty": "Fen-Edebiyat / Edebiyat Fakültesi",
+   "group": "SOSYAL",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.45,
+    "kamu": 0.35
+   }
+  },
+  {
+   "id": "turk-dili-ve-edebiyati",
+   "name": "Türk Dili ve Edebiyatı",
+   "faculty": "Fen-Edebiyat / Edebiyat Fakültesi",
+   "group": "SOSYAL",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.42,
+    "kamu": 0.38
+   }
+  },
+  {
+   "id": "ingiliz-dili-ve-edebiyati",
+   "name": "İngiliz Dili ve Edebiyatı",
+   "faculty": "Fen-Edebiyat / Edebiyat Fakültesi",
+   "group": "SOSYAL",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.3,
+    "unemploymentLongRun": 0.12,
+    "kurumsal": 0.25
+   }
+  },
+  {
+   "id": "alman-dili-ve-edebiyati",
+   "name": "Alman Dili ve Edebiyatı",
+   "faculty": "Fen-Edebiyat / Edebiyat Fakültesi",
+   "group": "SOSYAL",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.32,
+    "kurumsal": 0.22,
+    "yurtdisi": 0.08
+   }
+  },
+  {
+   "id": "mutercim-ve-tercumanlik-ingilizce",
+   "name": "Mütercim ve Tercümanlık (İngilizce)",
+   "faculty": "Fen-Edebiyat / Edebiyat Fakültesi",
+   "group": "SOSYAL",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.25,
+    "unemploymentLongRun": 0.1,
+    "kurumsal": 0.3,
+    "serbest": 0.2
+   }
+  },
+  {
+   "id": "arkeoloji",
+   "name": "Arkeoloji",
+   "faculty": "Fen-Edebiyat / Edebiyat Fakültesi",
+   "group": "SOSYAL",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.5,
+    "unemploymentLongRun": 0.2,
+    "kamu": 0.35
+   }
+  },
+  {
+   "id": "cografya",
+   "name": "Coğrafya",
+   "faculty": "Fen-Edebiyat / Edebiyat Fakültesi",
+   "group": "SOSYAL",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.48
+   }
+  },
+  {
+   "id": "sanat-tarihi",
+   "name": "Sanat Tarihi",
+   "faculty": "Fen-Edebiyat / Edebiyat Fakültesi",
+   "group": "SOSYAL",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.48
+   }
+  },
+  {
+   "id": "bilgi-ve-belge-yonetimi",
+   "name": "Bilgi ve Belge Yönetimi",
+   "faculty": "Fen-Edebiyat / Edebiyat Fakültesi",
+   "group": "SOSYAL",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.45,
+    "kamu": 0.45
+   }
+  },
+  {
+   "id": "sinif-ogretmenligi",
+   "name": "Sınıf Öğretmenliği",
+   "faculty": "Eğitim Fakültesi",
+   "group": "EGITIM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false
+  },
+  {
+   "id": "okul-oncesi-ogretmenligi",
+   "name": "Okul Öncesi Öğretmenliği",
+   "faculty": "Eğitim Fakültesi",
+   "group": "EGITIM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false
+  },
+  {
+   "id": "ingilizce-ogretmenligi",
+   "name": "İngilizce Öğretmenliği",
+   "faculty": "Eğitim Fakültesi",
+   "group": "EGITIM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.3,
+    "kobi": 0.4
+   }
+  },
+  {
+   "id": "ilkogretim-matematik-ogretmenligi",
+   "name": "İlköğretim Matematik Öğretmenliği",
+   "faculty": "Eğitim Fakültesi",
+   "group": "EGITIM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.4
+   }
+  },
+  {
+   "id": "fen-bilgisi-ogretmenligi",
+   "name": "Fen Bilgisi Öğretmenliği",
+   "faculty": "Eğitim Fakültesi",
+   "group": "EGITIM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.5,
+    "unemploymentLongRun": 0.18
+   }
+  },
+  {
+   "id": "turkce-ogretmenligi",
+   "name": "Türkçe Öğretmenliği",
+   "faculty": "Eğitim Fakültesi",
+   "group": "EGITIM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.45
+   }
+  },
+  {
+   "id": "sosyal-bilgiler-ogretmenligi",
+   "name": "Sosyal Bilgiler Öğretmenliği",
+   "faculty": "Eğitim Fakültesi",
+   "group": "EGITIM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.55,
+    "unemploymentLongRun": 0.2
+   }
+  },
+  {
+   "id": "rehberlik-ve-psikolojik-danismanlik",
+   "name": "Rehberlik ve Psikolojik Danışmanlık",
+   "faculty": "Eğitim Fakültesi",
+   "group": "EGITIM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.35
+   }
+  },
+  {
+   "id": "ozel-egitim-ogretmenligi",
+   "name": "Özel Eğitim Öğretmenliği",
+   "faculty": "Eğitim Fakültesi",
+   "group": "EGITIM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.25,
+    "unemploymentLongRun": 0.08,
+    "kamu": 0.6
+   }
+  },
+  {
+   "id": "bilgisayar-ve-ogretim-teknolojileri-ogretmenligi",
+   "name": "Bilgisayar ve Öğretim Teknolojileri Öğretmenliği",
+   "faculty": "Eğitim Fakültesi",
+   "group": "EGITIM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.4,
+    "kurumsal": 0.1
+   }
+  },
+  {
+   "id": "din-kulturu-ve-ahlak-bilgisi-ogretmenligi",
+   "name": "Din Kültürü ve Ahlak Bilgisi Öğretmenliği",
+   "faculty": "Eğitim Fakültesi",
+   "group": "EGITIM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.45
+   }
+  },
+  {
+   "id": "beden-egitimi-ve-spor-ogretmenligi",
+   "name": "Beden Eğitimi ve Spor Öğretmenliği",
+   "faculty": "Spor Bilimleri Fakültesi",
+   "group": "SPOR",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.55,
+    "kamu": 0.4
+   }
+  },
+  {
+   "id": "antrenorluk-egitimi",
+   "name": "Antrenörlük Eğitimi",
+   "faculty": "Spor Bilimleri Fakültesi",
+   "group": "SPOR",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false
+  },
+  {
+   "id": "spor-yoneticiligi",
+   "name": "Spor Yöneticiliği",
+   "faculty": "Spor Bilimleri Fakültesi",
+   "group": "SPOR",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false
+  },
+  {
+   "id": "gazetecilik",
+   "name": "Gazetecilik",
+   "faculty": "İletişim Fakültesi",
+   "group": "ILETISIM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.45
+   }
+  },
+  {
+   "id": "halkla-iliskiler-ve-reklamcilik",
+   "name": "Halkla İlişkiler ve Reklamcılık",
+   "faculty": "İletişim Fakültesi",
+   "group": "ILETISIM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.38
+   }
+  },
+  {
+   "id": "radyo-televizyon-ve-sinema",
+   "name": "Radyo, Televizyon ve Sinema",
+   "faculty": "İletişim Fakültesi",
+   "group": "ILETISIM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.45,
+    "serbest": 0.25
+   }
+  },
+  {
+   "id": "yeni-medya-ve-iletisim",
+   "name": "Yeni Medya ve İletişim",
+   "faculty": "İletişim Fakültesi",
+   "group": "ILETISIM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.32,
+    "kurumsal": 0.35
+   }
+  },
+  {
+   "id": "gorsel-iletisim-tasarimi",
+   "name": "Görsel İletişim Tasarımı",
+   "faculty": "İletişim Fakültesi",
+   "group": "ILETISIM",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.35
+   }
+  },
+  {
+   "id": "grafik-tasarim",
+   "name": "Grafik Tasarım",
+   "faculty": "Güzel Sanatlar Fakültesi",
+   "group": "SANAT",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.35,
+    "kurumsal": 0.2
+   }
+  },
+  {
+   "id": "resim",
+   "name": "Resim",
+   "faculty": "Güzel Sanatlar Fakültesi",
+   "group": "SANAT",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.55,
+    "unemploymentLongRun": 0.22
+   }
+  },
+  {
+   "id": "heykel",
+   "name": "Heykel",
+   "faculty": "Güzel Sanatlar Fakültesi",
+   "group": "SANAT",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.55,
+    "unemploymentLongRun": 0.22
+   }
+  },
+  {
+   "id": "muzik",
+   "name": "Müzik",
+   "faculty": "Müzik ve Sahne Sanatları Fakültesi",
+   "group": "SANAT",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.45,
+    "kamu": 0.2
+   }
+  },
+  {
+   "id": "tiyatro-sahne-sanatlari",
+   "name": "Tiyatro / Sahne Sanatları",
+   "faculty": "Müzik ve Sahne Sanatları Fakültesi",
+   "group": "SANAT",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.5,
+    "kamu": 0.18
+   }
+  },
+  {
+   "id": "moda-ve-tekstil-tasarimi",
+   "name": "Moda ve Tekstil Tasarımı",
+   "faculty": "Güzel Sanatlar Fakültesi",
+   "group": "SANAT",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.4,
+    "kurumsal": 0.2
+   }
+  },
+  {
+   "id": "seramik-ve-cam-tasarimi",
+   "name": "Seramik ve Cam Tasarımı",
+   "faculty": "Güzel Sanatlar Fakültesi",
+   "group": "SANAT",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.5
+   }
+  },
+  {
+   "id": "fotograf-ve-video",
+   "name": "Fotoğraf ve Video",
+   "faculty": "Güzel Sanatlar Fakültesi",
+   "group": "SANAT",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.45,
+    "serbest": 0.4
+   }
+  },
+  {
+   "id": "ilahiyat",
+   "name": "İlahiyat",
+   "faculty": "İlahiyat Fakültesi",
+   "group": "ILAHIYAT",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false
+  },
+  {
+   "id": "islami-ilimler",
+   "name": "İslami İlimler",
+   "faculty": "İslami İlimler Fakültesi",
+   "group": "ILAHIYAT",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.42
+   }
+  },
+  {
+   "id": "veteriner-hekimlik",
+   "name": "Veteriner Hekimlik",
+   "faculty": "Veteriner Fakültesi",
+   "group": "ZIRAAT",
+   "years": 5,
+   "minTier": 4,
+   "devletOnly": true,
+   "profile": {
+    "unemploymentStart": 0.25,
+    "unemploymentLongRun": 0.08,
+    "kamu": 0.3,
+    "kurumsal": 0.2,
+    "kobi": 0.2,
+    "serbest": 0.28,
+    "salaryKamu": 60000,
+    "salaryKurumsal": 48000,
+    "salaryKobi": 38000,
+    "salarySerbest": 55000
+   },
+   "roles": [
+    "Serbest veteriner klinikleri",
+    "Tarım ve Orman Bakanlığı",
+    "Hayvancılık işletmeleri",
+    "İlaç ve yem firmaları"
+   ]
+  },
+  {
+   "id": "bahce-bitkileri",
+   "name": "Bahçe Bitkileri",
+   "faculty": "Ziraat Fakültesi",
+   "group": "ZIRAAT",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": true
+  },
+  {
+   "id": "tarla-bitkileri",
+   "name": "Tarla Bitkileri",
+   "faculty": "Ziraat Fakültesi",
+   "group": "ZIRAAT",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": true
+  },
+  {
+   "id": "bitki-koruma",
+   "name": "Bitki Koruma",
+   "faculty": "Ziraat Fakültesi",
+   "group": "ZIRAAT",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": true,
+   "profile": {
+    "serbest": 0.2
+   }
+  },
+  {
+   "id": "zootekni",
+   "name": "Zootekni",
+   "faculty": "Ziraat Fakültesi",
+   "group": "ZIRAAT",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": true
+  },
+  {
+   "id": "tarim-ekonomisi",
+   "name": "Tarım Ekonomisi",
+   "faculty": "Ziraat Fakültesi",
+   "group": "ZIRAAT",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": true
+  },
+  {
+   "id": "su-urunleri-muhendisligi",
+   "name": "Su Ürünleri Mühendisliği",
+   "faculty": "Su Ürünleri Fakültesi",
+   "group": "ZIRAAT",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": true,
+   "profile": {
+    "unemploymentStart": 0.5,
+    "unemploymentLongRun": 0.2
+   }
+  },
+  {
+   "id": "pilotaj",
+   "name": "Pilotaj",
+   "faculty": "Sivil Havacılık Yüksekokulu",
+   "group": "ULASTIRMA",
+   "years": 4,
+   "minTier": 3,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.3,
+    "unemploymentLongRun": 0.08,
+    "kamu": 0.05,
+    "kurumsal": 0.75,
+    "kobi": 0.06,
+    "yurtdisi": 0.12,
+    "salaryKamu": 90000,
+    "salaryKurumsal": 160000,
+    "salaryKobi": 110000,
+    "salarySerbest": 100000,
+    "salaryYurtdisiEur": 6000
+   },
+   "roles": [
+    "Türk havayolu şirketleri",
+    "Kargo havayolları",
+    "Yabancı havayolları",
+    "Uçuş okulları (eğitmen)"
+   ]
+  },
+  {
+   "id": "havacilik-yonetimi",
+   "name": "Havacılık Yönetimi",
+   "faculty": "Sivil Havacılık Yüksekokulu",
+   "group": "ULASTIRMA",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.3,
+    "unemploymentLongRun": 0.1,
+    "salaryKurumsal": 45000
+   }
+  },
+  {
+   "id": "ucak-govde-ve-motor-bakimi",
+   "name": "Uçak Gövde ve Motor Bakımı",
+   "faculty": "Sivil Havacılık Yüksekokulu",
+   "group": "ULASTIRMA",
+   "years": 4,
+   "minTier": 3,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.18,
+    "salaryKurumsal": 60000
+   }
+  },
+  {
+   "id": "deniz-ulastirma-isletme-muhendisligi",
+   "name": "Deniz Ulaştırma İşletme Mühendisliği",
+   "faculty": "Denizcilik Fakültesi",
+   "group": "ULASTIRMA",
+   "years": 4,
+   "minTier": 3,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.2,
+    "kurumsal": 0.45,
+    "kobi": 0.25,
+    "yurtdisi": 0.15
+   }
+  },
+  {
+   "id": "lojistik-yonetimi",
+   "name": "Lojistik Yönetimi",
+   "faculty": "İktisadi ve İdari Bilimler Fakültesi",
+   "group": "IKTISADI",
+   "years": 4,
+   "minTier": 4,
+   "devletOnly": false,
+   "profile": {
+    "unemploymentStart": 0.28,
+    "kurumsal": 0.4
+   }
+  }
+ ]
+}

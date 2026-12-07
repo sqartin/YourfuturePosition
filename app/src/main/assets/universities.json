@@ -1,0 +1,1618 @@
+[
+ {
+  "id": "abdullah-gul-universitesi",
+  "name": "Abdullah Gül Üniversitesi",
+  "city": "Kayseri",
+  "type": "DEVLET",
+  "kind": "TEKNIK",
+  "tier": 2
+ },
+ {
+  "id": "acibadem-mehmet-ali-aydinlar-universitesi",
+  "name": "Acıbadem Mehmet Ali Aydınlar Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "SAGLIK",
+  "tier": 2
+ },
+ {
+  "id": "adana-alparslan-turkes-bilim-ve-teknoloji-universitesi",
+  "name": "Adana Alparslan Türkeş Bilim ve Teknoloji Üniversitesi",
+  "city": "Adana",
+  "type": "DEVLET",
+  "kind": "TEKNIK",
+  "tier": 3
+ },
+ {
+  "id": "adiyaman-universitesi",
+  "name": "Adıyaman Üniversitesi",
+  "city": "Adıyaman",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "afyon-kocatepe-universitesi",
+  "name": "Afyon Kocatepe Üniversitesi",
+  "city": "Afyonkarahisar",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "afyonkarahisar-saglik-bilimleri-universitesi",
+  "name": "Afyonkarahisar Sağlık Bilimleri Üniversitesi",
+  "city": "Afyonkarahisar",
+  "type": "DEVLET",
+  "kind": "SAGLIK",
+  "tier": 3
+ },
+ {
+  "id": "agri-ibrahim-cecen-universitesi",
+  "name": "Ağrı İbrahim Çeçen Üniversitesi",
+  "city": "Ağrı",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "akdeniz-universitesi",
+  "name": "Akdeniz Üniversitesi",
+  "city": "Antalya",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "aksaray-universitesi",
+  "name": "Aksaray Üniversitesi",
+  "city": "Aksaray",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "alanya-alaaddin-keykubat-universitesi",
+  "name": "Alanya Alaaddin Keykubat Üniversitesi",
+  "city": "Antalya",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "alanya-universitesi",
+  "name": "Alanya Üniversitesi",
+  "city": "Antalya",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "altinbas-universitesi",
+  "name": "Altınbaş Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "amasya-universitesi",
+  "name": "Amasya Üniversitesi",
+  "city": "Amasya",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "anadolu-universitesi",
+  "name": "Anadolu Üniversitesi",
+  "city": "Eskişehir",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "ankara-bilim-universitesi",
+  "name": "Ankara Bilim Üniversitesi",
+  "city": "Ankara",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "ankara-haci-bayram-veli-universitesi",
+  "name": "Ankara Hacı Bayram Veli Üniversitesi",
+  "city": "Ankara",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "ankara-medipol-universitesi",
+  "name": "Ankara Medipol Üniversitesi",
+  "city": "Ankara",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "ankara-muzik-ve-guzel-sanatlar-universitesi",
+  "name": "Ankara Müzik ve Güzel Sanatlar Üniversitesi",
+  "city": "Ankara",
+  "type": "DEVLET",
+  "kind": "SANAT",
+  "tier": 3
+ },
+ {
+  "id": "ankara-sosyal-bilimler-universitesi",
+  "name": "Ankara Sosyal Bilimler Üniversitesi",
+  "city": "Ankara",
+  "type": "DEVLET",
+  "kind": "SOSYAL",
+  "tier": 2
+ },
+ {
+  "id": "ankara-universitesi",
+  "name": "Ankara Üniversitesi",
+  "city": "Ankara",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "ankara-yildirim-beyazit-universitesi",
+  "name": "Ankara Yıldırım Beyazıt Üniversitesi",
+  "city": "Ankara",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "antalya-belek-universitesi",
+  "name": "Antalya Belek Üniversitesi",
+  "city": "Antalya",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "antalya-bilim-universitesi",
+  "name": "Antalya Bilim Üniversitesi",
+  "city": "Antalya",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "ardahan-universitesi",
+  "name": "Ardahan Üniversitesi",
+  "city": "Ardahan",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "artvin-coruh-universitesi",
+  "name": "Artvin Çoruh Üniversitesi",
+  "city": "Artvin",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "ataturk-universitesi",
+  "name": "Atatürk Üniversitesi",
+  "city": "Erzurum",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "atilim-universitesi",
+  "name": "Atılım Üniversitesi",
+  "city": "Ankara",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "avrasya-universitesi",
+  "name": "Avrasya Üniversitesi",
+  "city": "Trabzon",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "aydin-adnan-menderes-universitesi",
+  "name": "Aydın Adnan Menderes Üniversitesi",
+  "city": "Aydın",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "bahcesehir-universitesi",
+  "name": "Bahçeşehir Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "balikesir-universitesi",
+  "name": "Balıkesir Üniversitesi",
+  "city": "Balıkesir",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "bandirma-onyedi-eylul-universitesi",
+  "name": "Bandırma Onyedi Eylül Üniversitesi",
+  "city": "Balıkesir",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "bartin-universitesi",
+  "name": "Bartın Üniversitesi",
+  "city": "Bartın",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "baskent-universitesi",
+  "name": "Başkent Üniversitesi",
+  "city": "Ankara",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "batman-universitesi",
+  "name": "Batman Üniversitesi",
+  "city": "Batman",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "bayburt-universitesi",
+  "name": "Bayburt Üniversitesi",
+  "city": "Bayburt",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "beykent-universitesi",
+  "name": "Beykent Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "beykoz-universitesi",
+  "name": "Beykoz Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "bezmialem-vakif-universitesi",
+  "name": "Bezmialem Vakıf Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "SAGLIK",
+  "tier": 2
+ },
+ {
+  "id": "bilecik-seyh-edebali-universitesi",
+  "name": "Bilecik Şeyh Edebali Üniversitesi",
+  "city": "Bilecik",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "bingol-universitesi",
+  "name": "Bingöl Üniversitesi",
+  "city": "Bingöl",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "biruni-universitesi",
+  "name": "Biruni Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "SAGLIK",
+  "tier": 4
+ },
+ {
+  "id": "bitlis-eren-universitesi",
+  "name": "Bitlis Eren Üniversitesi",
+  "city": "Bitlis",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "bogazici-universitesi",
+  "name": "Boğaziçi Üniversitesi",
+  "city": "İstanbul",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 1
+ },
+ {
+  "id": "bolu-abant-izzet-baysal-universitesi",
+  "name": "Bolu Abant İzzet Baysal Üniversitesi",
+  "city": "Bolu",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "burdur-mehmet-akif-ersoy-universitesi",
+  "name": "Burdur Mehmet Akif Ersoy Üniversitesi",
+  "city": "Burdur",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "bursa-teknik-universitesi",
+  "name": "Bursa Teknik Üniversitesi",
+  "city": "Bursa",
+  "type": "DEVLET",
+  "kind": "TEKNIK",
+  "tier": 3
+ },
+ {
+  "id": "bursa-uludag-universitesi",
+  "name": "Bursa Uludağ Üniversitesi",
+  "city": "Bursa",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "cag-universitesi",
+  "name": "Çağ Üniversitesi",
+  "city": "Mersin",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "canakkale-onsekiz-mart-universitesi",
+  "name": "Çanakkale Onsekiz Mart Üniversitesi",
+  "city": "Çanakkale",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "cankaya-universitesi",
+  "name": "Çankaya Üniversitesi",
+  "city": "Ankara",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "cankiri-karatekin-universitesi",
+  "name": "Çankırı Karatekin Üniversitesi",
+  "city": "Çankırı",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "cukurova-universitesi",
+  "name": "Çukurova Üniversitesi",
+  "city": "Adana",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "demiroglu-bilim-universitesi",
+  "name": "Demiroğlu Bilim Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "SAGLIK",
+  "tier": 4
+ },
+ {
+  "id": "dicle-universitesi",
+  "name": "Dicle Üniversitesi",
+  "city": "Diyarbakır",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "dogus-universitesi",
+  "name": "Doğuş Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "dokuz-eylul-universitesi",
+  "name": "Dokuz Eylül Üniversitesi",
+  "city": "İzmir",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "duzce-universitesi",
+  "name": "Düzce Üniversitesi",
+  "city": "Düzce",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "ege-universitesi",
+  "name": "Ege Üniversitesi",
+  "city": "İzmir",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "erciyes-universitesi",
+  "name": "Erciyes Üniversitesi",
+  "city": "Kayseri",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "erzincan-binali-yildirim-universitesi",
+  "name": "Erzincan Binali Yıldırım Üniversitesi",
+  "city": "Erzincan",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "erzurum-teknik-universitesi",
+  "name": "Erzurum Teknik Üniversitesi",
+  "city": "Erzurum",
+  "type": "DEVLET",
+  "kind": "TEKNIK",
+  "tier": 4
+ },
+ {
+  "id": "eskisehir-osmangazi-universitesi",
+  "name": "Eskişehir Osmangazi Üniversitesi",
+  "city": "Eskişehir",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "eskisehir-teknik-universitesi",
+  "name": "Eskişehir Teknik Üniversitesi",
+  "city": "Eskişehir",
+  "type": "DEVLET",
+  "kind": "TEKNIK",
+  "tier": 2
+ },
+ {
+  "id": "fatih-sultan-mehmet-vakif-universitesi",
+  "name": "Fatih Sultan Mehmet Vakıf Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "fenerbahce-universitesi",
+  "name": "Fenerbahçe Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "firat-universitesi",
+  "name": "Fırat Üniversitesi",
+  "city": "Elazığ",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "galatasaray-universitesi",
+  "name": "Galatasaray Üniversitesi",
+  "city": "İstanbul",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 1
+ },
+ {
+  "id": "gazi-universitesi",
+  "name": "Gazi Üniversitesi",
+  "city": "Ankara",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "gaziantep-islam-bilim-ve-teknoloji-universitesi",
+  "name": "Gaziantep İslam Bilim ve Teknoloji Üniversitesi",
+  "city": "Gaziantep",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "gaziantep-universitesi",
+  "name": "Gaziantep Üniversitesi",
+  "city": "Gaziantep",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "gebze-teknik-universitesi",
+  "name": "Gebze Teknik Üniversitesi",
+  "city": "Kocaeli",
+  "type": "DEVLET",
+  "kind": "TEKNIK",
+  "tier": 2
+ },
+ {
+  "id": "giresun-universitesi",
+  "name": "Giresun Üniversitesi",
+  "city": "Giresun",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "gumushane-universitesi",
+  "name": "Gümüşhane Üniversitesi",
+  "city": "Gümüşhane",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "hacettepe-universitesi",
+  "name": "Hacettepe Üniversitesi",
+  "city": "Ankara",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 1
+ },
+ {
+  "id": "hakkari-universitesi",
+  "name": "Hakkari Üniversitesi",
+  "city": "Hakkari",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "halic-universitesi",
+  "name": "Haliç Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "harran-universitesi",
+  "name": "Harran Üniversitesi",
+  "city": "Şanlıurfa",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "hasan-kalyoncu-universitesi",
+  "name": "Hasan Kalyoncu Üniversitesi",
+  "city": "Gaziantep",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "hatay-mustafa-kemal-universitesi",
+  "name": "Hatay Mustafa Kemal Üniversitesi",
+  "city": "Hatay",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "hitit-universitesi",
+  "name": "Hitit Üniversitesi",
+  "city": "Çorum",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "ibn-haldun-universitesi",
+  "name": "İbn Haldun Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "SOSYAL",
+  "tier": 3
+ },
+ {
+  "id": "igdir-universitesi",
+  "name": "Iğdır Üniversitesi",
+  "city": "Iğdır",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "ihsan-dogramaci-bilkent-universitesi",
+  "name": "İhsan Doğramacı Bilkent Üniversitesi",
+  "city": "Ankara",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 1
+ },
+ {
+  "id": "inonu-universitesi",
+  "name": "İnönü Üniversitesi",
+  "city": "Malatya",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "isik-universitesi",
+  "name": "Işık Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "iskenderun-teknik-universitesi",
+  "name": "İskenderun Teknik Üniversitesi",
+  "city": "Hatay",
+  "type": "DEVLET",
+  "kind": "TEKNIK",
+  "tier": 4
+ },
+ {
+  "id": "isparta-uygulamali-bilimler-universitesi",
+  "name": "Isparta Uygulamalı Bilimler Üniversitesi",
+  "city": "Isparta",
+  "type": "DEVLET",
+  "kind": "TEKNIK",
+  "tier": 4
+ },
+ {
+  "id": "istanbul-29-mayis-universitesi",
+  "name": "İstanbul 29 Mayıs Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "SOSYAL",
+  "tier": 3
+ },
+ {
+  "id": "istanbul-arel-universitesi",
+  "name": "İstanbul Arel Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "istanbul-atlas-universitesi",
+  "name": "İstanbul Atlas Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "SAGLIK",
+  "tier": 4
+ },
+ {
+  "id": "istanbul-aydin-universitesi",
+  "name": "İstanbul Aydın Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "istanbul-bilgi-universitesi",
+  "name": "İstanbul Bilgi Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "istanbul-esenyurt-universitesi",
+  "name": "İstanbul Esenyurt Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "istanbul-galata-universitesi",
+  "name": "İstanbul Galata Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "istanbul-gedik-universitesi",
+  "name": "İstanbul Gedik Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "istanbul-gelisim-universitesi",
+  "name": "İstanbul Gelişim Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "istanbul-kent-universitesi",
+  "name": "İstanbul Kent Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "istanbul-kultur-universitesi",
+  "name": "İstanbul Kültür Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "istanbul-medeniyet-universitesi",
+  "name": "İstanbul Medeniyet Üniversitesi",
+  "city": "İstanbul",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "istanbul-medipol-universitesi",
+  "name": "İstanbul Medipol Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "istanbul-nisantasi-universitesi",
+  "name": "İstanbul Nişantaşı Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "istanbul-okan-universitesi",
+  "name": "İstanbul Okan Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "istanbul-rumeli-universitesi",
+  "name": "İstanbul Rumeli Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "istanbul-sabahattin-zaim-universitesi",
+  "name": "İstanbul Sabahattin Zaim Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "istanbul-saglik-ve-teknoloji-universitesi",
+  "name": "İstanbul Sağlık ve Teknoloji Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "istanbul-teknik-universitesi",
+  "name": "İstanbul Teknik Üniversitesi",
+  "city": "İstanbul",
+  "type": "DEVLET",
+  "kind": "TEKNIK",
+  "tier": 1
+ },
+ {
+  "id": "istanbul-ticaret-universitesi",
+  "name": "İstanbul Ticaret Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "istanbul-topkapi-universitesi",
+  "name": "İstanbul Topkapı Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "istanbul-universitesi",
+  "name": "İstanbul Üniversitesi",
+  "city": "İstanbul",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "istanbul-universitesi-cerrahpasa",
+  "name": "İstanbul Üniversitesi-Cerrahpaşa",
+  "city": "İstanbul",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "istinye-universitesi",
+  "name": "İstinye Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "izmir-bakircay-universitesi",
+  "name": "İzmir Bakırçay Üniversitesi",
+  "city": "İzmir",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "izmir-demokrasi-universitesi",
+  "name": "İzmir Demokrasi Üniversitesi",
+  "city": "İzmir",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "izmir-ekonomi-universitesi",
+  "name": "İzmir Ekonomi Üniversitesi",
+  "city": "İzmir",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "izmir-katip-celebi-universitesi",
+  "name": "İzmir Kâtip Çelebi Üniversitesi",
+  "city": "İzmir",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "izmir-tinaztepe-universitesi",
+  "name": "İzmir Tınaztepe Üniversitesi",
+  "city": "İzmir",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "izmir-yuksek-teknoloji-enstitusu",
+  "name": "İzmir Yüksek Teknoloji Enstitüsü",
+  "city": "İzmir",
+  "type": "DEVLET",
+  "kind": "TEKNIK",
+  "tier": 2
+ },
+ {
+  "id": "kadir-has-universitesi",
+  "name": "Kadir Has Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "kafkas-universitesi",
+  "name": "Kafkas Üniversitesi",
+  "city": "Kars",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "kahramanmaras-istiklal-universitesi",
+  "name": "Kahramanmaraş İstiklal Üniversitesi",
+  "city": "Kahramanmaraş",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "kahramanmaras-sutcu-imam-universitesi",
+  "name": "Kahramanmaraş Sütçü İmam Üniversitesi",
+  "city": "Kahramanmaraş",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "kapadokya-universitesi",
+  "name": "Kapadokya Üniversitesi",
+  "city": "Nevşehir",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "karabuk-universitesi",
+  "name": "Karabük Üniversitesi",
+  "city": "Karabük",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "karadeniz-teknik-universitesi",
+  "name": "Karadeniz Teknik Üniversitesi",
+  "city": "Trabzon",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "karamanoglu-mehmetbey-universitesi",
+  "name": "Karamanoğlu Mehmetbey Üniversitesi",
+  "city": "Karaman",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "kastamonu-universitesi",
+  "name": "Kastamonu Üniversitesi",
+  "city": "Kastamonu",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "kayseri-universitesi",
+  "name": "Kayseri Üniversitesi",
+  "city": "Kayseri",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "kilis-7-aralik-universitesi",
+  "name": "Kilis 7 Aralık Üniversitesi",
+  "city": "Kilis",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "kirikkale-universitesi",
+  "name": "Kırıkkale Üniversitesi",
+  "city": "Kırıkkale",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "kirklareli-universitesi",
+  "name": "Kırklareli Üniversitesi",
+  "city": "Kırklareli",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "kirsehir-ahi-evran-universitesi",
+  "name": "Kırşehir Ahi Evran Üniversitesi",
+  "city": "Kırşehir",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "koc-universitesi",
+  "name": "Koç Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 1
+ },
+ {
+  "id": "kocaeli-saglik-ve-teknoloji-universitesi",
+  "name": "Kocaeli Sağlık ve Teknoloji Üniversitesi",
+  "city": "Kocaeli",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "kocaeli-universitesi",
+  "name": "Kocaeli Üniversitesi",
+  "city": "Kocaeli",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "konya-gida-ve-tarim-universitesi",
+  "name": "Konya Gıda ve Tarım Üniversitesi",
+  "city": "Konya",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "konya-teknik-universitesi",
+  "name": "Konya Teknik Üniversitesi",
+  "city": "Konya",
+  "type": "DEVLET",
+  "kind": "TEKNIK",
+  "tier": 3
+ },
+ {
+  "id": "kto-karatay-universitesi",
+  "name": "KTO Karatay Üniversitesi",
+  "city": "Konya",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "kutahya-dumlupinar-universitesi",
+  "name": "Kütahya Dumlupınar Üniversitesi",
+  "city": "Kütahya",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "kutahya-saglik-bilimleri-universitesi",
+  "name": "Kütahya Sağlık Bilimleri Üniversitesi",
+  "city": "Kütahya",
+  "type": "DEVLET",
+  "kind": "SAGLIK",
+  "tier": 4
+ },
+ {
+  "id": "lokman-hekim-universitesi",
+  "name": "Lokman Hekim Üniversitesi",
+  "city": "Ankara",
+  "type": "VAKIF",
+  "kind": "SAGLIK",
+  "tier": 3
+ },
+ {
+  "id": "malatya-turgut-ozal-universitesi",
+  "name": "Malatya Turgut Özal Üniversitesi",
+  "city": "Malatya",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "maltepe-universitesi",
+  "name": "Maltepe Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "manisa-celal-bayar-universitesi",
+  "name": "Manisa Celal Bayar Üniversitesi",
+  "city": "Manisa",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "mardin-artuklu-universitesi",
+  "name": "Mardin Artuklu Üniversitesi",
+  "city": "Mardin",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "marmara-universitesi",
+  "name": "Marmara Üniversitesi",
+  "city": "İstanbul",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "mef-universitesi",
+  "name": "MEF Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "mersin-universitesi",
+  "name": "Mersin Üniversitesi",
+  "city": "Mersin",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "milli-savunma-universitesi",
+  "name": "Milli Savunma Üniversitesi",
+  "city": "Ankara",
+  "type": "DEVLET",
+  "kind": "TEKNIK",
+  "tier": 2
+ },
+ {
+  "id": "mimar-sinan-guzel-sanatlar-universitesi",
+  "name": "Mimar Sinan Güzel Sanatlar Üniversitesi",
+  "city": "İstanbul",
+  "type": "DEVLET",
+  "kind": "SANAT",
+  "tier": 2
+ },
+ {
+  "id": "mudanya-universitesi",
+  "name": "Mudanya Üniversitesi",
+  "city": "Bursa",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "mugla-sitki-kocman-universitesi",
+  "name": "Muğla Sıtkı Koçman Üniversitesi",
+  "city": "Muğla",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "munzur-universitesi",
+  "name": "Munzur Üniversitesi",
+  "city": "Tunceli",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "mus-alparslan-universitesi",
+  "name": "Muş Alparslan Üniversitesi",
+  "city": "Muş",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "necmettin-erbakan-universitesi",
+  "name": "Necmettin Erbakan Üniversitesi",
+  "city": "Konya",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "nevsehir-haci-bektas-veli-universitesi",
+  "name": "Nevşehir Hacı Bektaş Veli Üniversitesi",
+  "city": "Nevşehir",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "nigde-omer-halisdemir-universitesi",
+  "name": "Niğde Ömer Halisdemir Üniversitesi",
+  "city": "Niğde",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "nuh-naci-yazgan-universitesi",
+  "name": "Nuh Naci Yazgan Üniversitesi",
+  "city": "Kayseri",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "ondokuz-mayis-universitesi",
+  "name": "Ondokuz Mayıs Üniversitesi",
+  "city": "Samsun",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "ordu-universitesi",
+  "name": "Ordu Üniversitesi",
+  "city": "Ordu",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "orta-dogu-teknik-universitesi",
+  "name": "Orta Doğu Teknik Üniversitesi",
+  "city": "Ankara",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 1
+ },
+ {
+  "id": "osmaniye-korkut-ata-universitesi",
+  "name": "Osmaniye Korkut Ata Üniversitesi",
+  "city": "Osmaniye",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "ostim-teknik-universitesi",
+  "name": "Ostim Teknik Üniversitesi",
+  "city": "Ankara",
+  "type": "VAKIF",
+  "kind": "TEKNIK",
+  "tier": 4
+ },
+ {
+  "id": "ozyegin-universitesi",
+  "name": "Özyeğin Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "pamukkale-universitesi",
+  "name": "Pamukkale Üniversitesi",
+  "city": "Denizli",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "piri-reis-universitesi",
+  "name": "Piri Reis Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "TEKNIK",
+  "tier": 3
+ },
+ {
+  "id": "recep-tayyip-erdogan-universitesi",
+  "name": "Recep Tayyip Erdoğan Üniversitesi",
+  "city": "Rize",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "sabanci-universitesi",
+  "name": "Sabancı Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 1
+ },
+ {
+  "id": "saglik-bilimleri-universitesi",
+  "name": "Sağlık Bilimleri Üniversitesi",
+  "city": "İstanbul",
+  "type": "DEVLET",
+  "kind": "SAGLIK",
+  "tier": 2
+ },
+ {
+  "id": "sakarya-universitesi",
+  "name": "Sakarya Üniversitesi",
+  "city": "Sakarya",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "sakarya-uygulamali-bilimler-universitesi",
+  "name": "Sakarya Uygulamalı Bilimler Üniversitesi",
+  "city": "Sakarya",
+  "type": "DEVLET",
+  "kind": "TEKNIK",
+  "tier": 4
+ },
+ {
+  "id": "samsun-universitesi",
+  "name": "Samsun Üniversitesi",
+  "city": "Samsun",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "sanko-universitesi",
+  "name": "Sanko Üniversitesi",
+  "city": "Gaziantep",
+  "type": "VAKIF",
+  "kind": "SAGLIK",
+  "tier": 4
+ },
+ {
+  "id": "selcuk-universitesi",
+  "name": "Selçuk Üniversitesi",
+  "city": "Konya",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "siirt-universitesi",
+  "name": "Siirt Üniversitesi",
+  "city": "Siirt",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "sinop-universitesi",
+  "name": "Sinop Üniversitesi",
+  "city": "Sinop",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "sirnak-universitesi",
+  "name": "Şırnak Üniversitesi",
+  "city": "Şırnak",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "sivas-bilim-ve-teknoloji-universitesi",
+  "name": "Sivas Bilim ve Teknoloji Üniversitesi",
+  "city": "Sivas",
+  "type": "DEVLET",
+  "kind": "TEKNIK",
+  "tier": 4
+ },
+ {
+  "id": "sivas-cumhuriyet-universitesi",
+  "name": "Sivas Cumhuriyet Üniversitesi",
+  "city": "Sivas",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "suleyman-demirel-universitesi",
+  "name": "Süleyman Demirel Üniversitesi",
+  "city": "Isparta",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "tarsus-universitesi",
+  "name": "Tarsus Üniversitesi",
+  "city": "Mersin",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "ted-universitesi",
+  "name": "TED Üniversitesi",
+  "city": "Ankara",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "tekirdag-namik-kemal-universitesi",
+  "name": "Tekirdağ Namık Kemal Üniversitesi",
+  "city": "Tekirdağ",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "tobb-ekonomi-ve-teknoloji-universitesi",
+  "name": "TOBB Ekonomi ve Teknoloji Üniversitesi",
+  "city": "Ankara",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "tokat-gaziosmanpasa-universitesi",
+  "name": "Tokat Gaziosmanpaşa Üniversitesi",
+  "city": "Tokat",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "toros-universitesi",
+  "name": "Toros Üniversitesi",
+  "city": "Mersin",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "trabzon-universitesi",
+  "name": "Trabzon Üniversitesi",
+  "city": "Trabzon",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "trakya-universitesi",
+  "name": "Trakya Üniversitesi",
+  "city": "Edirne",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "turk-hava-kurumu-universitesi",
+  "name": "Türk Hava Kurumu Üniversitesi",
+  "city": "Ankara",
+  "type": "VAKIF",
+  "kind": "TEKNIK",
+  "tier": 3
+ },
+ {
+  "id": "turk-alman-universitesi",
+  "name": "Türk-Alman Üniversitesi",
+  "city": "İstanbul",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "ufuk-universitesi",
+  "name": "Ufuk Üniversitesi",
+  "city": "Ankara",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "usak-universitesi",
+  "name": "Uşak Üniversitesi",
+  "city": "Uşak",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "uskudar-universitesi",
+  "name": "Üsküdar Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "van-yuzuncu-yil-universitesi",
+  "name": "Van Yüzüncü Yıl Üniversitesi",
+  "city": "Van",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "yalova-universitesi",
+  "name": "Yalova Üniversitesi",
+  "city": "Yalova",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "yasar-universitesi",
+  "name": "Yaşar Üniversitesi",
+  "city": "İzmir",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 3
+ },
+ {
+  "id": "yeditepe-universitesi",
+  "name": "Yeditepe Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 2
+ },
+ {
+  "id": "yeni-yuzyil-universitesi",
+  "name": "Yeni Yüzyıl Üniversitesi",
+  "city": "İstanbul",
+  "type": "VAKIF",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "yildiz-teknik-universitesi",
+  "name": "Yıldız Teknik Üniversitesi",
+  "city": "İstanbul",
+  "type": "DEVLET",
+  "kind": "TEKNIK",
+  "tier": 2
+ },
+ {
+  "id": "yozgat-bozok-universitesi",
+  "name": "Yozgat Bozok Üniversitesi",
+  "city": "Yozgat",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 4
+ },
+ {
+  "id": "yuksek-ihtisas-universitesi",
+  "name": "Yüksek İhtisas Üniversitesi",
+  "city": "Ankara",
+  "type": "VAKIF",
+  "kind": "SAGLIK",
+  "tier": 3
+ },
+ {
+  "id": "zonguldak-bulent-ecevit-universitesi",
+  "name": "Zonguldak Bülent Ecevit Üniversitesi",
+  "city": "Zonguldak",
+  "type": "DEVLET",
+  "kind": "GENEL",
+  "tier": 3
+ }
+]
