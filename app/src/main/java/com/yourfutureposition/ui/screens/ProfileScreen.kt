@@ -1,123 +1,225 @@
 package com.yourfutureposition.ui.screens
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.yourfutureposition.ui.AppViewModel
+import com.yourfutureposition.ui.AppState
 import com.yourfutureposition.ui.StageType
+import com.yourfutureposition.ui.components.AnswerOption
+import com.yourfutureposition.ui.components.BubbleGrid
+import com.yourfutureposition.ui.components.FormStep
+import com.yourfutureposition.ui.theme.LocalFormColors
+import com.yourfutureposition.ui.theme.LocalReduceMotion
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ProfileScreen(vm: AppViewModel) {
-    Scaffold { pad ->
+fun ProfileScreen(state: AppState) {
+    val form = LocalFormColors.current
+    Column(Modifier.fillMaxSize()) {
         Column(
-            Modifier.fillMaxSize().padding(pad).imePadding().verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+            Modifier.weight(1f).verticalScroll(rememberScrollState()),
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Gelecek Pozisyonum", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-                Text(
-                    "Yaşını ve durumunu gir, üniversiteni ve bölümünü seç; o bölümün mezunlarının " +
-                        "bugün nerede çalıştığına ve ne kazandığına göre senin geleceğini tahmin edelim.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-
-            val ageInvalid = vm.ageText.isNotEmpty() && vm.age == null
-            OutlinedTextField(
-                value = vm.ageText,
-                onValueChange = { v -> vm.ageText = v.filter(Char::isDigit).take(2) },
-                label = { Text("Yaşın") },
-                singleLine = true,
-                isError = ageInvalid,
-                supportingText = {
-                    if (ageInvalid) Text("${AppViewModel.MIN_AGE}–${AppViewModel.MAX_AGE} arası bir yaş gir")
-                },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = {}),
-                modifier = Modifier.fillMaxWidth(),
+            ScreenHeader(
+                title = "Geleceğini işaretle",
+                subtitle = "Formu doldur, bölümünü seç. O bölümün mezunlarına bakıp birkaç yıl sonrana dair bir tahmin çıkaralım.",
             )
-
-            Section("Şu an neredesin?") {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Chip("Sınava hazırlanıyorum", vm.stageType == StageType.PREPARING) { vm.stageType = StageType.PREPARING }
-                    Chip("Üniversitedeyim", vm.stageType == StageType.STUDENT) { vm.stageType = StageType.STUDENT }
-                    Chip("Mezunum", vm.stageType == StageType.GRADUATE) { vm.stageType = StageType.GRADUATE }
-                }
-            }
-
-            when (vm.stageType) {
-                StageType.STUDENT -> Section("Kaçıncı sınıftasın?") {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        (0..6).forEach { g ->
-                            Chip(if (g == 0) "Hazırlık" else "$g. sınıf", vm.grade == g) { vm.grade = g }
-                        }
-                    }
-                }
-                StageType.GRADUATE -> Section("Kaç yıl önce mezun oldun? — ${if (vm.gradYearsAgo == 0) "bu yıl" else "${vm.gradYearsAgo} yıl"}") {
-                    Slider(
-                        value = vm.gradYearsAgo.toFloat(),
-                        onValueChange = { vm.gradYearsAgo = it.toInt() },
-                        valueRange = 0f..10f, steps = 9,
+            Spacer(Modifier.height(20.dp))
+            Sheet(Modifier.padding(horizontal = 16.dp)) {
+                FormStep(1, "Yaşın", "Önce onlar, sonra birler basamağını işaretle.") {
+                    AgeBoxes(state)
+                    Spacer(Modifier.height(14.dp))
+                    DigitLabel("Onlar")
+                    BubbleGrid(
+                        options = (1..6).toList(), selected = state.ageTens,
+                        onSelect = { state.ageTens = it }, columns = 6,
+                        description = { "Onlar basamağı $it" },
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    DigitLabel("Birler")
+                    BubbleGrid(
+                        options = (0..9).toList(), selected = state.ageOnes,
+                        onSelect = { state.ageOnes = it }, columns = 5,
+                        description = { "Birler basamağı $it" },
                     )
                 }
-                StageType.PREPARING -> {}
-            }
 
-            Section("Kaç yıl sonrasını görmek istersin? — ${vm.horizon} yıl") {
-                Slider(
-                    value = vm.horizon.toFloat(),
-                    onValueChange = { vm.horizon = it.toInt() },
-                    valueRange = 1f..AppViewModel.MAX_HORIZON.toFloat(),
-                    steps = AppViewModel.MAX_HORIZON - 2,
-                )
-            }
+                StepDivider()
 
-            Spacer(Modifier.height(4.dp))
-            Button(
-                onClick = vm::goToUniversity,
-                enabled = vm.age != null,
-                modifier = Modifier.fillMaxWidth().height(52.dp),
-            ) { Text("Üniversiteni seç") }
+                FormStep(2, "Şu an neredesin?") {
+                    AnswerOption("A", "Sınava hazırlanıyorum", state.stageType == StageType.PREPARING) {
+                        state.stageType = StageType.PREPARING
+                    }
+                    AnswerOption("B", "Üniversitedeyim", state.stageType == StageType.STUDENT) {
+                        state.stageType = StageType.STUDENT
+                    }
+                    AnswerOption("C", "Mezunum", state.stageType == StageType.GRADUATE) {
+                        state.stageType = StageType.GRADUATE
+                    }
+                    StageDetail(state)
+                }
+
+                StepDivider()
+
+                FormStep(3, "Kaç yıl sonrasını görelim?", "Sonuç ekranında da değiştirebilirsin.") {
+                    BubbleGrid(
+                        options = (1..AppState.MAX_HORIZON).toList(), selected = state.horizon,
+                        onSelect = { state.horizon = it }, columns = 5,
+                        description = { "$it yıl sonra" },
+                    )
+                }
+            }
+            Spacer(Modifier.height(24.dp))
+        }
+        Box(Modifier.fillMaxWidth().background(form.paper).navigationBarsPadding().padding(16.dp)) {
+            InkButton(
+                text = if (state.age == null) "Önce yaşını işaretle" else "Üniversiteni seç",
+                enabled = state.age != null,
+                onClick = state::goToUniversity,
+            )
+        }
+    }
+}
+
+/** Optik formun üstündeki el yazısı kutuları: işaretlenen rakamlar burada belirir. */
+@Composable
+private fun AgeBoxes(state: AppState) {
+    val form = LocalFormColors.current
+    val tens = state.ageTens
+    val ones = state.ageOnes
+    val outOfRange = tens != null && ones != null && state.age == null
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.semantics {
+            contentDescription = state.age?.let { "Yaş $it" } ?: "Yaş henüz seçilmedi"
+        },
+    ) {
+        DigitBox(tens)
+        Spacer(Modifier.width(8.dp))
+        DigitBox(ones)
+        Spacer(Modifier.width(16.dp))
+        Text(
+            when {
+                outOfRange -> "${AppState.MIN_AGE} ile ${AppState.MAX_AGE} arasında bir yaş seç"
+                state.age != null -> "yaşındayım"
+                else -> ""
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (outOfRange) form.ink else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun DigitBox(digit: Int?) {
+    val form = LocalFormColors.current
+    val reduce = LocalReduceMotion.current
+    Box(
+        Modifier.size(width = 52.dp, height = 64.dp).clip(RoundedCornerShape(10.dp))
+            .border(1.5.dp, form.ink, RoundedCornerShape(10.dp)),
+        contentAlignment = Alignment.Center,
+    ) {
+        // Rakam değişince eskisi yukarı kayar, yenisi alttan gelir.
+        AnimatedContent(
+            targetState = digit,
+            transitionSpec = {
+                if (reduce) fadeIn(tween(0)) togetherWith fadeOut(tween(0))
+                else (slideInVertically(tween(220)) { it / 2 } + fadeIn(tween(220)))
+                    .togetherWith(slideOutVertically(tween(180)) { -it / 2 } + fadeOut(tween(140)))
+            },
+            label = "digit",
+        ) { d ->
+            Text(
+                d?.toString() ?: "",
+                style = MaterialTheme.typography.displaySmall,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
         }
     }
 }
 
 @Composable
-private fun Section(title: String, content: @Composable () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(title, style = MaterialTheme.typography.titleSmall)
-        content()
+private fun DigitLabel(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = 4.dp),
+    )
+}
+
+@Composable
+private fun StageDetail(state: AppState) {
+    val reduce = LocalReduceMotion.current
+    val enter = if (reduce) fadeIn(tween(0)) else expandVertically(tween(260)) + fadeIn(tween(200, 80))
+    val exit = if (reduce) fadeOut(tween(0)) else shrinkVertically(tween(220)) + fadeOut(tween(120))
+    AnimatedVisibility(state.stageType == StageType.STUDENT, enter = enter, exit = exit) {
+        Column(Modifier.padding(top = 16.dp)) {
+            Text("Kaçıncı sınıftasın?", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+            Text(
+                "H: hazırlık sınıfı",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(6.dp))
+            BubbleGrid(
+                options = (0..6).toList(), selected = state.grade,
+                onSelect = { state.grade = it }, columns = 7,
+                label = { if (it == 0) "H" else "$it" },
+                description = { if (it == 0) "Hazırlık sınıfı" else "$it. sınıf" },
+            )
+        }
+    }
+    AnimatedVisibility(state.stageType == StageType.GRADUATE, enter = enter, exit = exit) {
+        Column(Modifier.padding(top = 16.dp)) {
+            Text("Kaç yıl önce mezun oldun?", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+            Text(
+                "0: bu yıl mezun oldum",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(6.dp))
+            BubbleGrid(
+                options = (0..10).toList(), selected = state.gradYearsAgo,
+                onSelect = { state.gradYearsAgo = it }, columns = 6,
+                description = { if (it == 0) "Bu yıl" else "$it yıl önce" },
+            )
+        }
     }
 }
 
 @Composable
-private fun Chip(label: String, selected: Boolean, onClick: () -> Unit) {
-    FilterChip(selected = selected, onClick = onClick, label = { Text(label) })
+private fun StepDivider() {
+    val form = LocalFormColors.current
+    Box(Modifier.padding(vertical = 24.dp).fillMaxWidth().height(1.dp).background(form.inkTint))
 }

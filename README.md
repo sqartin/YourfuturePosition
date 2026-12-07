@@ -55,6 +55,23 @@ python3 tools/build_dataset.py build/yokatlas_lisans.json app/src/main/assets
 - `programs.json` — üniversite × bölüm; her biri için tercih kodu varyantları (dil, burs, kampüs,
   kontenjan, taban puan, başarı sırası, ücret)
 
+## Arayüz
+
+Tasarım YKS optik formundan esinlenir: pembe-kırmızı form mürekkebi, beyaz kâğıt, kurşun kalemle
+dolan yuvarlaklar. Yaş rakam rakam işaretlenir, durum A/B/C şıklarıyla seçilir. Sonuç ekranında
+büyük yüzde sayarak gelir, dağılım çubuğu soldan dolar, yıl sütunları sırayla yükselir; bir yıl
+seçilince çubuklar ve maaş aralıkları yeni değerlerine akar. Telefonda "animasyonları kaldır"
+açıksa hareketler atlanır.
+
+Yazı tipleri: Bricolage Grotesque (başlık ve sayılar) ve Figtree (metin), ikisi de SIL Open Font
+License ile (`licenses/`).
+
+Ekran görüntüleri `app/src/test/snapshots/images/` klasöründedir (Paparazzi ile üretilir):
+
+```bash
+gradle :app:recordPaparazziDebug --tests '*Snapshot*'
+```
+
 ## Proje yapısı
 
 ```
@@ -63,9 +80,10 @@ app/src/main/java/com/yourfutureposition/
   data/Catalog.kt           JSON yükleme, üniversite→program listesi, Türkçe/kısaltma arama
   domain/ProjectionEngine.kt Tahmin motoru (olasılıklar + maaş)
   ui/                       Jetpack Compose ekranları (profil, üniversite, bölüm, sonuç)
+  ui/components/Optik.kt    Optik form yuvarlakları, şıklar, sayaç animasyonu
 app/src/main/assets/        universities.json, departments.json, programs.json (üretilmiş)
 tools/                      YÖK Atlas veri çekme + veri seti üretme betikleri, alan profilleri
-app/src/test/               Birim testleri (katalog + tahmin motoru)
+app/src/test/               Birim testleri (katalog + tahmin motoru) ve ekran görüntüsü testleri
 ```
 
 ## Derleme

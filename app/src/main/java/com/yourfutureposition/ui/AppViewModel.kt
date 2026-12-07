@@ -20,12 +20,9 @@ import kotlinx.coroutines.withContext
 enum class Screen { PROFILE, UNIVERSITY, DEPARTMENT, RESULT }
 enum class StageType { PREPARING, STUDENT, GRADUATE }
 
+/** Android ViewModel: yalnızca kataloğu arka planda yükler; ekran durumu [AppState]'tedir. */
 class AppViewModel(app: Application) : AndroidViewModel(app) {
-
-    /** Katalog (~3 MB JSON) arka planda yüklenir; yüklenene kadar null. */
-    var catalog by mutableStateOf<Catalog?>(null)
-        private set
-    private var engine: ProjectionEngine? = null
+    val state = AppState()
 
     init {
         viewModelScope.launch {
@@ -34,11 +31,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 fun read(name: String) = assets.open(name).bufferedReader().use { it.readText() }
                 Catalog.parse(read("universities.json"), read("departments.json"), read("programs.json"))
             }
-            useCatalog(loaded)
+            state.useCatalog(loaded)
         }
     }
+}
 
-    /** Testler ve önizlemeler için. */
+/** Uygulamanın tüm ekran durumu (Android'e bağımlı değil; testlerde doğrudan kullanılabilir). */
+class AppState {
+
+    /** Katalog (~3 MB JSON) arka planda yüklenir; yüklenene kadar null. */
+    var catalog by mutableStateOf<Catalog?>(null)
+        private set
+    private var engine: ProjectionEngine? = null
+
     fun useCatalog(c: Catalog) {
         catalog = c
         engine = ProjectionEngine(c)
@@ -47,7 +52,19 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var screen by mutableStateOf(Screen.PROFILE)
         private set
 
-    var ageText by mutableStateOf("")
+    /** Son gezinmenin yönü (ekran geçiş animasyonu için). */
+    var navigatingBack by mutableStateOf(false)
+        private set
+
+    private fun go(to: Screen) {
+        navigatingBack = to.ordinal < screen.ordinal
+        screen = to
+    }
+
+    /** Optik formdaki gibi basamak basamak yaş: onlar ve birler. */
+    var ageTens by mutableStateOf<Int?>(null)
+    var ageOnes by mutableStateOf<Int?>(null)
+
     var stageType by mutableStateOf(StageType.PREPARING)
     var grade by mutableIntStateOf(1)
     var gradYearsAgo by mutableIntStateOf(0)
@@ -58,7 +75,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var program by mutableStateOf<Program?>(null)
         private set
 
-    val age: Int? get() = ageText.toIntOrNull()?.takeIf { it in MIN_AGE..MAX_AGE }
+    val age: Int?
+        get() {
+            val t = ageTens ?: return null
+            val o = ageOnes ?: return null
+            return (t * 10 + o).takeIf { it in MIN_AGE..MAX_AGE }
+        }
+
+    fun setAge(value: Int) {
+        ageTens = value / 10
+        ageOnes = value % 10
+    }
 
     val stage: Stage
         get() = when (stageType) {
@@ -67,32 +94,41 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             StageType.GRADUATE -> Stage.Graduate(gradYearsAgo)
         }
 
-    fun goToUniversity() { if (age != null) screen = Screen.UNIVERSITY }
+    fun goToUniversity() { if (age != null) go(Screen.UNIVERSITY) }
 
     fun selectUniversity(u: University) {
         if (university?.id != u.id) program = null
         university = u
-        screen = Screen.DEPARTMENT
+        go(Screen.DEPARTMENT)
     }
 
     fun selectProgram(p: Program) {
         program = p
         // Bölüm süresi seçilen sınıftan kısaysa sınıfı düzelt (ör. 6. sınıf -> 4 yıllık bölüm).
         if (grade > p.info.years) grade = p.info.years
-        screen = Screen.RESULT
+        go(Screen.RESULT)
     }
 
-    fun editProfile() { screen = Screen.PROFILE }
+    fun editProfile() { go(Screen.PROFILE) }
 
     /** Geri tuşu; ilk ekranda false döner (uygulama kapanır). */
     fun back(): Boolean {
-        screen = when (screen) {
-            Screen.PROFILE -> return false
-            Screen.UNIVERSITY -> Screen.PROFILE
-            Screen.DEPARTMENT -> Screen.UNIVERSITY
-            Screen.RESULT -> Screen.DEPARTMENT
-        }
+        go(
+            when (screen) {
+                Screen.PROFILE -> return false
+                Screen.UNIVERSITY -> Screen.PROFILE
+                Screen.DEPARTMENT -> Screen.UNIVERSITY
+                Screen.RESULT -> Screen.DEPARTMENT
+            },
+        )
         return true
+    }
+
+    /** Ekran görüntüsü testleri ve önizlemeler için doğrudan bir ekrana geç. */
+    fun showForPreview(university: University?, program: Program?, screen: Screen) {
+        this.university = university
+        this.program = program
+        this.screen = screen
     }
 
     fun projection(): Projection? {
