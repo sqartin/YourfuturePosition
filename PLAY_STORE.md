@@ -70,6 +70,7 @@ Test sürümü (debug) her zaman Google'ın **deneme reklamlarını** gösterir.
 ## 4. Uygulama oluştur
 
 - Uygulama adı: **Gelecek Pozisyonum**
+- Paket adı: **com.rapstargaming.gelecekpozisyonum** (`app/build.gradle.kts` içindeki `applicationId`; yayından sonra değiştirilemez)
 - Varsayılan dil: Türkçe
 - Uygulama mı, oyun mu: Uygulama
 - Ücretsiz mi, ücretli mi: Ücretsiz

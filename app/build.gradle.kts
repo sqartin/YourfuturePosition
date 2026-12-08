@@ -26,7 +26,8 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.yourfutureposition"
+        // Play Console'daki paket adı. Kodun paketi (namespace) ayrıdır ve değişmez.
+        applicationId = "com.rapstargaming.gelecekpozisyonum"
         minSdk = 26
         targetSdk = 36
         // Test sürümünün numarası gerçek sürümden bir eksiktir: önce test sürümü, sonra gerçek
