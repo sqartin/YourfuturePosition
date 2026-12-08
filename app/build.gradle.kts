@@ -9,6 +9,10 @@ val testInterstitialId = "ca-app-pub-3940256099942544/1033173712"
 val admobAppId = providers.gradleProperty("admob.appId").orNull?.trim().orEmpty()
 val admobInterstitialId = providers.gradleProperty("admob.interstitialId").orNull?.trim().orEmpty()
 
+// Test reklamlı yayın sürümü: gradle :app:bundleRelease -PtestAds=true
+// Kapalı test ve kendi telefonunda denemek içindir; deneme reklamı gösterir, para kazandırmaz.
+val testAds = providers.gradleProperty("testAds").orNull == "true"
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -25,8 +29,11 @@ android {
         applicationId = "com.yourfutureposition"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        // Test sürümünün numarası gerçek sürümden bir eksiktir: önce test sürümü, sonra gerçek
+        // sürüm Play'e yüklenebilir. Yeni sürümde releaseCode'u 2 artır.
+        val releaseCode = 3
+        versionCode = if (testAds) releaseCode - 1 else releaseCode
+        versionName = if (testAds) "1.1.0-test" else "1.1.0"
     }
 
     // Yükleme anahtarı: keystore.properties (git'e GİRMEZ). Yoksa sürüm derlemesi imzasız çıkar.
@@ -49,8 +56,11 @@ android {
             buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$testInterstitialId\"")
         }
         release {
-            manifestPlaceholders["admobAppId"] = admobAppId.ifBlank { testAdmobAppId }
-            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"${admobInterstitialId.ifBlank { testInterstitialId }}\"")
+            manifestPlaceholders["admobAppId"] = if (testAds) testAdmobAppId else admobAppId
+            buildConfigField(
+                "String", "ADMOB_INTERSTITIAL_ID",
+                "\"${if (testAds) testInterstitialId else admobInterstitialId}\"",
+            )
             // Kodu küçültür ve karıştırır (R8), kullanılmayan kaynakları atar.
             isMinifyEnabled = true
             isShrinkResources = true
@@ -90,8 +100,8 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
 }
 
-// Yayın sürümü gerçek AdMob kimlikleri olmadan derlenmesin (yoksa reklam geliri olmaz).
-tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+// Gerçek yayın sürümü gerçek AdMob kimlikleri olmadan derlenmesin (yoksa reklam geliri olmaz).
+tasks.matching { it.name == "preReleaseBuild" && !testAds }.configureEach {
     val appId = admobAppId
     val unitId = admobInterstitialId
     doFirst {

@@ -6,7 +6,8 @@ Uygulama Play Store kurallarına göre hazırlandı. Bu sayfa, Play Console'da n
 
 | Ne | Nerede |
 |---|---|
-| İmzalı uygulama paketi (AAB) | `gradle :app:bundleRelease` → `app/build/outputs/bundle/release/app-release.aab` (önce AdMob kimlikleri gerekir, bkz. 2. adım) |
+| İmzalı uygulama paketi (AAB), gerçek reklamlı | `gradle :app:bundleRelease` → `app/build/outputs/bundle/release/app-release.aab` (önce AdMob kimlikleri gerekir, bkz. 2. adım) |
+| Test reklamlı AAB ve APK | `gradle :app:bundleRelease :app:assembleRelease -PtestAds=true` (aşağıda "Üç sürüm") |
 | Simge 512×512 | `store/icon-512.png` |
 | Öne çıkan görsel 1024×500 | `store/feature-graphic.png` |
 | Telefon ekran görüntüleri 1080×1920 (6 adet) | `store/screenshots/` |
@@ -155,11 +156,24 @@ Sayfa şu an yalnızca sana açık. Sayfayı aç → **Paylaş** → **herkese a
 
 ## Yeni sürüm çıkarırken
 
-`app/build.gradle.kts` içinde `versionCode` sayısını 1 artır (şu an 2) ve `versionName` değerini değiştir (şu an 1.1.0). Sonra:
+`app/build.gradle.kts` içinde `releaseCode` sayısını 2 artır (şu an 3) ve iki `versionName` değerini değiştir (şu an 1.1.0). Sonra aşağıdaki komutları çalıştır.
+
+### Üç sürüm
+
+| Dosya | Reklam | Numara | Ne için |
+|---|---|---|---|
+| `gelecek-pozisyonum-1.1.0-test.aab` | Deneme (test) | 2, sürüm adı 1.1.0-test | Play'de kapalı/dahili test. Test edenler reklama tıklasa da hesabın zarar görmez. |
+| `gelecek-pozisyonum-1.1.0-test.apk` | Deneme (test) | 2 | Play'e yüklemeden telefona doğrudan kurup denemek. |
+| `gelecek-pozisyonum-1.1.0.aab` | Gerçek | 3 | Üretim (herkese açık) sürüm. Para kazandırır. |
+
+Test sürümünün numarası gerçek sürümden bir eksiktir. Böylece önce test sürümünü kapalı teste, sonra gerçek sürümü üretime yükleyebilirsin. Tersi olmaz: gerçek sürümü yükledikten sonra aynı numaralı test sürümü yüklenmez.
 
 ```
-gradle :app:bundleRelease
+gradle :app:bundleRelease :app:assembleRelease -PtestAds=true   # test reklamlı AAB ve APK
+gradle :app:bundleRelease                                       # gerçek reklamlı AAB
 ```
+
+İkisi aynı `app/build/outputs/...` klasörüne yazar; ilkini çalıştırdıktan sonra dosyaları kopyala, sonra ikincisini çalıştır.
 
 ## Mağaza görsellerini yeniden üretmek
 

@@ -99,7 +99,8 @@ Gereksinimler: JDK 17+, Android SDK (platform 36).
 ```bash
 ./gradlew :app:assembleDebug          # APK: app/build/outputs/apk/debug/app-debug.apk
 ./gradlew :app:testDebugUnitTest      # birim testleri
-./gradlew :app:bundleRelease          # Play Store paketi (AAB), keystore.properties gerekir
+./gradlew :app:bundleRelease          # Play Store paketi (AAB), gerçek reklamlı, keystore.properties gerekir
+./gradlew :app:bundleRelease :app:assembleRelease -PtestAds=true   # test reklamlı AAB ve APK
 ```
 
 Play Store'a yükleme ve AdMob kurulumu: [PLAY_STORE.md](PLAY_STORE.md).
