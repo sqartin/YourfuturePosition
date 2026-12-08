@@ -76,29 +76,41 @@ Test sürümü (debug) her zaman Google'ın **deneme reklamlarını** gösterir.
 
 ## 5. Mağaza sayfası
 
-**Kısa açıklama** (en fazla 80 karakter):
+**Kısa açıklama** (en fazla 80 karakter, bu 72):
 
-> Bölümünü seç; mezunların iş, maaş ve işsizlik tahminini yıl yıl gör.
+> Mezun olunca nerede çalışırsın? 202 üniversite, 7.259 bölüm için tahmin.
 
-**Tam açıklama:**
+**Tam açıklama** (en fazla 4000 karakter, bu 1849):
 
-> Gelecek Pozisyonum, Türkiye'deki üniversite bölümlerinden mezun olanların birkaç yıl sonra nerede çalışıyor olabileceğini tahmin eder.
+> Mezun olunca nerede çalışırsın, ne kazanırsın? Gelecek Pozisyonum, Türkiye'deki üniversite bölümlerinden mezun olanların birkaç yıl sonra nerede çalışıyor olabileceğini tahmin eder.
+>
+> İçinde 202 üniversite ve 7.259 bölüm var. Tercih yapacaksan, üniversitede okuyorsan ya da yeni mezunsan, bölümünün seni nereye götürebileceğini birkaç dokunuşla gör.
 >
 > Nasıl çalışır?
-> • Yaşını ve şu an ne yaptığını seç: sınava hazırlanıyorum, üniversitede okuyorum ya da mezun oldum.
-> • Üniversiteni ara. Kısaltmalarla da bulursun: İTÜ, ODTÜ, YTÜ…
-> • Bölümünü seç: kontenjan ve taban puanları görürsün.
-> • 1 ile 10 yıl sonrasını seç ve sonucu gör.
+> • Yaşını gir ve şu an ne yaptığını seç: sınava hazırlanıyorum, üniversitede okuyorum ya da mezun oldum.
+> • Kaç yıl sonrasına bakmak istediğini seç: 1 ile 10 yıl arası.
+> • Üniversiteni ara. Kısaltmayla da bulursun: İTÜ, ODTÜ, YTÜ, KTÜ…
+> • Devlet ve vakıf üniversitelerini ayrı listeleyebilirsin.
+> • Bölümünü seç. Bölümleri de kısaltmayla arayabilirsin: YBS, PDR… Her bölümün kontenjanını ve taban puanını görürsün.
 >
-> Neler görürsün?
-> • Kurumsal şirket, küçük işletme, devlet, akademi, kendi işi, yurt dışı ve işsizlik oranları
-> • Beklenen aylık net maaş ve maaş aralıkları
-> • Yıllara göre değişim grafiği
-> • Bölümün YÖK Atlas bilgileri
+> Sonuç ekranında neler var?
+> • Mezunların ne kadarının kamuda, kurumsal bir şirkette, küçük ve orta ölçekli bir işletmede, kendi işinde, yurt dışında ya da akademide olduğu
+> • Hâlâ okuyanların ve iş arayanların oranı
+> • Beklenen aylık net maaş ve maaş aralığı
+> • Yıllara göre değişimi gösteren grafik
+> • Bölümün YÖK Atlas bilgileri ve YÖK Atlas sayfasına bağlantı
+> • Açık ve koyu tema
 >
-> Gizlilik: Hesap gerekmez. Girdiğin bilgiler telefonunda kalır. Uygulama reklam içerir.
+> Kimler için?
+> • Tercih dönemindeki öğrenciler ve aileleri
+> • Bölüm değiştirmeyi düşünen üniversite öğrencileri
+> • Kendi bölümünden mezun olanların nereye gittiğini merak edenler
 >
-> Önemli: Bu resmî bir uygulama değildir. YÖK, YÖK Atlas, ÖSYM ya da herhangi bir üniversiteyle bağlantısı yoktur. Üniversite ve bölüm bilgileri YÖK Atlas'ın herkese açık verilerinden alınmıştır. İş ve maaş oranları tahmindir, kesin sonuç değildir.
+> Gizlilik
+> Hesap açman gerekmez. Girdiğin bilgiler telefonunda kalır ve uygulama kapanınca silinir. Uygulama reklam içerir; 18 yaşından küçüklere kişiselleştirilmiş reklam gösterilmez.
+>
+> Önemli
+> Bu resmî bir uygulama değildir. YÖK, YÖK Atlas, ÖSYM ya da herhangi bir üniversiteyle bağlantısı yoktur. Üniversite ve bölüm bilgileri YÖK Atlas'ın herkese açık verilerinden alınmıştır (yokatlas.yok.gov.tr). İş ve maaş oranları bu verilere dayanan tahminlerdir, kesin sonuç değildir. Tercih yaparken tek kaynak olarak kullanma.
 
 **Görseller:**
 
