@@ -34,3 +34,7 @@ python3 tools/reel/make_reel.py
 ```
 
 Yazılar ve zamanlama `tools/reel/make_reel.py` içinde. Uygulamadaki hareketler `app/src/test/java/com/yourfutureposition/snap/ReelRecordingTest.kt` içinde.
+
+## Devamı: 7 videoluk seri
+
+`seri/` klasöründe 7 kısa video daha var. Açıklamaları ve paylaşım sırası `seri/PAYLASIM.md` içinde.

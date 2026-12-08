@@ -7,11 +7,11 @@ ROOT = Path(__file__).resolve().parents[2]
 VIDEOS = ROOT / "app/src/test/snapshots/videos"
 
 
-def load_scene(scene: str) -> list[Image.Image]:
+def load_scene(scene: str, test: str = "ReelRecordingTest") -> list[Image.Image]:
     tiles = {}
     for tx in (0, 1):
         for ty in (0, 1):
-            im = Image.open(VIDEOS / f"com.yourfutureposition.snap_ReelRecordingTest_{scene}_t{tx}{ty}_v.png")
+            im = Image.open(VIDEOS / f"com.yourfutureposition.snap_{test}_{scene}_t{tx}{ty}_v.png")
             frames = []
             for i in range(im.n_frames):
                 im.seek(i)
