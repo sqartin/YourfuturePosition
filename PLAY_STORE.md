@@ -59,6 +59,7 @@ Test sürümü (debug) her zaman Google'ın **deneme reklamlarını** gösterir.
 6. **Gizlilik ve mesajlaşma → Avrupa düzenlemeleri** bölümünde bir izin mesajı oluştur ve yayınla. Uygulamadaki izin penceresi bu mesajı gösterir.
 7. Uygulama Play'de yayınlandıktan sonra AdMob'da uygulamayı **Play mağazasına bağla** (Uygulama ayarları → Uygulama mağazası ayrıntıları).
 8. **app-ads.txt:** AdMob yeni uygulamaların tam reklam alması için bu dosyayla doğrulama isteyebilir. Play mağaza sayfasına bir **geliştirici web sitesi** yaz ve sitenin ana dizinine AdMob'un verdiği satırı içeren `app-ads.txt` dosyasını koy (ör. `siten.com/app-ads.txt`).
+   ✅ Hazır: geliştirici web sitesi olarak **https://sqartin.github.io** yaz. Oradaki `app-ads.txt` bu AdMob hesabının satırını zaten içeriyor.
 
 ## 3. Play Console hesabı
 
@@ -140,11 +141,11 @@ Verileri uygulamanın kendisi değil, Google AdMob SDK'sı topluyor; formda yine
 
 Google bu listeyi SDK sürümüne göre güncelleyebilir. Formu doldurmadan önce Google'ın resmi sayfasına bir kez bak: https://developers.google.com/admob/android/privacy/play-data-disclosure
 
-**Gizlilik politikası bağlantısı:** Play herkese açık bir web adresi ister. Politika şu sayfada hazır:
+**Gizlilik politikası bağlantısı:** Play herkese açık bir web adresi ister. Politika senin sitende yayında:
 
-https://claude.ai/artifact/AFBTNzxomgfQGCVRFJaQyd
+https://sqartin.github.io/gelecek-pozisyonum/privacy.html
 
-Sayfa şu an yalnızca sana açık. Sayfayı aç → **Paylaş** → **herkese açık bağlantı**'yı aç, sonra bağlantıyı Play Console'a yapıştır. İstersen aynı metni (`docs/privacy-policy.html`) başka bir yerde de yayınlayabilirsin, ör. Google Sites.
+Bu bağlantıyı Play Console'a yapıştır. Sitenin kaynağı `sqartin/sqartin.github.io` deposundaki `gelecek-pozisyonum/` klasörü. Politika değişirse `docs/privacy-policy.html` ile o klasördeki `privacy.html` dosyasını birlikte güncelle.
 
 ## 7. Yükle ve yayınla
 
