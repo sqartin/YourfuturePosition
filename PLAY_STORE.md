@@ -54,6 +54,7 @@ Test sürümü (debug) her zaman Google'ın **deneme reklamlarını** gösterir.
    admob.interstitialId=ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ
    ```
    Bu kimlikler şifre değildir; GitHub'a girmesinde sakınca yok. Kimlikler yazılmadan yayın sürümü derlenmez.
+   ✅ Yapıldı (8 Aralık 2026): kimlikler `gradle.properties` dosyasında, reklamlı 1.1.0 AAB hazır.
 6. **Gizlilik ve mesajlaşma → Avrupa düzenlemeleri** bölümünde bir izin mesajı oluştur ve yayınla. Uygulamadaki izin penceresi bu mesajı gösterir.
 7. Uygulama Play'de yayınlandıktan sonra AdMob'da uygulamayı **Play mağazasına bağla** (Uygulama ayarları → Uygulama mağazası ayrıntıları).
 8. **app-ads.txt:** AdMob yeni uygulamaların tam reklam alması için bu dosyayla doğrulama isteyebilir. Play mağaza sayfasına bir **geliştirici web sitesi** yaz ve sitenin ana dizinine AdMob'un verdiği satırı içeren `app-ads.txt` dosyasını koy (ör. `siten.com/app-ads.txt`).
