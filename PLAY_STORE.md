@@ -10,7 +10,7 @@ Uygulama Play Store kurallarına göre hazırlandı. Bu sayfa, Play Console'da n
 | Test reklamlı AAB ve APK | `gradle :app:bundleRelease :app:assembleRelease -PtestAds=true` (aşağıda "Üç sürüm") |
 | Simge 512×512 | `store/icon-512.png` |
 | Öne çıkan görsel 1024×500 | `store/feature-graphic.png` |
-| Telefon ekran görüntüleri 1080×1920 (6 adet) | `store/screenshots/` |
+| Telefon ekran görüntüleri 1080×1920 (8 adet) | Yazılı: `store/screenshots-yazili/`, yazısız: `store/screenshots/` |
 | Gizlilik politikası (Türkçe ve İngilizce) | `docs/privacy-policy.md`, `docs/privacy-policy.html` |
 
 Uygulamada yapılan Play ve güvenlik ayarları:
@@ -116,7 +116,7 @@ Test sürümü (debug) her zaman Google'ın **deneme reklamlarını** gösterir.
 
 - Uygulama simgesi: `store/icon-512.png`
 - Öne çıkan görsel: `store/feature-graphic.png`
-- Telefon ekran görüntüleri: `store/screenshots/` içindeki 6 dosya (sırayla s1 … s6)
+- Telefon ekran görüntüleri: `store/screenshots-yazili/` içindeki 8 dosya, sırayla s1 … s8 (üstünde kısa yazı olan haller). Yazısız halleri `store/screenshots/` klasöründe.
 
 **Kategori:** Eğitim
 

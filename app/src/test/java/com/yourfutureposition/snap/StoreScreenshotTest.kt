@@ -59,29 +59,37 @@ class StoreScreenshotTest {
         }
     }
 
+    private val cat = TestCatalog.catalog
+    private val itu get() = cat.university("istanbul-teknik-universitesi")!!
+    private val ituCs get() = cat.program("istanbul-teknik-universitesi", "bilgisayar-muhendisligi")!!
+
+    /** Tanıtım videosundaki akış: 18 yaş, sınava hazırlanıyor, 5 yıl sonrası, İTÜ Bilgisayar. */
     private fun base() = AppState().apply {
-        useCatalog(TestCatalog.catalog)
+        useCatalog(cat)
         setAge(18)
+        stageType = StageType.PREPARING
         horizon = 5
     }
 
-    private fun result(dark: Boolean, scroll: Int) {
-        val c = TestCatalog.catalog
-        val s = base().apply {
-            horizon = 8
-            showForPreview(
-                c.university("orta-dogu-teknik-universitesi"),
-                c.program("orta-dogu-teknik-universitesi", "bilgisayar-muhendisligi"),
-                Screen.RESULT,
-            )
-        }
-        tiles(dark) { ResultScreen(s, ScrollState(scroll)) }
+    private fun result(scroll: Int) {
+        val s = base().apply { showForPreview(itu, ituCs, Screen.RESULT) }
+        tiles { ResultScreen(s, ScrollState(scroll)) }
     }
 
     @Test fun s1_age() = tiles { App(base()) }
-    @Test fun s2_stage() = tiles { App(base().apply { goToProfileStep(1); stageType = StageType.STUDENT; grade = 3 }) }
-    @Test fun s3_university() = tiles { App(base().apply { showForPreview(null, null, Screen.UNIVERSITY) }) }
-    @Test fun s4_result() = result(dark = false, scroll = 0)
-    @Test fun s5_timeline() = result(dark = false, scroll = 1500)
-    @Test fun s6_dark() = result(dark = true, scroll = 0)
+    @Test fun s2_stage() = tiles { App(base().apply { goToProfileStep(1) }) }
+    @Test fun s3_horizon() = tiles { App(base().apply { goToProfileStep(2) }) }
+    @Test fun s4_search() = tiles {
+        App(base().apply { goToProfileStep(2); universityQuery = "itü"; showForPreview(null, null, Screen.UNIVERSITY) })
+    }
+    @Test fun s5_department() = tiles { App(base().apply { showForPreview(itu, null, Screen.DEPARTMENT) }) }
+    @Test fun s6_result() = result(scroll = 0)
+    @Test fun s7_timeline() = result(scroll = SCROLL_TIMELINE)
+    @Test fun s8_salary() = result(scroll = SCROLL_SALARY)
+
+    private companion object {
+        // Piksel (3x yoğunluk). Sonuç ekranında grafiğe ve maaş listesine kaydırma.
+        const val SCROLL_TIMELINE = 2350
+        const val SCROLL_SALARY = 3650
+    }
 }
