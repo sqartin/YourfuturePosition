@@ -12,7 +12,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import com.yourfutureposition.ads.AdMobController
+import com.yourfutureposition.ads.LocalAds
 import com.yourfutureposition.ui.components.slideStep
 import com.yourfutureposition.ui.theme.LocalAppColors
 import com.yourfutureposition.ui.screens.AboutScreen
@@ -30,7 +33,12 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val noAnimations = Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
-        setContent { AppTheme(reduceMotion = noAnimations) { App(vm.state) } }
+        val ads = AdMobController(this) { vm.state.age }.also { it.start() }
+        setContent {
+            CompositionLocalProvider(LocalAds provides ads) {
+                AppTheme(reduceMotion = noAnimations) { App(vm.state) }
+            }
+        }
     }
 }
 

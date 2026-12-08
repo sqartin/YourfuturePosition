@@ -21,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -30,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.yourfutureposition.ads.LocalAds
 import com.yourfutureposition.data.Catalog
 import com.yourfutureposition.data.Program
 import com.yourfutureposition.data.shortName
@@ -46,6 +48,8 @@ fun DepartmentScreen(state: AppState) {
     val catalog = state.catalog ?: return
     val c = LocalAppColors.current
     var query by rememberSaveable { mutableStateOf("") }
+    val ads = LocalAds.current
+    LaunchedEffect(Unit) { ads.prepare() }
     val programs = remember(university) { catalog.programsFor(university) }
     val grouped = remember(programs, query) {
         catalog.searchPrograms(programs, query)
@@ -72,7 +76,7 @@ fun DepartmentScreen(state: AppState) {
                 }
                 itemsIndexed(list, key = { _, p -> "$faculty/${p.department.id}" }) { i, p ->
                     Column(Modifier.animateItem().groupedItem(i, list.size)) {
-                        ProgramRow(p) { state.selectProgram(p) }
+                        ProgramRow(p) { ads.beforeResult { state.selectProgram(p) } }
                         if (i < list.lastIndex) RowDivider()
                     }
                 }

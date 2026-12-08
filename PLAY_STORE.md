@@ -6,7 +6,7 @@ Uygulama Play Store kurallarına göre hazırlandı. Bu sayfa, Play Console'da n
 
 | Ne | Nerede |
 |---|---|
-| İmzalı uygulama paketi (AAB) | `gradle :app:bundleRelease` → `app/build/outputs/bundle/release/app-release.aab` |
+| İmzalı uygulama paketi (AAB) | `gradle :app:bundleRelease` → `app/build/outputs/bundle/release/app-release.aab` (önce AdMob kimlikleri gerekir, bkz. 2. adım) |
 | Simge 512×512 | `store/icon-512.png` |
 | Öne çıkan görsel 1024×500 | `store/feature-graphic.png` |
 | Telefon ekran görüntüleri 1080×1920 (6 adet) | `store/screenshots/` |
@@ -16,10 +16,14 @@ Uygulamada yapılan Play ve güvenlik ayarları:
 
 - Hedef Android sürümü API 36 (Android 16); Play'in şu anki zorunluluğu bu.
 - En düşük Android sürümü 8.0 (API 26).
-- Hiç izin istemiyor; internet izni bile yok. Veri toplamıyor.
+- Reklamlar: Google AdMob geçiş reklamı. Yalnızca bölüm seçip sonuca geçerken çıkar; ilk iki sonuç reklamsız, sonra en çok 3 sonuçta bir ve en az 90 saniye arayla. Ayarlar `app/src/main/java/com/yourfutureposition/ads/AdMobController.kt` içinde.
+- Avrupa'daki kullanıcılar için Google'ın izin penceresi (UMP) var; Hakkında ekranında "Reklam gizlilik ayarları".
+- 18 yaşından küçük kullanıcılara kişiselleştirilmiş reklam istenmez; tüm reklamlar gençlere uygun içerikle (T) sınırlı.
+- İzinler yalnızca reklam SDK'sının eklediği izinler: internet, ağ durumu, reklam kimliği.
+- Uygulamanın kendisi veri toplamıyor; girdiğin bilgiler telefonda kalıyor.
 - Telefon yedeğine veri alınmıyor, şifresiz (http) bağlantı kapalı.
-- Kod küçültülüyor ve karıştırılıyor (R8); uygulama 1,5 MB civarı.
-- İçindeki küçük yerel kütüphane 16 KB sayfa boyutuna uygun.
+- Kod küçültülüyor ve karıştırılıyor (R8).
+- Yerel kütüphaneler 16 KB sayfa boyutuna uygun.
 - Bağlantılar yalnızca YÖK Atlas adreslerine gidiyor; tarayıcı yoksa uygulama çökmüyor.
 - "Hakkında" ekranında ve sonuç ekranının altında "resmî uygulama değildir, tahmindir" uyarısı var.
 
@@ -36,20 +40,38 @@ Yeni bir AAB derlemek için `keystore.properties` dosyasını projenin ana klas�
 
 Play Console ilk yüklemede **Play Uygulama İmzalama**'yı (Play App Signing) açar. Asıl anahtarı Google saklar. Yükleme anahtarını kaybedersen Play Console'dan yenisini isteyebilirsin.
 
-## 2. Play Console hesabı
+## 2. AdMob hesabı ve reklam kimlikleri
+
+Test sürümü (debug) her zaman Google'ın **deneme reklamlarını** gösterir. Kendi gerçek reklamına asla tıklama: AdMob hesabın kapatılabilir.
+
+1. https://admob.google.com adresinden AdMob hesabı aç (Play Console'daki Google hesabınla). Ödeme ve vergi bilgilerini doldur.
+2. **Uygulamalar → Uygulama ekle → Android**. "Uygulama desteklenen bir mağazada yayınlandı mı?" sorusuna şimdilik **Hayır** de. Ad: Gelecek Pozisyonum.
+3. Uygulamanın **Uygulama kimliğini** kopyala: `ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY`
+4. **Reklam birimleri → Reklam birimi ekle → Geçiş**. Ad: "Sonuç öncesi". **Reklam birimi kimliğini** kopyala: `ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ`
+5. İki kimliği projedeki `gradle.properties` dosyasına yaz (ya da bana gönder, ben yazayım):
+   ```
+   admob.appId=ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
+   admob.interstitialId=ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ
+   ```
+   Bu kimlikler şifre değildir; GitHub'a girmesinde sakınca yok. Kimlikler yazılmadan yayın sürümü derlenmez.
+6. **Gizlilik ve mesajlaşma → Avrupa düzenlemeleri** bölümünde bir izin mesajı oluştur ve yayınla. Uygulamadaki izin penceresi bu mesajı gösterir.
+7. Uygulama Play'de yayınlandıktan sonra AdMob'da uygulamayı **Play mağazasına bağla** (Uygulama ayarları → Uygulama mağazası ayrıntıları).
+8. **app-ads.txt:** AdMob yeni uygulamaların tam reklam alması için bu dosyayla doğrulama isteyebilir. Play mağaza sayfasına bir **geliştirici web sitesi** yaz ve sitenin ana dizinine AdMob'un verdiği satırı içeren `app-ads.txt` dosyasını koy (ör. `siten.com/app-ads.txt`).
+
+## 3. Play Console hesabı
 
 1. https://play.google.com/console adresinden geliştirici hesabı aç (tek seferlik 25 dolar).
 2. Kimlik doğrulamasını tamamla.
 3. **Kişisel hesap** açtıysan, uygulamayı herkese açmadan önce **kapalı test** yapman gerekir. En az 12 kişi uygulamayı 14 gün boyunca denemeli. Bu Google'ın kuralı.
 
-## 3. Uygulama oluştur
+## 4. Uygulama oluştur
 
 - Uygulama adı: **Gelecek Pozisyonum**
 - Varsayılan dil: Türkçe
 - Uygulama mı, oyun mu: Uygulama
 - Ücretsiz mi, ücretli mi: Ücretsiz
 
-## 4. Mağaza sayfası
+## 5. Mağaza sayfası
 
 **Kısa açıklama** (en fazla 80 karakter):
 
@@ -71,7 +93,7 @@ Play Console ilk yüklemede **Play Uygulama İmzalama**'yı (Play App Signing) a
 > • Yıllara göre değişim grafiği
 > • Bölümün YÖK Atlas bilgileri
 >
-> Gizlilik: Uygulama hiçbir kişisel bilgi toplamaz. Hesap, reklam ve internet bağlantısı gerekmez.
+> Gizlilik: Hesap gerekmez. Girdiğin bilgiler telefonunda kalır. Uygulama reklam içerir.
 >
 > Önemli: Bu resmî bir uygulama değildir. YÖK, YÖK Atlas, ÖSYM ya da herhangi bir üniversiteyle bağlantısı yoktur. Üniversite ve bölüm bilgileri YÖK Atlas'ın herkese açık verilerinden alınmıştır. İş ve maaş oranları tahmindir, kesin sonuç değildir.
 
@@ -83,20 +105,38 @@ Play Console ilk yüklemede **Play Uygulama İmzalama**'yı (Play App Signing) a
 
 **Kategori:** Eğitim
 
-## 5. Uygulama içeriği (Policy → App content)
+## 6. Uygulama içeriği (Policy → App content)
 
 | Soru | Cevap |
 |---|---|
 | Gizlilik politikası | Gizlilik politikasının herkese açık bağlantısı (aşağıya bak) |
 | Uygulama erişimi | Tüm özellikler giriş yapmadan kullanılabilir |
-| Reklamlar | Hayır, reklam yok |
+| Reklamlar | **Evet**, uygulama reklam içeriyor |
+| Reklam kimliği (Advertising ID) | **Evet**, kullanıyor. Amaç: **Reklam veya pazarlama** |
 | İçerik derecelendirmesi | Kategori: "Referans, Haber veya Eğitim". Şiddet, kumar gibi tüm sorulara **Hayır** |
 | Hedef kitle | **13-15, 16-17, 18 ve üzeri**. 13 yaş altını **seçme** |
 | Çocuklara hitap ediyor mu? | Hayır |
-| Veri güvenliği | "Uygulamanız kullanıcı verisi topluyor ya da paylaşıyor mu?" → **Hayır** |
+| Veri güvenliği | **Evet**, toplanıyor (reklam SDK'sı yüzünden). Ayrıntılar aşağıda |
 | Haber uygulaması mı? | Hayır |
 | Devlet uygulaması mı? | **Hayır** |
 | Finans / sağlık özellikleri | Yok |
+
+**Veri güvenliği formu (reklamlar yüzünden):**
+
+Verileri uygulamanın kendisi değil, Google AdMob SDK'sı topluyor; formda yine de beyan edilmesi gerekir. Aşağıdaki türleri işaretle ve her biri için **"Toplanır" ve "Paylaşılır"** de (eksik beyan kural ihlalidir, fazla beyan değildir):
+
+| Veri türü | Amaç |
+|---|---|
+| Konum → **Yaklaşık konum** (IP adresinden) | Reklam veya pazarlama; Analiz; Dolandırıcılık önleme, güvenlik ve uyumluluk |
+| Uygulama etkinliği → **Uygulama etkileşimleri** | Reklam veya pazarlama; Analiz; Dolandırıcılık önleme, güvenlik ve uyumluluk |
+| Uygulama bilgileri ve performansı → **Kilitlenme günlükleri** ve **Teşhis** | Analiz; Dolandırıcılık önleme, güvenlik ve uyumluluk |
+| **Cihaz veya diğer kimlikler** | Reklam veya pazarlama; Analiz; Dolandırıcılık önleme, güvenlik ve uyumluluk |
+
+- Veriler aktarım sırasında şifreleniyor mu? **Evet**
+- Toplama isteğe bağlı mı? **Hayır, gerekli** (reklamlar için)
+- Kullanıcı veri silme isteyebilir mi? Uygulamanın kendisi veri saklamıyor; **Hayır** diyebilirsin.
+
+Google bu listeyi SDK sürümüne göre güncelleyebilir. Formu doldurmadan önce Google'ın resmi sayfasına bir kez bak: https://developers.google.com/admob/android/privacy/play-data-disclosure
 
 **Gizlilik politikası bağlantısı:** Play herkese açık bir web adresi ister. Politika şu sayfada hazır:
 
@@ -104,16 +144,17 @@ https://claude.ai/artifact/AFBTNzxomgfQGCVRFJaQyd
 
 Sayfa şu an yalnızca sana açık. Sayfayı aç → **Paylaş** → **herkese açık bağlantı**'yı aç, sonra bağlantıyı Play Console'a yapıştır. İstersen aynı metni (`docs/privacy-policy.html`) başka bir yerde de yayınlayabilirsin, ör. Google Sites.
 
-## 6. Yükle ve yayınla
+## 7. Yükle ve yayınla
 
 1. Test → Kapalı test → Yeni sürüm oluştur.
 2. AAB dosyasını yükle. Sürüm notu: "İlk sürüm."
+   (Daha önce reklamsız 1.0.0 sürümünü yüklemediysen doğrudan reklamlı 1.1.0 sürümünü yükle.)
 3. Test edecek kişilerin e-postalarını ekle; 14 gün bekle.
 4. Sonra Üretim → Yeni sürüm → aynı AAB → İncelemeye gönder.
 
 ## Yeni sürüm çıkarırken
 
-`app/build.gradle.kts` içinde `versionCode` sayısını 1 artır (2, 3, …) ve `versionName` değerini değiştir (1.0.1 gibi). Sonra:
+`app/build.gradle.kts` içinde `versionCode` sayısını 1 artır (şu an 2) ve `versionName` değerini değiştir (şu an 1.1.0). Sonra:
 
 ```
 gradle :app:bundleRelease
@@ -132,3 +173,6 @@ python3 tools/store_assets.py
 - Hedef API ayrıntıları: https://developer.android.com/google/play/requirements/target-sdk
 - Kapalı test kuralı (kişisel hesaplar): https://support.google.com/googleplay/android-developer/answer/14151465
 - Veri güvenliği formu: https://support.google.com/googleplay/android-developer/answer/10787469
+- AdMob SDK'sının topladığı veriler: https://developers.google.com/admob/android/privacy/play-data-disclosure
+- AdMob uygulama doğrulaması (app-ads.txt): https://support.google.com/admob/answer/14538460
+- app-ads.txt kurulumu: https://support.google.com/admob/answer/9363762

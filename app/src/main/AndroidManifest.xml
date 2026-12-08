@@ -9,6 +9,17 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.YourFuturePosition">
+        <!-- AdMob uygulama kimliği (build.gradle.kts içinden gelir) -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+        <!-- Reklam SDK'sının açılışı ve yüklemeyi arka planda yapması -->
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION"
+            android:value="true" />
+        <meta-data
+            android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING"
+            android:value="true" />
         <activity
             android:name=".ui.MainActivity"
             android:exported="true"

@@ -116,3 +116,24 @@ class AnimationGifTest {
         paparazzi.gif(view, "flow", start = 0L, end = 4200L, fps = 20)
     }
 }
+
+/** Hakkında ekranının tamamı, reklam gizlilik ayarı gerektiğinde (ör. Avrupa'da). */
+class AboutAdsSnapshotTest {
+    @get:Rule
+    val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_5.copy(screenHeight = 3400))
+
+    private object EuAds : com.yourfutureposition.ads.AdController {
+        override fun prepare() = Unit
+        override fun beforeResult(proceed: () -> Unit) = proceed()
+        override val privacyOptionsRequired = true
+        override fun showPrivacyOptions() = Unit
+    }
+
+    @Test fun aboutWithAdPrivacy() = paparazzi.snapshot {
+        androidx.compose.runtime.CompositionLocalProvider(com.yourfutureposition.ads.LocalAds provides EuAds) {
+            AppTheme(dark = false, reduceMotion = true) {
+                App(AppState().apply { useCatalog(TestCatalog.catalog); showForPreview(null, null, Screen.ABOUT) })
+            }
+        }
+    }
+}

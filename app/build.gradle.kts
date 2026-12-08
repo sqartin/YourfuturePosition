@@ -1,4 +1,13 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
+
+// AdMob kimlikleri. Test sürümü her zaman Google'ın deneme reklamlarını kullanır (kendi
+// reklamına tıklamak hesabı kapattırabilir). Yayın sürümü gradle.properties içindeki
+// admob.appId ve admob.interstitialId değerlerini kullanır; boşsa derleme durur.
+val testAdmobAppId = "ca-app-pub-3940256099942544~3347511713"
+val testInterstitialId = "ca-app-pub-3940256099942544/1033173712"
+val admobAppId = providers.gradleProperty("admob.appId").orNull?.trim().orEmpty()
+val admobInterstitialId = providers.gradleProperty("admob.interstitialId").orNull?.trim().orEmpty()
 
 plugins {
     id("com.android.application")
@@ -16,8 +25,8 @@ android {
         applicationId = "com.yourfutureposition"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
 
     // Yükleme anahtarı: keystore.properties (git'e GİRMEZ). Yoksa sürüm derlemesi imzasız çıkar.
@@ -35,7 +44,13 @@ android {
     }
 
     buildTypes {
+        debug {
+            manifestPlaceholders["admobAppId"] = testAdmobAppId
+            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$testInterstitialId\"")
+        }
         release {
+            manifestPlaceholders["admobAppId"] = admobAppId.ifBlank { testAdmobAppId }
+            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"${admobInterstitialId.ifBlank { testInterstitialId }}\"")
             // Kodu küçültür ve karıştırır (R8), kullanılmayan kaynakları atar.
             isMinifyEnabled = true
             isShrinkResources = true
@@ -47,9 +62,12 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true; buildConfig = true }
     testOptions { unitTests.isReturnDefaultValues = true }
+}
+
+kotlin {
+    compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
 }
 
 dependencies {
@@ -64,6 +82,27 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     debugImplementation("androidx.compose.ui:ui-tooling")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+    // 25.3.0 ve sonrası Kotlin 2.3 ile derlenmiş; projenin Kotlin'i (2.1) en çok 25.2.0'ı okuyabilir.
+    // Kotlin'i 2.3'e yükseltince bu sürüm de yükseltilebilir.
+    implementation("com.google.android.gms:play-services-ads:25.2.0")
+    implementation("com.google.android.ump:user-messaging-platform:4.0.0")
 
     testImplementation("junit:junit:4.13.2")
+}
+
+// Yayın sürümü gerçek AdMob kimlikleri olmadan derlenmesin (yoksa reklam geliri olmaz).
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    val appId = admobAppId
+    val unitId = admobInterstitialId
+    doFirst {
+        val ok = Regex("""ca-app-pub-\d{16}~\d{10}""").matches(appId) &&
+            Regex("""ca-app-pub-\d{16}/\d{10}""").matches(unitId) &&
+            !appId.contains("3940256099942544") && !unitId.contains("3940256099942544")
+        if (!ok) {
+            throw GradleException(
+                "AdMob kimlikleri eksik ya da hatalı. gradle.properties dosyasına admob.appId " +
+                    "(ca-app-pub-...~...) ve admob.interstitialId (ca-app-pub-.../...) yaz. Bkz. PLAY_STORE.md",
+            )
+        }
+    }
 }

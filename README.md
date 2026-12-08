@@ -79,6 +79,7 @@ gradle :app:recordPaparazziDebug --tests '*Snapshot*'
 app/src/main/java/com/yourfutureposition/
   data/Models.kt            Veri modelleri (University, Department, Profile…)
   data/Catalog.kt           JSON yükleme, üniversite→program listesi, Türkçe/kısaltma arama
+  ads/                      AdMob geçiş reklamı ve Google izin penceresi (UMP)
   domain/ProjectionEngine.kt Tahmin motoru (olasılıklar + maaş)
   ui/                       Jetpack Compose ekranları (profil, üniversite, bölüm, sonuç, hakkında)
   ui/components/Ui.kt       Düğmeler, gruplanmış liste, segment kontrolü, sayfa geçişi
@@ -101,6 +102,6 @@ Gereksinimler: JDK 17+, Android SDK (platform 36).
 ./gradlew :app:bundleRelease          # Play Store paketi (AAB), keystore.properties gerekir
 ```
 
-Play Store'a yükleme adımları: [PLAY_STORE.md](PLAY_STORE.md).
+Play Store'a yükleme ve AdMob kurulumu: [PLAY_STORE.md](PLAY_STORE.md).
 
 Teknoloji: Kotlin 2.1, Jetpack Compose (Material 3), kotlinx.serialization. minSdk 26, targetSdk 36.
