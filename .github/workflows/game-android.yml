@@ -1,0 +1,56 @@
+name: Oyun - Android derlemesi
+
+# game/ klasörü değişince oyunu derler, testleri çalıştırır ve telefona kurulabilir
+# (test reklamlı) APK'yı "Artifacts" bölümüne koyar.
+on:
+  push:
+    paths:
+      - 'game/**'
+      - '.github/workflows/game-android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: game-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: game/web/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Web bağımlılıklarını kur
+        working-directory: game/web
+        run: npm ci
+
+      - name: Oyun testleri
+        working-directory: game/web
+        run: npm test --if-present
+
+      - name: APK derle (test reklamlı)
+        working-directory: game/android
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+
+      - name: APK'yı yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: oyun-apk
+          path: game/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
